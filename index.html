@@ -62,9 +62,19 @@
       color: #f6b26b;
     }
 
+    /* Contenedor fijo 800x480 con auto-escalado */
+    #app {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 800px;
+      height: 480px;
+      transform-origin: center center;
+      z-index: 10;
+    }
+
     .view {
       position: relative;
-      z-index: 10;
       width: 100%;
       height: 100%;
       display: none;
@@ -107,7 +117,6 @@
       font-size: 24px;
       font-weight: 500;
       color: var(--text-muted);
-      text-transform: capitalize;
     }
 
     .weather-card {
@@ -247,14 +256,14 @@
     #music-view {
       flex-direction: column;
       justify-content: space-between;
-      padding: 22px 30px 24px 30px;
+      padding: 18px 28px 20px 28px;
     }
 
     .music-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .music-clock {
@@ -291,22 +300,22 @@
 
     /* Modo con letra (2 columnas) */
     .music-left {
-      width: 285px;
+      width: 280px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      padding-right: 26px;
+      padding-right: 24px;
       flex-shrink: 0;
     }
 
     .cover-wrap {
-      width: 220px;
-      height: 220px;
-      border-radius: 18px;
+      width: 184px;
+      height: 184px;
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
       background: rgba(255, 255, 255, 0.08);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .cover-wrap img {
@@ -317,7 +326,7 @@
     }
 
     .track-title {
-      font-size: 23px;
+      font-size: 21px;
       font-weight: 700;
       line-height: 1.18;
       color: #fff;
@@ -328,10 +337,10 @@
     }
 
     .track-artist {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 500;
       color: rgba(255, 255, 255, 0.72);
-      margin-top: 4px;
+      margin-top: 3px;
       width: 100%;
       white-space: nowrap;
       overflow: hidden;
@@ -340,7 +349,7 @@
 
     .progress-area {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 10px;
     }
 
     .progress-bar {
@@ -364,14 +373,66 @@
       justify-content: space-between;
       font-size: 12px;
       color: rgba(255, 255, 255, 0.65);
-      margin-top: 6px;
+      margin-top: 5px;
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Botones táctiles de reproducción */
+    .playback-controls {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      padding: 0 8px;
+    }
+
+    .ctrl-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.9);
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .ctrl-btn.play-btn {
+      width: 56px;
+      height: 56px;
+      background: #ffffff;
+      color: #11131a;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .ctrl-btn.play-btn:active {
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .ctrl-btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .ctrl-btn.play-btn svg {
+      width: 26px;
+      height: 26px;
     }
 
     /* Panel de letras estilo Apple Music */
     .lyrics-panel {
       flex: 1;
-      height: 360px;
+      height: 375px;
       overflow-y: auto;
       padding: 120px 10px 160px 10px;
       scrollbar-width: none;
@@ -425,8 +486,8 @@
     }
 
     #music-view.cover-only .cover-wrap {
-      width: 290px;
-      height: 290px;
+      width: 280px;
+      height: 280px;
       margin-bottom: 0;
       margin-right: 36px;
       flex-shrink: 0;
@@ -438,7 +499,7 @@
     }
 
     #music-view.cover-only .track-title {
-      font-size: 34px;
+      font-size: 32px;
       white-space: normal;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -446,16 +507,32 @@
     }
 
     #music-view.cover-only .track-artist {
-      font-size: 22px;
-      margin-top: 8px;
+      font-size: 21px;
+      margin-top: 6px;
     }
 
     #music-view.cover-only .progress-area {
-      margin-top: 26px;
+      margin-top: 20px;
     }
 
     #music-view.cover-only .progress-bar {
       height: 7px;
+    }
+
+    #music-view.cover-only .playback-controls {
+      margin-top: 20px;
+      max-width: 260px;
+      padding: 0;
+    }
+
+    #music-view.cover-only .ctrl-btn {
+      width: 54px;
+      height: 54px;
+    }
+
+    #music-view.cover-only .ctrl-btn.play-btn {
+      width: 64px;
+      height: 64px;
     }
   </style>
 </head>
@@ -463,80 +540,93 @@
   <div id="ambient-bg"></div>
   <div id="night-veil"></div>
 
-  <!-- VISTA 1: RELOJ + CLIMA + CALENDARIO -->
-  <section id="clock-view" class="view active">
-    <div class="clock-left">
-      <div class="time-block">
-        <div id="clock-time" class="time-main">00:00</div>
-        <div id="clock-date" class="date-text">Cargando fecha...</div>
-      </div>
+  <div id="app">
+    <!-- VISTA 1: RELOJ + CLIMA + CALENDARIO -->
+    <section id="clock-view" class="view active">
+      <div class="clock-left">
+        <div class="time-block">
+          <div id="clock-time" class="time-main">00:00</div>
+          <div id="clock-date" class="date-text">Cargando fecha...</div>
+        </div>
 
-      <div>
-        <div class="weather-card">
-          <div class="weather-left">
-            <div id="weather-icon" class="weather-icon">⛅</div>
-            <div>
-              <div id="weather-temp" class="weather-temp">--°</div>
-              <div id="weather-desc" class="weather-desc">Corrientes</div>
+        <div>
+          <div class="weather-card">
+            <div class="weather-left">
+              <div id="weather-icon" class="weather-icon">⛅</div>
+              <div>
+                <div id="weather-temp" class="weather-temp">--°</div>
+                <div id="weather-desc" class="weather-desc">Corrientes</div>
+              </div>
+            </div>
+            <div id="weather-extra" class="weather-right">
+              ST --°<br />Corrientes
             </div>
           </div>
-          <div id="weather-extra" class="weather-right">
-            ST --°<br />Corrientes
-          </div>
-        </div>
 
-        <div class="clock-actions">
-          <button id="btn-spotify-login" class="pill-btn spotify-btn">Conectar Spotify</button>
-          <button id="btn-go-music" class="pill-btn" style="display:none;">Ver reproducción</button>
-          <button id="btn-night" class="pill-btn">🌙 Noche</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="clock-right">
-      <div class="cal-header">
-        <div id="cal-month" class="cal-month">Mes</div>
-        <div id="cal-year" class="cal-year">2026</div>
-      </div>
-      <div id="cal-grid" class="cal-grid"></div>
-    </div>
-  </section>
-
-  <!-- VISTA 2: SPOTIFY ESTILO APPLE MUSIC -->
-  <section id="music-view" class="view">
-    <div class="music-topbar">
-      <div id="music-clock" class="music-clock">00:00</div>
-      <div class="music-controls-top">
-        <button id="btn-toggle-lyrics" class="top-chip">Solo carátula</button>
-        <button id="btn-go-clock" class="top-chip">Reloj</button>
-      </div>
-    </div>
-
-    <div class="music-body">
-      <div class="music-left">
-        <div class="cover-wrap">
-          <img id="album-art" src="" alt="Carátula" crossorigin="anonymous" />
-        </div>
-        <div class="track-meta" style="width:100%;">
-          <div id="track-title" class="track-title">Sin reproducción</div>
-          <div id="track-artist" class="track-artist">Spotify</div>
-          <div class="progress-area">
-            <div class="progress-bar">
-              <div id="progress-fill" class="progress-fill"></div>
-            </div>
-            <div class="progress-times">
-              <span id="time-elapsed">0:00</span>
-              <span id="time-total">0:00</span>
-            </div>
+          <div class="clock-actions">
+            <button id="btn-spotify-login" class="pill-btn spotify-btn">Conectar Spotify</button>
+            <button id="btn-go-music" class="pill-btn" style="display:none;">Ver reproducción</button>
+            <button id="btn-night" class="pill-btn">🌙 Noche</button>
           </div>
         </div>
       </div>
 
-      <div id="lyrics-panel" class="lyrics-panel">
-        <div class="lyrics-empty">Buscando letra...</div>
+      <div class="clock-right">
+        <div class="cal-header">
+          <div id="cal-month" class="cal-month">Mes</div>
+          <div id="cal-year" class="cal-year">2026</div>
+        </div>
+        <div id="cal-grid" class="cal-grid"></div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- VISTA 2: SPOTIFY ESTILO APPLE MUSIC -->
+    <section id="music-view" class="view">
+      <div class="music-topbar">
+        <div id="music-clock" class="music-clock">00:00</div>
+        <div class="music-controls-top">
+          <button id="btn-toggle-lyrics" class="top-chip">Solo carátula</button>
+          <button id="btn-go-clock" class="top-chip">Reloj</button>
+        </div>
+      </div>
+
+      <div class="music-body">
+        <div class="music-left">
+          <div class="cover-wrap">
+            <img id="album-art" src="" alt="Carátula" crossorigin="anonymous" />
+          </div>
+          <div class="track-meta" style="width:100%;">
+            <div id="track-title" class="track-title">Sin reproducción</div>
+            <div id="track-artist" class="track-artist">Spotify</div>
+            <div class="progress-area">
+              <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+              </div>
+              <div class="progress-times">
+                <span id="time-elapsed">0:00</span>
+                <span id="time-total">0:00</span>
+              </div>
+            </div>
+            <div class="playback-controls">
+              <button id="btn-prev" class="ctrl-btn" aria-label="Anterior">
+                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+              </button>
+              <button id="btn-play-pause" class="ctrl-btn play-btn" aria-label="Play o Pausa">
+                <svg id="icon-play-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              </button>
+              <button id="btn-next" class="ctrl-btn" aria-label="Siguiente">
+                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lyrics-panel" class="lyrics-panel">
+          <div class="lyrics-empty">Buscando letra...</div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <canvas id="color-canvas" width="24" height="24" style="display:none;"></canvas>
 
@@ -544,13 +634,14 @@
     // ================= CONFIGURACIÓN =================
     const SPOTIFY_CLIENT_ID = "f2ce64b5f328464a932a52ab6dd7e031";
     const REDIRECT_URI = "https://nachopc44.github.io/smart-clock/";
-    const SCOPES = "user-read-currently-playing user-read-playback-state";
+    const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
 
     // Corrientes, Argentina
     const LAT = -27.4692;
     const LON = -58.8306;
     const NIGHT_START_HOUR = 23;
     const NIGHT_END_HOUR = 7;
+    const PAUSE_TIMEOUT_MS = 60000; // 60 seg en pausa antes de volver al reloj
 
     // ================= ESTADO =================
     let manualClockOverride = false;
@@ -559,6 +650,8 @@
 
     let currentTrackId = null;
     let isPlaying = false;
+    let hasActiveTrack = false;
+    let pausedSince = null;
     let trackDurationMs = 0;
     let trackProgressMs = 0;
     let lastProgressSync = 0;
@@ -568,14 +661,22 @@
 
     // ================= RELOJ Y CALENDARIO =================
     const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-    const DAYS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+    const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 
     let lastRenderedDay = -1;
 
     function pad2(n) { return n < 10 ? "0" + n : "" + n; }
 
+    function getArgentinaNow() {
+      try {
+        return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Cordoba" }));
+      } catch (e) {
+        return new Date();
+      }
+    }
+
     function updateClockAndNight() {
-      const now = new Date();
+      const now = getArgentinaNow();
       const hh = pad2(now.getHours());
       const mm = pad2(now.getMinutes());
       const timeStr = hh + ":" + mm;
@@ -590,7 +691,6 @@
         renderCalendar(now);
       }
 
-      // Modo noche automático (solo atenúa cuando no se está mostrando música activa)
       const h = now.getHours();
       const isNightHours = (h >= NIGHT_START_HOUR || h < NIGHT_END_HOUR);
       const shouldNight = manualNightOverride !== null ? manualNightOverride : (isNightHours && !isPlaying);
@@ -616,7 +716,7 @@
         grid.appendChild(el);
       });
 
-      const firstDay = new Date(year, month, 1).getDay(); // 0=Dom
+      const firstDay = new Date(year, month, 1).getDay();
       const offset = (firstDay === 0) ? 6 : (firstDay - 1);
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
@@ -662,9 +762,7 @@
         document.getElementById("weather-desc").textContent = info.text;
         document.getElementById("weather-extra").innerHTML =
           "ST " + Math.round(cur.apparent_temperature) + "°<br/>Corrientes";
-      } catch (e) {
-        // Silencioso si no hay red momentáneamente
-      }
+      } catch (e) {}
     }
 
     // ================= SPOTIFY OAUTH PKCE =================
@@ -691,6 +789,16 @@
         str += String.fromCharCode(bytes[i]);
       }
       return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function checkScopeUpgrade() {
+      const savedScopes = localStorage.getItem("sp_scopes");
+      const hasToken = !!localStorage.getItem("sp_access_token") || !!localStorage.getItem("sp_refresh_token");
+      if (hasToken && savedScopes !== SCOPES) {
+        localStorage.removeItem("sp_access_token");
+        localStorage.removeItem("sp_refresh_token");
+        localStorage.removeItem("sp_expires_at");
+      }
     }
 
     async function startSpotifyLogin() {
@@ -747,6 +855,7 @@
       if (data.refresh_token) {
         localStorage.setItem("sp_refresh_token", data.refresh_token);
       }
+      localStorage.setItem("sp_scopes", SCOPES);
       const expiresAt = Date.now() + (data.expires_in - 120) * 1000;
       localStorage.setItem("sp_expires_at", String(expiresAt));
       updateSpotifyButtons();
@@ -784,7 +893,27 @@
     function updateSpotifyButtons() {
       const hasToken = !!localStorage.getItem("sp_refresh_token") || !!localStorage.getItem("sp_access_token");
       document.getElementById("btn-spotify-login").style.display = hasToken ? "none" : "inline-block";
-      document.getElementById("btn-go-music").style.display = (hasToken && isPlaying) ? "inline-block" : "none";
+      document.getElementById("btn-go-music").style.display = (hasToken && hasActiveTrack) ? "inline-block" : "none";
+    }
+
+    function updatePlayPauseIcon() {
+      const icon = document.getElementById("icon-play-pause");
+      if (isPlaying) {
+        icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      } else {
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      }
+    }
+
+    async function spotifyControl(method, endpoint) {
+      const token = await getValidAccessToken();
+      if (!token) return;
+      try {
+        await fetch("https://api.spotify.com/v1/me/player/" + endpoint, {
+          method: method,
+          headers: { Authorization: "Bearer " + token }
+        });
+      } catch (e) {}
     }
 
     // ================= COLOR DINÁMICO DE CARÁTULA =================
@@ -966,7 +1095,10 @@
 
         if (res.status === 204 || res.status === 404) {
           isPlaying = false;
+          hasActiveTrack = false;
+          pausedSince = null;
           manualClockOverride = false;
+          updatePlayPauseIcon();
           switchView("clock");
           updateSpotifyButtons();
           return;
@@ -976,16 +1108,12 @@
         const data = await res.json();
         if (!data || !data.item) return;
 
+        hasActiveTrack = true;
         isPlaying = !!data.is_playing;
         trackDurationMs = data.item.duration_ms || 0;
         trackProgressMs = data.progress_ms || 0;
         lastProgressSync = Date.now();
-
-        if (!isPlaying) {
-          switchView("clock");
-          updateSpotifyButtons();
-          return;
-        }
+        updatePlayPauseIcon();
 
         if (data.item.id !== currentTrackId) {
           currentTrackId = data.item.id;
@@ -1010,19 +1138,35 @@
         }
 
         updateSpotifyButtons();
-        if (!manualClockOverride) {
-          switchView("music");
+
+        if (isPlaying) {
+          pausedSince = null;
+          if (!manualClockOverride) {
+            switchView("music");
+          }
+        } else {
+          if (pausedSince === null) {
+            pausedSince = Date.now();
+          }
+          // Si lleva más de 60s pausado, vuelve solo al reloj
+          if (Date.now() - pausedSince >= PAUSE_TIMEOUT_MS) {
+            switchView("clock");
+          }
         }
       } catch (e) {}
     }
 
     function tickProgress() {
-      if (!isPlaying || trackDurationMs <= 0) return;
-      const estimated = Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync));
+      if (!hasActiveTrack || trackDurationMs <= 0) return;
+      const estimated = isPlaying
+        ? Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync))
+        : trackProgressMs;
       const pct = (estimated / trackDurationMs) * 100;
       document.getElementById("progress-fill").style.width = pct.toFixed(2) + "%";
       document.getElementById("time-elapsed").textContent = formatMs(estimated);
-      updateLyricHighlight(estimated);
+      if (isPlaying) {
+        updateLyricHighlight(estimated);
+      }
     }
 
     // ================= EVENTOS DE BOTONES =================
@@ -1035,6 +1179,7 @@
 
     document.getElementById("btn-go-music").addEventListener("click", function () {
       manualClockOverride = false;
+      pausedSince = isPlaying ? null : Date.now();
       switchView("music");
     });
 
@@ -1054,8 +1199,41 @@
       updateClockAndNight();
     });
 
+    document.getElementById("btn-play-pause").addEventListener("click", async function () {
+      const action = isPlaying ? "pause" : "play";
+      isPlaying = !isPlaying;
+      pausedSince = isPlaying ? null : Date.now();
+      if (!isPlaying) {
+        trackProgressMs = Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync));
+      } else {
+        lastProgressSync = Date.now();
+      }
+      updatePlayPauseIcon();
+      await spotifyControl("PUT", action);
+      setTimeout(pollSpotify, 500);
+    });
+
+    document.getElementById("btn-next").addEventListener("click", async function () {
+      await spotifyControl("POST", "next");
+      setTimeout(pollSpotify, 500);
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", async function () {
+      await spotifyControl("POST", "previous");
+      setTimeout(pollSpotify, 500);
+    });
+
+    // ================= AUTO-ESCALADO =================
+    function fitScreen() {
+      const s = Math.min(window.innerWidth / 800, window.innerHeight / 480);
+      document.getElementById("app").style.transform = "translate(-50%, -50%) scale(" + s + ")";
+    }
+    window.addEventListener("resize", fitScreen);
+
     // ================= INICIO =================
     (async function init() {
+      fitScreen();
+      checkScopeUpgrade();
       updateClockAndNight();
       fetchWeather();
       await handleSpotifyCallback();
