@@ -259,12 +259,89 @@
     .track-title { font-size: 38px; font-weight: 700; line-height: 1.18; color: var(--md-on-surface); }
     .track-artist { font-size: 24px; font-weight: 500; line-height: 1.25; color: var(--md-on-surface-variant); margin-top: 6px; }
 
-    .progress-area { width: 100%; margin-top: 22px; }
-    .progress-bar { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.16); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: var(--md-primary); border-radius: 999px; transition: width 0.25s linear; }
-    .progress-times { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 8px; font-variant-numeric: tabular-nums; }
+    /* Barra de progreso ondulada estilo Material Design 3 */
+    .progress-area { width: 100%; margin-top: 20px; }
 
-    .playback-controls { width: 100%; display: flex; align-items: center; justify-content: center; margin-top: 18px; }
+    .progress-bar {
+      position: relative;
+      width: 100%;
+      height: 18px;
+      display: flex;
+      align-items: center;
+    }
+
+    .progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+    }
+
+    .progress-fill {
+      position: relative;
+      height: 18px;
+      width: 0%;
+      color: var(--md-primary);
+      display: flex;
+      align-items: center;
+      transition: width 0.25s linear;
+    }
+
+    .progress-wave-mask {
+      width: 100%;
+      height: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .progress-flat {
+      width: 100%;
+      height: 4px;
+      background: currentColor;
+      border-radius: 999px;
+    }
+
+    .progress-wave-svg {
+      display: none;
+      width: 528px;
+      height: 18px;
+      flex-shrink: 0;
+      animation: wave-slide 0.9s linear infinite;
+    }
+
+    .progress-bar.is-playing .progress-flat { display: none; }
+    .progress-bar.is-playing .progress-wave-svg { display: block; }
+
+    .progress-thumb {
+      position: absolute;
+      right: -2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 14px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    @keyframes wave-slide {
+      from { transform: translateX(0); }
+      to { transform: translateX(-24px); }
+    }
+
+    .progress-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--md-on-surface-variant);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .playback-controls { width: 100%; display: flex; align-items: center; justify-content: center; margin-top: 16px; }
 
     .ctrl-btn {
       width: 64px;
@@ -393,7 +470,14 @@
     .cal-day { font-size: 24px; font-weight: 500; height: 48px; width: 48px; line-height: 48px; border-radius: 50%; color: var(--md-on-surface); }
     .cal-day.today { background: var(--md-primary); color: var(--md-on-primary); font-weight: 700; }
 
-    .info-actions { height: 76px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; }
+    .info-actions {
+      width: 100%;
+      height: 76px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
     .action-btn {
       flex: 1;
@@ -405,16 +489,15 @@
       font-size: 18px;
       font-weight: 600;
       cursor: pointer;
-      margin-right: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
-    .action-btn:last-child { margin-right: 0; }
     .action-btn:active { transform: scale(0.97); }
     .action-btn svg { width: 34px; height: 34px; fill: currentColor; }
     .action-btn.light-on { background: var(--md-amber-container); color: var(--md-on-amber-container); }
+    .action-btn.theme-btn { color: var(--md-primary); }
     .action-btn.spotify-btn { background: var(--md-green-container); color: var(--md-on-green-container); }
 
     /* ================= BOTTOM SHEET BRILLO ================= */
@@ -510,8 +593,18 @@
               </div>
 
               <div class="progress-area">
-                <div class="progress-bar">
-                  <div id="progress-fill" class="progress-fill"></div>
+                <div id="progress-bar" class="progress-bar">
+                  <div class="progress-track"></div>
+                  <div id="progress-fill" class="progress-fill">
+                    <div class="progress-wave-mask">
+                      <div class="progress-flat"></div>
+                      <svg class="progress-wave-svg" viewBox="0 0 528 18" preserveAspectRatio="none">
+                        <path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"
+                          d="M0 9 Q6 3 12 9 T24 9 T36 9 T48 9 T60 9 T72 9 T84 9 T96 9 T108 9 T120 9 T132 9 T144 9 T156 9 T168 9 T180 9 T192 9 T204 9 T216 9 T228 9 T240 9 T252 9 T264 9 T276 9 T288 9 T300 9 T312 9 T324 9 T336 9 T348 9 T360 9 T372 9 T384 9 T396 9 T408 9 T420 9 T432 9 T444 9 T456 9 T468 9 T480 9 T492 9 T504 9 T516 9 T528 9" />
+                      </svg>
+                    </div>
+                    <div class="progress-thumb"></div>
+                  </div>
                 </div>
                 <div class="progress-times">
                   <span id="time-elapsed">0:00</span>
@@ -593,6 +686,9 @@
           <button id="btn-night" class="action-btn" aria-label="Modo noche o día">
             <svg id="icon-night" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
           </button>
+          <button id="btn-theme" class="action-btn theme-btn" aria-label="Cambiar color de acento">
+            <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </button>
           <button id="btn-spotify-login" class="action-btn spotify-btn">Conectar Spotify</button>
         </div>
       </section>
@@ -640,6 +736,16 @@
     const NIGHT_END_HOUR = 7;
     const MUSIC_IDLE_TIMEOUT_MS = 30000;
 
+    // Paletas Material You
+    const ACCENT_THEMES = [
+      { p: "#a8c7fa", onP: "#062e6f", sc: "#333b4a", onSc: "#d3e3fd" }, // Azul Pixel
+      { p: "#d0bcff", onP: "#381e72", sc: "#4a4458", onSc: "#e8def8" }, // Lavanda
+      { p: "#a6d3a0", onP: "#0f3811", sc: "#364b35", onSc: "#c4eed0" }, // Verde Menta
+      { p: "#ffb784", onP: "#4e2600", sc: "#554032", onSc: "#ffdcc2" }, // Durazno
+      { p: "#ffb1c8", onP: "#5e1133", sc: "#5b3f47", onSc: "#ffd9e2" }  // Rosa
+    ];
+    let accentIndex = Number(localStorage.getItem("sc_accent_idx") || 0) % ACCENT_THEMES.length;
+
     let currentScreen = 1;
     let manualNightOverride = null;
     let lyricsOnlyMode = false;
@@ -661,6 +767,15 @@
     let lastProgressSync = 0;
     let syncedLyrics = [];
     let activeLyricIndex = -1;
+
+    function applyAccentTheme(idx) {
+      const t = ACCENT_THEMES[idx % ACCENT_THEMES.length];
+      const r = document.documentElement.style;
+      r.setProperty("--md-primary", t.p);
+      r.setProperty("--md-on-primary", t.onP);
+      r.setProperty("--md-secondary-container", t.sc);
+      r.setProperty("--md-on-secondary-container", t.onSc);
+    }
 
     // ================= BRILLO GRADUAL + WALLPANEL =================
     function getScheduledAutoBrightness(now) {
@@ -1046,6 +1161,7 @@
 
     function updatePlayPauseIcon() {
       document.getElementById("btn-play-pause").classList.toggle("is-playing", isPlaying);
+      document.getElementById("progress-bar").classList.toggle("is-playing", isPlaying);
       document.getElementById("icon-play-pause").innerHTML = isPlaying
         ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
         : '<path d="M8 5v14l11-7z"/>';
@@ -1249,6 +1365,11 @@
       manualNightOverride = manualNightOverride === null ? !document.body.classList.contains("night-mode") : !manualNightOverride;
       updateClockAndNight();
     });
+    document.getElementById("btn-theme").addEventListener("click", function () {
+      accentIndex = (accentIndex + 1) % ACCENT_THEMES.length;
+      localStorage.setItem("sc_accent_idx", String(accentIndex));
+      applyAccentTheme(accentIndex);
+    });
 
     const lightBtn = document.getElementById("btn-light");
     let lightHoldTimer = null, lightHoldTriggered = false;
@@ -1315,6 +1436,7 @@
 
     (async function init() {
       fitScreen();
+      applyAccentTheme(accentIndex);
       captureLightWebhookFromUrl();
       checkScopeUpgrade();
       updateClockAndNight();
