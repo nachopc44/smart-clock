@@ -173,21 +173,26 @@
       color: rgba(255, 255, 255, 0.88);
     }
 
-    .music-controls-top {
-      display: flex;
+    /* Botón discreto solo visible en modo letras para volver a la carátula */
+    .lyrics-back-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
       align-items: center;
-    }
-
-    .top-chip {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      margin-left: 8px;
+      justify-content: center;
       cursor: pointer;
+    }
+    .lyrics-back-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+    #music-view.lyrics-only .lyrics-back-btn {
+      display: flex;
     }
 
     .music-body {
@@ -313,8 +318,8 @@
     }
 
     .ctrl-btn {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       border: none;
       background: rgba(255, 255, 255, 0.13);
@@ -323,7 +328,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      margin: 0 14px;
+      margin: 0 10px;
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
@@ -333,22 +338,22 @@
     }
 
     .ctrl-btn.play-btn {
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       background: #ffffff;
       color: #11131a;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
     }
 
     .ctrl-btn svg {
-      width: 25px;
-      height: 25px;
+      width: 24px;
+      height: 24px;
       fill: currentColor;
     }
 
     .ctrl-btn.play-btn svg {
-      width: 29px;
-      height: 29px;
+      width: 28px;
+      height: 28px;
     }
 
     /* Modo Solo Letras */
@@ -439,7 +444,7 @@
 
     .w-stat {
       text-align: right;
-      margin-left: 26px;
+      margin-left: 28px;
     }
 
     .w-stat-val {
@@ -527,20 +532,30 @@
 
     .action-btn {
       flex: 1;
+      height: 58px;
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: var(--text-main);
-      padding: 16px 18px;
       border-radius: 18px;
       font-size: 16px;
       font-weight: 600;
       cursor: pointer;
       margin-right: 14px;
-      text-align: center;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
     .action-btn:last-child {
       margin-right: 0;
+    }
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+    .action-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
     }
 
     .action-btn.light-on {
@@ -566,10 +581,9 @@
       <section id="music-view" class="screen">
         <div class="music-topbar">
           <div id="music-clock" class="music-clock">00:00</div>
-          <div class="music-controls-top">
-            <button id="btn-toggle-lyrics" class="top-chip">Ver letra</button>
-            <button id="btn-go-clock" class="top-chip">Reloj</button>
-          </div>
+          <button id="btn-exit-lyrics" class="lyrics-back-btn" aria-label="Volver a carátula">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
         </div>
 
         <div class="music-body">
@@ -606,6 +620,9 @@
                 <button id="btn-next" class="ctrl-btn" aria-label="Siguiente">
                   <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                 </button>
+                <button id="btn-toggle-lyrics" class="ctrl-btn" aria-label="Ver letra">
+                  <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 11H7v-2h10v2zm0-3H7V8h10v2z"/></svg>
+                </button>
               </div>
             </div>
           </div>
@@ -622,7 +639,7 @@
         <div id="clock-temp" class="clock-hero-temp">--°</div>
       </section>
 
-      <!-- PANTALLA 2 (DERECHA): CLIMA DETALLADO + CALENDARIO + LUZ -->
+      <!-- PANTALLA 2 (DERECHA): CLIMA DETALLADO + CALENDARIO + ICONOS -->
       <section id="info-view" class="screen">
         <div class="weather-card">
           <div class="weather-left">
@@ -643,8 +660,8 @@
               <div class="w-stat-lbl">Humedad</div>
             </div>
             <div class="w-stat">
-              <div id="weather-wind" class="w-stat-val">-- km/h</div>
-              <div class="w-stat-lbl">Viento</div>
+              <div id="weather-rain" class="w-stat-val">--%</div>
+              <div class="w-stat-lbl">Lluvia</div>
             </div>
           </div>
         </div>
@@ -658,8 +675,12 @@
         </div>
 
         <div class="info-actions">
-          <button id="btn-light" class="action-btn">💡 Luz</button>
-          <button id="btn-night" class="action-btn">🌙 Noche</button>
+          <button id="btn-light" class="action-btn" aria-label="Luz">
+            <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+          </button>
+          <button id="btn-night" class="action-btn" aria-label="Modo noche o día">
+            <svg id="icon-night" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          </button>
           <button id="btn-spotify-login" class="action-btn spotify-btn">Conectar Spotify</button>
         </div>
       </section>
@@ -680,7 +701,7 @@
     const REDIRECT_URI = "https://nachopc44.github.io/smart-clock/";
     const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
 
-    // Pegá acá el webhook para encender/apagar tu luz (ej: MacroDroid)
+    // Pegá acá el webhook para prender/apagar tu Cololight
     const LIGHT_WEBHOOK_URL = "";
 
     // Corrientes, Argentina
@@ -688,7 +709,7 @@
     const LON = -58.8306;
     const NIGHT_START_HOUR = 23;
     const NIGHT_END_HOUR = 7;
-    const MUSIC_IDLE_TIMEOUT_MS = 30000; // 30 segundos sin reproducir -> vuelve al reloj
+    const MUSIC_IDLE_TIMEOUT_MS = 30000;
 
     // ================= ESTADO =================
     let currentScreen = 1; // 0 = Música, 1 = Reloj, 2 = Info
@@ -787,6 +808,9 @@
     const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
     const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 
+    const ICON_MOON = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
+    const ICON_SUN = '<path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/>';
+
     let lastRenderedDay = -1;
 
     function pad2(n) { return n < 10 ? "0" + n : "" + n; }
@@ -797,6 +821,10 @@
       } catch (e) {
         return new Date();
       }
+    }
+
+    function updateNightIcon(isNight) {
+      document.getElementById("icon-night").innerHTML = isNight ? ICON_SUN : ICON_MOON;
     }
 
     function updateClockAndNight() {
@@ -811,7 +839,6 @@
         renderWeekCalendar(now);
       }
 
-      // Volver al reloj tras 30s en pantalla de música sin reproducción activa
       if (currentScreen === 0) {
         if (isPlaying) {
           musicIdleSince = null;
@@ -830,6 +857,7 @@
         ? manualNightOverride
         : (isNightHours && !(currentScreen === 0 && isPlaying));
       document.body.classList.toggle("night-mode", shouldNight);
+      updateNightIcon(shouldNight);
     }
 
     function renderWeekCalendar(date) {
@@ -916,7 +944,8 @@
         const url =
           "https://api.open-meteo.com/v1/forecast?latitude=" + LAT +
           "&longitude=" + LON +
-          "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&timezone=America%2FArgentina%2FCordoba";
+          "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day" +
+          "&hourly=precipitation_probability&forecast_days=1&timezone=America%2FArgentina%2FCordoba";
         const res = await fetch(url);
         if (!res.ok) return;
         const data = await res.json();
@@ -924,13 +953,19 @@
         const info = weatherInfoFromCode(cur.weather_code, cur.is_day === 1);
         const tempRounded = Math.round(cur.temperature_2m) + "°";
 
+        const nowHour = getArgentinaNow().getHours();
+        let rainProb = 0;
+        if (data.hourly && data.hourly.precipitation_probability && data.hourly.precipitation_probability[nowHour] != null) {
+          rainProb = data.hourly.precipitation_probability[nowHour];
+        }
+
         document.getElementById("clock-temp").textContent = tempRounded;
         document.getElementById("weather-icon").textContent = info.icon;
         document.getElementById("weather-temp").textContent = tempRounded;
         document.getElementById("weather-desc").textContent = info.text + " · Corrientes";
         document.getElementById("weather-feels").textContent = Math.round(cur.apparent_temperature) + "°";
         document.getElementById("weather-hum").textContent = Math.round(cur.relative_humidity_2m) + "%";
-        document.getElementById("weather-wind").textContent = Math.round(cur.wind_speed_10m) + " km/h";
+        document.getElementById("weather-rain").textContent = Math.round(rainProb) + "%";
       } catch (e) {}
     }
 
@@ -1061,7 +1096,7 @@
 
     function updateSpotifyButtons() {
       const hasToken = !!localStorage.getItem("sp_refresh_token") || !!localStorage.getItem("sp_access_token");
-      document.getElementById("btn-spotify-login").style.display = hasToken ? "none" : "block";
+      document.getElementById("btn-spotify-login").style.display = hasToken ? "none" : "flex";
     }
 
     function updatePlayPauseIcon() {
@@ -1235,7 +1270,7 @@
       }
     }
 
-    // ================= POLLING DE SPOTIFY (SIN AUTO-APERTURA) =================
+    // ================= POLLING DE SPOTIFY =================
     function formatMs(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
       const m = Math.floor(totalSec / 60);
@@ -1318,21 +1353,24 @@
     }
 
     // ================= EVENTOS DE BOTONES =================
-    document.getElementById("btn-spotify-login").addEventListener("click", startSpotifyLogin);
-
-    document.getElementById("btn-go-clock").addEventListener("click", function () {
-      goToScreen(1);
-    });
-
-    document.getElementById("btn-toggle-lyrics").addEventListener("click", function () {
-      lyricsOnlyMode = !lyricsOnlyMode;
+    function setLyricsMode(enable) {
+      lyricsOnlyMode = enable;
       document.getElementById("music-view").classList.toggle("lyrics-only", lyricsOnlyMode);
-      this.textContent = lyricsOnlyMode ? "Ver carátula" : "Ver letra";
       if (lyricsOnlyMode) {
         requestAnimationFrame(function () { scrollActiveLyric(false); });
       } else {
         refreshMarquees();
       }
+    }
+
+    document.getElementById("btn-spotify-login").addEventListener("click", startSpotifyLogin);
+
+    document.getElementById("btn-toggle-lyrics").addEventListener("click", function () {
+      setLyricsMode(true);
+    });
+
+    document.getElementById("btn-exit-lyrics").addEventListener("click", function () {
+      setLyricsMode(false);
     });
 
     document.getElementById("btn-night").addEventListener("click", function () {
@@ -1341,14 +1379,12 @@
       } else {
         manualNightOverride = !manualNightOverride;
       }
-      this.textContent = manualNightOverride ? "☀️ Día" : "🌙 Noche";
       updateClockAndNight();
     });
 
     document.getElementById("btn-light").addEventListener("click", async function () {
       lightIsOn = !lightIsOn;
       this.classList.toggle("light-on", lightIsOn);
-      this.textContent = lightIsOn ? "💡 Luz: ON" : "💡 Luz: OFF";
       if (LIGHT_WEBHOOK_URL) {
         try {
           await fetch(LIGHT_WEBHOOK_URL, { mode: "no-cors" });
