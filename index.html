@@ -27,6 +27,7 @@
     button,
     button:focus,
     button:active,
+    input:focus,
     *:focus {
       outline: none !important;
       -webkit-tap-highlight-color: transparent;
@@ -53,19 +54,17 @@
       transition: background 1s ease, opacity 0.8s ease;
     }
 
-    /* Capa de atenuación para modo noche */
-    #night-veil {
+    /* Capa de atenuación de respaldo por software */
+    #dimmer-veil {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.58);
+      z-index: 40;
+      background: #000000;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.8s ease;
+      transition: opacity 0.25s ease;
     }
-    body.night-mode #night-veil {
-      opacity: 1;
-    }
+
     body.night-mode .clock-hero-time {
       color: #f6b26b;
     }
@@ -173,7 +172,6 @@
       color: rgba(255, 255, 255, 0.88);
     }
 
-    /* Botón discreto solo visible en modo letras para volver a la carátula */
     .lyrics-back-btn {
       display: none;
       width: 38px;
@@ -574,11 +572,143 @@
       border-color: rgba(29, 185, 84, 0.55);
       color: #86efac;
     }
+
+    /* ================= PANEL DESLIZABLE DE BRILLO ================= */
+    #brightness-backdrop {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+      z-index: 60;
+    }
+    #brightness-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #brightness-drawer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(20, 22, 30, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 26px 26px 0 0;
+      padding: 14px 36px 30px 36px;
+      transform: translateY(105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 70;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
+    }
+    #brightness-drawer.open {
+      transform: translateY(0);
+    }
+
+    .drawer-handle {
+      width: 48px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 0 auto 18px auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .drawer-title-group {
+      display: flex;
+      align-items: baseline;
+    }
+
+    .drawer-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .drawer-pct {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mode-switch {
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: #11131a;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .slider-icon {
+      width: 24px;
+      height: 24px;
+      fill: rgba(255, 255, 255, 0.55);
+      flex-shrink: 0;
+    }
+
+    .slider-icon.bright {
+      width: 28px;
+      height: 28px;
+      fill: rgba(255, 255, 255, 0.92);
+    }
+
+    #brightness-slider {
+      flex: 1;
+      margin: 0 18px;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+    }
+
+    #brightness-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <div id="ambient-bg"></div>
-  <div id="night-veil"></div>
+  <div id="dimmer-veil"></div>
 
   <div id="app">
     <div id="carousel">
@@ -699,6 +829,27 @@
       <div class="pager-dot active" data-screen="1"></div>
       <div class="pager-dot" data-screen="2"></div>
     </div>
+
+    <!-- PANEL DESLIZABLE DE BRILLO -->
+    <div id="brightness-backdrop"></div>
+    <div id="brightness-drawer">
+      <div class="drawer-handle"></div>
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <span class="drawer-title">Brillo</span>
+          <span id="brightness-pct" class="drawer-pct">100%</span>
+        </div>
+        <div class="mode-switch">
+          <button id="btn-bright-auto" class="mode-btn active">Automático</button>
+          <button id="btn-bright-manual" class="mode-btn">Manual</button>
+        </div>
+      </div>
+      <div class="slider-row">
+        <svg class="slider-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/></svg>
+        <input id="brightness-slider" type="range" min="15" max="100" value="100" />
+        <svg class="slider-icon bright" viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+      </div>
+    </div>
   </div>
 
   <canvas id="color-canvas" width="24" height="24" style="display:none;"></canvas>
@@ -709,7 +860,6 @@
     const REDIRECT_URI = "https://nachopc44.github.io/smart-clock/";
     const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
 
-    // Clave en localStorage donde se guarda el webhook de IFTTT (no queda en GitHub)
     const LIGHT_WEBHOOK_STORAGE_KEY = "ifttt_light_webhook";
 
     // Corrientes, Argentina
@@ -717,6 +867,8 @@
     const LON = -58.8306;
     const NIGHT_START_HOUR = 23;
     const NIGHT_END_HOUR = 7;
+    const AUTO_DAY_BRIGHTNESS = 100;
+    const AUTO_NIGHT_BRIGHTNESS = 35;
     const MUSIC_IDLE_TIMEOUT_MS = 30000;
 
     // ================= ESTADO =================
@@ -724,6 +876,12 @@
     let manualNightOverride = null;
     let lyricsOnlyMode = false;
     let lightIsOn = false;
+
+    let brightnessMode = localStorage.getItem("sc_bright_mode") || "auto";
+    let manualBrightness = Number(localStorage.getItem("sc_bright_level") || 100);
+    let drawerOpen = false;
+    let lastHwBrightSent = -1;
+    let hwBrightTimer = null;
 
     let currentTrackId = null;
     let isPlaying = false;
@@ -736,6 +894,75 @@
 
     let syncedLyrics = [];
     let activeLyricIndex = -1;
+
+    // ================= PANEL DE BRILLO (WALLPANEL REST API + RESPALDO) =================
+    function setDrawerOpen(open) {
+      drawerOpen = open;
+      document.getElementById("brightness-drawer").classList.toggle("open", open);
+      document.getElementById("brightness-backdrop").classList.toggle("open", open);
+    }
+
+    function sendWallPanelBrightness(levelPct) {
+      const hwVal = Math.max(15, Math.min(255, Math.round((levelPct / 100) * 255)));
+      if (hwVal === lastHwBrightSent) return;
+      lastHwBrightSent = hwVal;
+
+      clearTimeout(hwBrightTimer);
+      hwBrightTimer = setTimeout(async function () {
+        try {
+          await fetch("http://127.0.0.1:2971/api/command", {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify({ brightness: hwVal })
+          });
+          document.getElementById("dimmer-veil").style.opacity = "0";
+        } catch (e) {
+          const veilOpacity = ((100 - levelPct) / 100) * 0.88;
+          document.getElementById("dimmer-veil").style.opacity = veilOpacity.toFixed(3);
+        }
+      }, 100);
+    }
+
+    function applyBrightness(isNightState) {
+      let level = manualBrightness;
+      if (brightnessMode === "auto") {
+        level = isNightState ? AUTO_NIGHT_BRIGHTNESS : AUTO_DAY_BRIGHTNESS;
+      }
+      level = Math.max(15, Math.min(100, Math.round(level)));
+
+      document.getElementById("brightness-pct").textContent = level + "%";
+      document.getElementById("brightness-slider").value = String(level);
+
+      document.getElementById("btn-bright-auto").classList.toggle("active", brightnessMode === "auto");
+      document.getElementById("btn-bright-manual").classList.toggle("active", brightnessMode === "manual");
+
+      sendWallPanelBrightness(level);
+    }
+
+    document.getElementById("brightness-backdrop").addEventListener("click", function () {
+      setDrawerOpen(false);
+    });
+
+    document.getElementById("btn-bright-auto").addEventListener("click", function () {
+      brightnessMode = "auto";
+      localStorage.setItem("sc_bright_mode", "auto");
+      updateClockAndNight();
+    });
+
+    document.getElementById("btn-bright-manual").addEventListener("click", function () {
+      brightnessMode = "manual";
+      localStorage.setItem("sc_bright_mode", "manual");
+      localStorage.setItem("sc_bright_level", String(manualBrightness));
+      updateClockAndNight();
+    });
+
+    document.getElementById("brightness-slider").addEventListener("input", function () {
+      manualBrightness = Number(this.value);
+      brightnessMode = "manual";
+      localStorage.setItem("sc_bright_mode", "manual");
+      localStorage.setItem("sc_bright_level", String(manualBrightness));
+      applyBrightness(document.body.classList.contains("night-mode"));
+    });
 
     // ================= WEBHOOK LOCALSTORAGE (IFTTT) =================
     function getLightWebhook() {
@@ -772,7 +999,7 @@
       }
     }
 
-    // ================= NAVEGACIÓN ENTRE PANTALLAS =================
+    // ================= NAVEGACIÓN Y GESTOS (HORIZONTAL + VERTICAL) =================
     function goToScreen(idx) {
       const target = Math.max(0, Math.min(2, idx));
       currentScreen = target;
@@ -802,31 +1029,56 @@
       updateClockAndNight();
     }
 
-    // Gestos táctiles (swipe) y arrastre con mouse
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchTarget = null;
     let isDragging = false;
 
     const appEl = document.getElementById("app");
 
+    function handleGestureEnd(endX, endY) {
+      if (touchTarget && touchTarget.id === "brightness-slider") return;
+
+      const dx = endX - touchStartX;
+      const dy = endY - touchStartY;
+
+      // Gesto vertical: abrir o cerrar el panel de brillo
+      if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+        if (dy < 0 && !drawerOpen) {
+          if (currentScreen === 0 && lyricsOnlyMode && touchStartY < window.innerHeight * 0.72) {
+            return;
+          }
+          setDrawerOpen(true);
+          return;
+        }
+        if (dy > 0 && drawerOpen) {
+          setDrawerOpen(false);
+          return;
+        }
+      }
+
+      // Gesto horizontal: cambiar pantalla (solo si el panel de brillo está cerrado)
+      if (!drawerOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx > 0) goToScreen(currentScreen - 1);
+        else goToScreen(currentScreen + 1);
+      }
+    }
+
     appEl.addEventListener("touchstart", function (e) {
       if (e.touches.length !== 1) return;
+      touchTarget = e.target;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
 
     appEl.addEventListener("touchend", function (e) {
       if (!e.changedTouches.length) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        if (dx > 0) goToScreen(currentScreen - 1);
-        else goToScreen(currentScreen + 1);
-      }
+      handleGestureEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
     }, { passive: true });
 
     appEl.addEventListener("mousedown", function (e) {
       isDragging = true;
+      touchTarget = e.target;
       touchStartX = e.clientX;
       touchStartY = e.clientY;
     });
@@ -834,12 +1086,7 @@
     appEl.addEventListener("mouseup", function (e) {
       if (!isDragging) return;
       isDragging = false;
-      const dx = e.clientX - touchStartX;
-      const dy = e.clientY - touchStartY;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        if (dx > 0) goToScreen(currentScreen - 1);
-        else goToScreen(currentScreen + 1);
-      }
+      handleGestureEnd(e.clientX, e.clientY);
     });
 
     document.querySelectorAll(".pager-dot").forEach(function (dot) {
@@ -902,6 +1149,7 @@
         : (isNightHours && !(currentScreen === 0 && isPlaying));
       document.body.classList.toggle("night-mode", shouldNight);
       updateNightIcon(shouldNight);
+      applyBrightness(shouldNight);
     }
 
     function renderWeekCalendar(date) {
