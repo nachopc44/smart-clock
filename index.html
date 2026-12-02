@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Clock</title>
+  <style>
+    :root {
+      --bg-base: #0a0b0f;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f5f5f7;
+      --text-muted: rgba(245, 245, 247, 0.62);
+      --accent: #f59e0b;
+      --c1: 42, 54, 88;
+      --c2: 18, 22, 38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Fondo dinámico estilo Apple Music */
+    #ambient-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(var(--c1), 0.72) 0%, rgba(var(--c1), 0) 62%),
+        radial-gradient(circle at 82% 78%, rgba(var(--c2), 0.78) 0%, rgba(var(--c2), 0) 65%),
+        linear-gradient(135deg, #0b0c10 0%, #11131a 100%);
+      transition: background 1.2s ease, opacity 0.8s ease;
+    }
+
+    /* Capa de atenuación para modo noche */
+    #night-veil {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    body.night-mode #night-veil {
+      opacity: 1;
+    }
+    body.night-mode #clock-view .time-main {
+      color: #f6b26b;
+    }
+
+    .view {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: none;
+      padding: 26px 32px;
+    }
+    .view.active {
+      display: flex;
+    }
+
+    /* ================= VISTA RELOJ + CLIMA + CALENDARIO ================= */
+    #clock-view {
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: space-between;
+    }
+
+    .clock-left {
+      flex: 1.15;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 26px;
+    }
+
+    .time-block {
+      margin-top: 8px;
+    }
+
+    .time-main {
+      font-size: 118px;
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -4px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+
+    .date-text {
+      margin-top: 12px;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: capitalize;
+    }
+
+    .weather-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 20px;
+      padding: 16px 22px;
+      margin-top: 18px;
+    }
+
+    .weather-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .weather-icon {
+      font-size: 40px;
+      margin-right: 14px;
+      line-height: 1;
+    }
+
+    .weather-temp {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .weather-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .weather-right {
+      text-align: right;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .clock-actions {
+      display: flex;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+    .pill-btn.spotify-btn {
+      background: rgba(29, 185, 84, 0.22);
+      border-color: rgba(29, 185, 84, 0.55);
+      color: #86efac;
+    }
+
+    /* Calendario mensual */
+    .clock-right {
+      flex: 0.92;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 24px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .cal-month {
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: capitalize;
+    }
+
+    .cal-year {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      row-gap: 8px;
+      column-gap: 4px;
+      text-align: center;
+      flex: 1;
+      align-items: center;
+    }
+
+    .cal-dow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      font-size: 17px;
+      font-weight: 500;
+      height: 36px;
+      line-height: 36px;
+      border-radius: 50%;
+      width: 36px;
+      margin: 0 auto;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .cal-day.empty {
+      visibility: hidden;
+    }
+
+    .cal-day.today {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+    }
+
+    /* ================= VISTA SPOTIFY ESTILO APPLE MUSIC ================= */
+    #music-view {
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 30px 24px 30px;
+    }
+
+    .music-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .music-clock {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .music-controls-top {
+      display: flex;
+      align-items: center;
+    }
+
+    .top-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+
+    .music-body {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      min-height: 0;
+    }
+
+    /* Modo con letra (2 columnas) */
+    .music-left {
+      width: 285px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-right: 26px;
+      flex-shrink: 0;
+    }
+
+    .cover-wrap {
+      width: 220px;
+      height: 220px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+      background: rgba(255, 255, 255, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .cover-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .track-title {
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.18;
+      color: #fff;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-artist {
+      font-size: 17px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 4px;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-area {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    .progress-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Panel de letras estilo Apple Music */
+    .lyrics-panel {
+      flex: 1;
+      height: 360px;
+      overflow-y: auto;
+      padding: 120px 10px 160px 10px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .lyrics-panel::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lyric-line {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.32;
+      margin-bottom: 18px;
+      color: rgba(255, 255, 255, 0.34);
+      transition: color 0.35s ease, transform 0.35s ease;
+      transform-origin: left center;
+    }
+
+    .lyric-line.active {
+      color: #ffffff;
+      transform: scale(1.04);
+    }
+
+    .lyric-line.past {
+      color: rgba(255, 255, 255, 0.22);
+    }
+
+    .lyrics-empty {
+      font-size: 20px;
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 500;
+      margin-top: 40px;
+    }
+
+    /* Modo Solo Carátula (centrado grande) */
+    #music-view.cover-only .lyrics-panel {
+      display: none;
+    }
+
+    #music-view.cover-only .music-body {
+      justify-content: center;
