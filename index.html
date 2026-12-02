@@ -6,14 +6,28 @@
   <title>Smart Clock</title>
   <style>
     :root {
-      --bg-base: #0a0b0f;
-      --surface: rgba(255, 255, 255, 0.06);
-      --surface-border: rgba(255, 255, 255, 0.11);
-      --text-main: #f5f5f7;
-      --text-muted: rgba(245, 245, 247, 0.62);
-      --accent: #f59e0b;
-      --c1: 42, 54, 88;
-      --c2: 18, 22, 38;
+      /* Material Design 3 - Dark Theme (Google / Pixel Tonal Palette) */
+      --md-bg: #121316;
+      --md-surface: #1b1c20;
+      --md-surface-container: #202228;
+      --md-surface-container-high: #2a2d35;
+      --md-primary: #a8c7fa;
+      --md-on-primary: #062e6f;
+      --md-primary-container: #0842a0;
+      --md-on-primary-container: #d3e3fd;
+      --md-secondary-container: #333b4a;
+      --md-on-secondary-container: #d3e3fd;
+      --md-on-surface: #e3e2e6;
+      --md-on-surface-variant: #c4c6d0;
+      --md-outline: #44474e;
+      --md-amber-container: #5c4300;
+      --md-on-amber-container: #ffdf9e;
+      --md-green-container: #0f5223;
+      --md-on-green-container: #c4eed0;
+
+      /* Colores dinámicos para la pantalla de música */
+      --c1: 42, 58, 92;
+      --c2: 20, 24, 34;
     }
 
     * {
@@ -37,21 +51,25 @@
       width: 100vw;
       height: 100vh;
       overflow: hidden;
-      background: var(--bg-base);
-      color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--md-bg);
+      color: var(--md-on-surface);
+      font-family: "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    /* Fondo dinámico estilo Apple Music */
+    /* Fondo tonal dinámico (solo se tiñe en la pantalla de música) */
     #ambient-bg {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
       z-index: 0;
+      background: var(--md-bg);
+      transition: background 0.9s ease;
+    }
+
+    body.music-tint #ambient-bg {
       background:
-        radial-gradient(circle at 22% 28%, rgba(var(--c1), 0.72) 0%, rgba(var(--c1), 0) 62%),
-        radial-gradient(circle at 82% 78%, rgba(var(--c2), 0.78) 0%, rgba(var(--c2), 0) 65%),
-        linear-gradient(135deg, #0b0c10 0%, #11131a 100%);
-      transition: background 1s ease, opacity 0.8s ease;
+        radial-gradient(circle at 20% 25%, rgba(var(--c1), 0.55) 0%, rgba(var(--c1), 0) 65%),
+        radial-gradient(circle at 85% 80%, rgba(var(--c2), 0.65) 0%, rgba(var(--c2), 0) 65%),
+        #121316;
     }
 
     /* Capa de atenuación de respaldo por software */
@@ -66,7 +84,7 @@
     }
 
     body.night-mode .clock-hero-time {
-      color: #f6b26b;
+      color: #ffdf9e;
     }
 
     /* Contenedor fijo 800x480 con auto-escalado */
@@ -87,7 +105,7 @@
       width: 2400px;
       height: 480px;
       transform: translateX(-800px);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.36s cubic-bezier(0.2, 0, 0, 1);
       will-change: transform;
     }
 
@@ -96,12 +114,12 @@
       height: 480px;
       flex-shrink: 0;
       position: relative;
-      padding: 24px 34px 36px 34px;
+      padding: 24px 32px 36px 32px;
       display: flex;
       flex-direction: column;
     }
 
-    /* Indicador inferior de pantallas */
+    /* Indicador inferior estilo Material 3 */
     .pager-dots {
       position: absolute;
       bottom: 12px;
@@ -115,78 +133,84 @@
     .pager-dot {
       width: 8px;
       height: 8px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      background: var(--md-outline);
       margin: 0 5px;
       cursor: pointer;
-      transition: width 0.25s ease, background 0.25s ease;
+      transition: width 0.28s cubic-bezier(0.2, 0, 0, 1), background 0.25s ease;
     }
 
     .pager-dot.active {
-      width: 22px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.88);
+      width: 26px;
+      background: var(--md-primary);
     }
 
-    /* ================= PANTALLA 1 (CENTRO): RELOJ MINIMALISTA ================= */
+    /* ================= PANTALLA 1 (CENTRO): RELOJ MATERIAL YOU ================= */
     #clock-view {
       align-items: center;
       justify-content: center;
     }
 
     .clock-hero-time {
-      font-size: 210px;
-      font-weight: 800;
-      line-height: 0.92;
-      letter-spacing: -8px;
+      font-size: 204px;
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -6px;
       font-variant-numeric: tabular-nums;
-      color: var(--text-main);
+      color: var(--md-on-surface);
+      transition: color 0.4s ease;
     }
 
     .clock-hero-temp {
-      margin-top: 16px;
-      font-size: 44px;
+      margin-top: 18px;
+      padding: 8px 26px;
+      border-radius: 999px;
+      background: var(--md-surface-container);
+      color: var(--md-primary);
+      font-size: 34px;
       font-weight: 600;
-      color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
-    /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY ================= */
+    /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY MATERIAL YOU ================= */
     #music-view {
       justify-content: space-between;
-      padding: 18px 34px 32px 34px;
+      padding: 18px 32px 32px 32px;
     }
 
     .music-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 36px;
+      height: 40px;
       flex-shrink: 0;
     }
 
     .music-clock {
-      font-size: 22px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
-      color: rgba(255, 255, 255, 0.88);
+      color: var(--md-on-surface-variant);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 5px 14px;
+      border-radius: 999px;
     }
 
     .lyrics-back-btn {
       display: none;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      border: none;
+      background: var(--md-surface-container-high);
+      color: var(--md-on-surface);
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
     .lyrics-back-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
     }
     #music-view.lyrics-only .lyrics-back-btn {
@@ -212,12 +236,12 @@
     }
 
     .cover-wrap {
-      width: 266px;
-      height: 266px;
-      border-radius: 20px;
+      width: 264px;
+      height: 264px;
+      border-radius: 28px;
       overflow: hidden;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
-      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      background: var(--md-surface-container-high);
       margin-right: 34px;
       flex-shrink: 0;
     }
@@ -232,7 +256,7 @@
     .track-meta {
       flex: 1;
       min-width: 0;
-      max-width: 410px;
+      max-width: 416px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -263,18 +287,18 @@
     }
 
     .track-title {
-      font-size: 31px;
+      font-size: 30px;
       font-weight: 700;
-      line-height: 1.2;
-      color: #ffffff;
+      line-height: 1.22;
+      color: var(--md-on-surface);
     }
 
     .track-artist {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 500;
-      line-height: 1.25;
-      color: rgba(255, 255, 255, 0.72);
-      margin-top: 6px;
+      line-height: 1.3;
+      color: var(--md-on-surface-variant);
+      margin-top: 4px;
     }
 
     .progress-area {
@@ -282,10 +306,11 @@
       margin-top: 22px;
     }
 
+    /* M3 Linear Progress Indicator */
     .progress-bar {
       width: 100%;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.22);
+      height: 6px;
+      background: rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       overflow: hidden;
     }
@@ -293,7 +318,7 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: #ffffff;
+      background: var(--md-primary);
       border-radius: 999px;
       transition: width 0.25s linear;
     }
@@ -302,8 +327,9 @@
       display: flex;
       justify-content: space-between;
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.65);
-      margin-top: 7px;
+      font-weight: 500;
+      color: var(--md-on-surface-variant);
+      margin-top: 8px;
       font-variant-numeric: tabular-nums;
     }
 
@@ -315,48 +341,54 @@
       margin-top: 18px;
     }
 
+    /* M3 Tonal Icon Buttons */
     .ctrl-btn {
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.13);
-      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--md-on-surface);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       margin: 0 8px;
-      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+      transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-radius 0.25s ease;
     }
 
     .ctrl-btn:active {
-      transform: scale(0.9);
-      background: rgba(255, 255, 255, 0.26);
+      transform: scale(0.92);
     }
 
     .ctrl-btn.shuffle-on {
-      background: rgba(29, 185, 84, 0.25);
-      color: #4ade80;
+      background: var(--md-green-container);
+      color: var(--md-on-green-container);
     }
 
+    /* M3 Media FAB: círculo en pausa, squircle al reproducir */
     .ctrl-btn.play-btn {
-      width: 58px;
-      height: 58px;
-      background: #ffffff;
-      color: #11131a;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .ctrl-btn.play-btn.is-playing {
+      border-radius: 20px;
     }
 
     .ctrl-btn svg {
-      width: 22px;
-      height: 22px;
+      width: 23px;
+      height: 23px;
       fill: currentColor;
     }
 
     .ctrl-btn.play-btn svg {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
     }
 
     /* Modo Solo Letras */
@@ -377,32 +409,32 @@
     #music-view.lyrics-only .lyrics-panel { display: block; }
 
     .lyric-line {
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.38;
       margin-bottom: 22px;
-      color: rgba(255, 255, 255, 0.34);
-      transition: color 0.35s ease, transform 0.35s ease;
+      color: rgba(227, 226, 230, 0.32);
+      transition: color 0.32s ease, transform 0.32s ease;
       transform-origin: center center;
     }
 
     .lyric-line.active {
       color: #ffffff;
-      transform: scale(1.06);
+      transform: scale(1.05);
     }
 
     .lyric-line.past {
-      color: rgba(255, 255, 255, 0.22);
+      color: rgba(227, 226, 230, 0.2);
     }
 
     .lyrics-empty {
-      font-size: 22px;
-      color: rgba(255, 255, 255, 0.58);
+      font-size: 21px;
+      color: var(--md-on-surface-variant);
       font-weight: 500;
       margin-top: 30px;
     }
 
-    /* ================= PANTALLA 2 (DERECHA): CLIMA + CALENDARIO + LUZ ================= */
+    /* ================= PANTALLA 2 (DERECHA): CARDS MATERIAL 3 ================= */
     #info-view {
       justify-content: space-between;
     }
@@ -411,9 +443,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 22px;
+      background: var(--md-surface-container);
+      border-radius: 28px;
       padding: 20px 26px;
     }
 
@@ -423,20 +454,22 @@
     }
 
     .weather-icon {
-      font-size: 54px;
+      font-size: 52px;
       margin-right: 18px;
       line-height: 1;
     }
 
     .weather-temp {
-      font-size: 48px;
+      font-size: 46px;
       font-weight: 700;
       line-height: 1;
+      color: var(--md-on-surface);
     }
 
     .weather-desc {
-      font-size: 18px;
-      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--md-on-surface-variant);
       margin-top: 6px;
     }
 
@@ -446,26 +479,31 @@
     }
 
     .w-stat {
-      text-align: right;
-      margin-left: 28px;
+      text-align: center;
+      background: var(--md-surface-container-high);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-left: 10px;
+      min-width: 82px;
     }
 
     .w-stat-val {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--md-primary);
+      font-variant-numeric: tabular-nums;
     }
 
     .w-stat-lbl {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--md-on-surface-variant);
+      margin-top: 3px;
     }
 
     .cal-card {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 22px;
+      background: var(--md-surface-container);
+      border-radius: 28px;
       padding: 18px 26px;
       display: flex;
       flex-direction: column;
@@ -475,19 +513,22 @@
     .cal-header {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       margin-bottom: 14px;
     }
 
     .cal-date-label {
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--md-on-surface);
     }
 
     .cal-year {
-      font-size: 16px;
-      color: var(--text-muted);
+      font-size: 14px;
+      color: var(--md-on-secondary-container);
+      background: var(--md-secondary-container);
+      padding: 4px 12px;
+      border-radius: 999px;
       font-weight: 600;
     }
 
@@ -505,26 +546,26 @@
     }
 
     .cal-dow {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-on-surface-variant);
       margin-bottom: 8px;
     }
 
     .cal-day {
-      font-size: 19px;
-      font-weight: 600;
+      font-size: 18px;
+      font-weight: 500;
       height: 40px;
       width: 40px;
       line-height: 40px;
       border-radius: 50%;
-      color: rgba(255, 255, 255, 0.88);
+      color: var(--md-on-surface);
     }
 
     .cal-day.today {
-      background: var(--accent);
-      color: #111;
-      font-weight: 800;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-weight: 700;
     }
 
     .info-actions {
@@ -533,21 +574,22 @@
       justify-content: space-between;
     }
 
+    /* M3 Filled Tonal Buttons */
     .action-btn {
       flex: 1;
-      height: 58px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-main);
-      border-radius: 18px;
-      font-size: 16px;
+      height: 60px;
+      background: var(--md-surface-container-high);
+      border: none;
+      color: var(--md-on-surface);
+      border-radius: 24px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       margin-right: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
     .action-btn:last-child {
       margin-right: 0;
@@ -556,28 +598,26 @@
       transform: scale(0.97);
     }
     .action-btn svg {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       fill: currentColor;
     }
 
     .action-btn.light-on {
-      background: rgba(245, 158, 11, 0.26);
-      border-color: rgba(245, 158, 11, 0.72);
-      color: #fde68a;
+      background: var(--md-amber-container);
+      color: var(--md-on-amber-container);
     }
 
     .action-btn.spotify-btn {
-      background: rgba(29, 185, 84, 0.22);
-      border-color: rgba(29, 185, 84, 0.55);
-      color: #86efac;
+      background: var(--md-green-container);
+      color: var(--md-on-green-container);
     }
 
-    /* ================= PANEL DESLIZABLE DE BRILLO ================= */
+    /* ================= M3 MODAL BOTTOM SHEET (BRILLO) ================= */
     #brightness-backdrop {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.52);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.26s ease;
@@ -593,32 +633,31 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(20, 22, 30, 0.96);
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 26px 26px 0 0;
-      padding: 14px 36px 30px 36px;
+      background: var(--md-surface-container);
+      border-radius: 28px 28px 0 0;
+      padding: 14px 36px 32px 36px;
       transform: translateY(105%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s cubic-bezier(0.2, 0, 0, 1);
       z-index: 70;
-      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.55);
     }
     #brightness-drawer.open {
       transform: translateY(0);
     }
 
     .drawer-handle {
-      width: 48px;
-      height: 5px;
+      width: 36px;
+      height: 4px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.28);
-      margin: 0 auto 18px auto;
+      background: var(--md-outline);
+      margin: 0 auto 20px auto;
     }
 
     .drawer-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .drawer-title-group {
@@ -628,41 +667,44 @@
 
     .drawer-title {
       font-size: 22px;
-      font-weight: 700;
-      color: var(--text-main);
+      font-weight: 600;
+      color: var(--md-on-surface);
     }
 
     .drawer-pct {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 600;
-      color: var(--text-muted);
+      color: var(--md-primary);
       margin-left: 12px;
       font-variant-numeric: tabular-nums;
     }
 
+    /* M3 Segmented Button */
     .mode-switch {
       display: flex;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--md-outline);
       border-radius: 999px;
-      padding: 4px;
+      overflow: hidden;
     }
 
     .mode-btn {
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--md-on-surface);
       font-size: 14px;
       font-weight: 600;
-      padding: 8px 18px;
-      border-radius: 999px;
+      padding: 9px 20px;
       cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
+    .mode-btn:first-child {
+      border-right: 1px solid var(--md-outline);
+    }
+
     .mode-btn.active {
-      background: #ffffff;
-      color: #11131a;
+      background: var(--md-secondary-container);
+      color: var(--md-on-secondary-container);
     }
 
     .slider-row {
@@ -673,24 +715,25 @@
     .slider-icon {
       width: 24px;
       height: 24px;
-      fill: rgba(255, 255, 255, 0.55);
+      fill: var(--md-on-surface-variant);
       flex-shrink: 0;
     }
 
     .slider-icon.bright {
       width: 28px;
       height: 28px;
-      fill: rgba(255, 255, 255, 0.92);
+      fill: var(--md-primary);
     }
 
+    /* M3 Thick Track Slider */
     #brightness-slider {
       flex: 1;
       margin: 0 18px;
       -webkit-appearance: none;
       appearance: none;
-      height: 14px;
+      height: 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
+      background: var(--md-surface-container-high);
       cursor: pointer;
     }
 
@@ -700,8 +743,9 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      background: var(--md-primary);
+      border: 4px solid var(--md-surface-container);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
       cursor: pointer;
     }
   </style>
@@ -830,14 +874,14 @@
       <div class="pager-dot" data-screen="2"></div>
     </div>
 
-    <!-- PANEL DESLIZABLE DE BRILLO -->
+    <!-- M3 MODAL BOTTOM SHEET: BRILLO -->
     <div id="brightness-backdrop"></div>
     <div id="brightness-drawer">
       <div class="drawer-handle"></div>
       <div class="drawer-header">
         <div class="drawer-title-group">
           <span class="drawer-title">Brillo</span>
-          <span id="brightness-pct" class="drawer-pct">100%</span>
+          <span id="brightness-pct" class="drawer-pct">80%</span>
         </div>
         <div class="mode-switch">
           <button id="btn-bright-auto" class="mode-btn active">Automático</button>
@@ -846,7 +890,7 @@
       </div>
       <div class="slider-row">
         <svg class="slider-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/></svg>
-        <input id="brightness-slider" type="range" min="15" max="100" value="100" />
+        <input id="brightness-slider" type="range" min="15" max="100" value="80" />
         <svg class="slider-icon bright" viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
       </div>
     </div>
@@ -867,8 +911,6 @@
     const LON = -58.8306;
     const NIGHT_START_HOUR = 23;
     const NIGHT_END_HOUR = 7;
-    const AUTO_DAY_BRIGHTNESS = 100;
-    const AUTO_NIGHT_BRIGHTNESS = 35;
     const MUSIC_IDLE_TIMEOUT_MS = 30000;
 
     // ================= ESTADO =================
@@ -878,7 +920,7 @@
     let lightIsOn = false;
 
     let brightnessMode = localStorage.getItem("sc_bright_mode") || "auto";
-    let manualBrightness = Number(localStorage.getItem("sc_bright_level") || 100);
+    let manualBrightness = Number(localStorage.getItem("sc_bright_level") || 80);
     let drawerOpen = false;
     let lastHwBrightSent = -1;
     let hwBrightTimer = null;
@@ -895,7 +937,16 @@
     let syncedLyrics = [];
     let activeLyricIndex = -1;
 
-    // ================= PANEL DE BRILLO (WALLPANEL REST API + RESPALDO) =================
+    // ================= BRILLO AUTOMÁTICO GRADUAL (OPCIÓN 1) =================
+    function getScheduledAutoBrightness(now) {
+      const minutes = now.getHours() * 60 + now.getMinutes();
+      if (minutes >= 540 && minutes < 1080) return 80;  // 09:00 - 18:00 (Día)
+      if (minutes >= 1080 && minutes < 1230) return 50; // 18:00 - 20:30 (Atardecer)
+      if (minutes >= 1230 && minutes < 1380) return 30; // 20:30 - 23:00 (Noche)
+      if (minutes >= 420 && minutes < 540) return 65;   // 07:00 - 09:00 (Mañana)
+      return 15;                                        // 23:00 - 07:00 (Madrugada)
+    }
+
     function setDrawerOpen(open) {
       drawerOpen = open;
       document.getElementById("brightness-drawer").classList.toggle("open", open);
@@ -923,10 +974,10 @@
       }, 100);
     }
 
-    function applyBrightness(isNightState) {
+    function applyBrightness(now) {
       let level = manualBrightness;
       if (brightnessMode === "auto") {
-        level = isNightState ? AUTO_NIGHT_BRIGHTNESS : AUTO_DAY_BRIGHTNESS;
+        level = getScheduledAutoBrightness(now || getArgentinaNow());
       }
       level = Math.max(15, Math.min(100, Math.round(level)));
 
@@ -961,7 +1012,7 @@
       brightnessMode = "manual";
       localStorage.setItem("sc_bright_mode", "manual");
       localStorage.setItem("sc_bright_level", String(manualBrightness));
-      applyBrightness(document.body.classList.contains("night-mode"));
+      applyBrightness(getArgentinaNow());
     });
 
     // ================= WEBHOOK LOCALSTORAGE (IFTTT) =================
@@ -1009,6 +1060,8 @@
       dots.forEach(function (dot, i) {
         dot.classList.toggle("active", i === target);
       });
+
+      document.body.classList.toggle("music-tint", target === 0);
 
       if (target === 0) {
         musicIdleSince = isPlaying ? null : Date.now();
@@ -1149,7 +1202,7 @@
         : (isNightHours && !(currentScreen === 0 && isPlaying));
       document.body.classList.toggle("night-mode", shouldNight);
       updateNightIcon(shouldNight);
-      applyBrightness(shouldNight);
+      applyBrightness(now);
     }
 
     function renderWeekCalendar(date) {
@@ -1392,7 +1445,9 @@
     }
 
     function updatePlayPauseIcon() {
+      const btn = document.getElementById("btn-play-pause");
       const icon = document.getElementById("icon-play-pause");
+      btn.classList.toggle("is-playing", isPlaying);
       if (isPlaying) {
         icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
       } else {
@@ -1424,7 +1479,7 @@
         ctx.drawImage(img, 0, 0, 24, 24);
         const data = ctx.getImageData(0, 0, 24, 24).data;
 
-        let best1 = [50, 70, 120], bestScore1 = -1;
+        let best1 = [42, 58, 92], bestScore1 = -1;
         let rSum = 0, gSum = 0, bSum = 0, count = 0;
 
         for (let i = 0; i < data.length; i += 4) {
@@ -1446,7 +1501,7 @@
 
         const avg = count > 0
           ? [Math.round(rSum / count * 0.7), Math.round(gSum / count * 0.7), Math.round(bSum / count * 0.7)]
-          : [25, 30, 48];
+          : [20, 24, 34];
 
         document.documentElement.style.setProperty("--c1", best1.join(","));
         document.documentElement.style.setProperty("--c2", avg.join(","));
@@ -1456,8 +1511,8 @@
     }
 
     function resetAmbientColor() {
-      document.documentElement.style.setProperty("--c1", "42, 54, 88");
-      document.documentElement.style.setProperty("--c2", "18, 22, 38");
+      document.documentElement.style.setProperty("--c1", "42, 58, 92");
+      document.documentElement.style.setProperty("--c2", "20, 24, 34");
     }
 
     // ================= LETRAS SINCRONIZADAS (LRCLIB) =================
@@ -1509,7 +1564,7 @@
             if (!line.trim()) return;
             const div = document.createElement("div");
             div.className = "lyric-line";
-            div.style.color = "rgba(255,255,255,0.82)";
+            div.style.color = "rgba(227,226,230,0.82)";
             div.style.fontSize = "24px";
             div.textContent = line;
             panel.appendChild(div);
