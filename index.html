@@ -25,36 +25,19 @@
       --c2: 20, 24, 34;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    button, button:focus, button:active, input:focus, *:focus {
-      outline: none !important;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    button, button:focus, button:active, input:focus, *:focus { outline: none !important; -webkit-tap-highlight-color: transparent; }
 
     html, body {
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-      background: var(--md-bg);
-      color: var(--md-on-surface);
+      width: 100vw; height: 100vh; overflow: hidden;
+      background: var(--md-bg); color: var(--md-on-surface);
       font-family: "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     #ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background: var(--md-bg);
-      transition: background 0.9s ease;
+      position: fixed; inset: 0; z-index: 0;
+      background: var(--md-bg); transition: background 0.9s ease;
     }
-
     body.music-tint #ambient-bg {
       background:
         radial-gradient(circle at 20% 25%, rgba(var(--c1), 0.55) 0%, rgba(var(--c1), 0) 65%),
@@ -63,436 +46,254 @@
     }
 
     #dimmer-veil {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      background: #000000;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      position: fixed; inset: 0; z-index: 40;
+      background: #000000; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
     }
 
-    body.night-mode .clock-hero-time {
-      color: #ffdf9e;
-    }
+    body.night-mode #clock-view { color: #ffdf9e; }
 
     #app {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      width: 800px;
-      height: 480px;
-      overflow: hidden;
-      transform-origin: center center;
-      z-index: 10;
+      position: fixed; top: 50%; left: 50%; width: 800px; height: 480px;
+      overflow: hidden; transform-origin: center center; z-index: 10;
     }
 
     #carousel {
-      display: flex;
-      width: 2400px;
-      height: 480px;
+      display: flex; width: 2400px; height: 480px;
       transform: translateX(-800px);
-      transition: transform 0.36s cubic-bezier(0.2, 0, 0, 1);
-      will-change: transform;
+      transition: transform 0.36s cubic-bezier(0.2, 0, 0, 1); will-change: transform;
     }
 
     .screen {
-      width: 800px;
-      height: 480px;
-      flex-shrink: 0;
-      position: relative;
-      padding: 24px 32px 36px 32px;
-      display: flex;
-      flex-direction: column;
+      width: 800px; height: 480px; flex-shrink: 0; position: relative;
+      padding: 24px 32px 36px 32px; display: flex; flex-direction: column;
     }
 
     .pager-dots {
-      position: absolute;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      z-index: 30;
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; z-index: 30;
     }
-
     .pager-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--md-outline);
-      margin: 0 5px;
-      cursor: pointer;
-      transition: width 0.28s cubic-bezier(0.2, 0, 0, 1), background 0.25s ease;
+      width: 8px; height: 8px; border-radius: 999px; background: var(--md-outline);
+      margin: 0 5px; cursor: pointer; transition: width 0.28s cubic-bezier(0.2, 0, 0, 1), background 0.25s ease;
     }
+    .pager-dot.active { width: 26px; background: var(--md-primary); }
 
-    .pager-dot.active {
-      width: 26px;
-      background: var(--md-primary);
-    }
-
-    /* ================= PANTALLA 1 (CENTRO): RELOJ ================= */
+    /* ================= PANTALLA 1 (CENTRO): 5 CARÁTULAS ================= */
     #clock-view {
-      align-items: center;
-      justify-content: center;
+      align-items: center; justify-content: center; padding: 20px 32px 32px 32px; cursor: pointer;
+    }
+    .clock-face { display: none; width: 100%; height: 100%; align-items: center; justify-content: center; position: relative; }
+    #clock-view[data-face="0"] .cf-pixel { display: flex; }
+    #clock-view[data-face="1"] .cf-flip { display: flex; }
+    #clock-view[data-face="2"] .cf-analog { display: flex; }
+    #clock-view[data-face="3"] .cf-contrast { display: flex; }
+    #clock-view[data-face="4"] .cf-editorial { display: flex; }
+
+    /* 1. Pixel Apilado */
+    .cf-pixel { gap: 68px; }
+    .cf-pixel-time { display: flex; flex-direction: column; align-items: center; line-height: 0.86; font-variant-numeric: tabular-nums; }
+    .cf-pixel-h { font-size: 196px; font-weight: 800; color: var(--md-primary); letter-spacing: -8px; }
+    .cf-pixel-m { font-size: 196px; font-weight: 800; color: var(--md-on-surface); letter-spacing: -8px; }
+    .cf-pixel-badge { position: relative; width: 210px; height: 210px; display: flex; align-items: center; justify-content: center; }
+    .cf-pixel-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--md-secondary-container); }
+    .cf-pixel-temp { position: relative; font-size: 62px; font-weight: 700; color: var(--md-on-secondary-container); font-variant-numeric: tabular-nums; }
+
+    /* 2. Bloques Flip M3 */
+    .cf-flip { flex-direction: column; }
+    .cf-flip-row { display: flex; align-items: center; justify-content: center; gap: 18px; }
+    .cf-flip-card {
+      width: 270px; height: 250px; background: var(--md-surface-container); border-radius: 36px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 176px; font-weight: 700; letter-spacing: -6px; color: var(--md-on-surface);
+      font-variant-numeric: tabular-nums; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .cf-flip-colon { font-size: 120px; font-weight: 700; color: var(--md-primary); line-height: 1; padding-bottom: 18px; }
+    .cf-flip-temp {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      padding: 8px 28px; border-radius: 999px; background: var(--md-surface-container-high);
+      color: var(--md-primary); font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums;
     }
 
-    .clock-hero-time {
-      font-size: 214px;
-      font-weight: 700;
-      line-height: 0.92;
-      letter-spacing: -6px;
-      font-variant-numeric: tabular-nums;
-      color: var(--md-on-surface);
-      transition: color 0.4s ease;
+    /* 3. Analógico Material You */
+    .cf-analog { gap: 58px; }
+    .cf-analog-dial { width: 320px; height: 320px; flex-shrink: 0; }
+    .cf-analog-dial svg { width: 100%; height: 100%; display: block; }
+    .cf-analog-temp-card {
+      background: var(--md-surface-container); border-radius: 36px;
+      padding: 36px 48px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .cf-analog-temp { font-size: 92px; font-weight: 700; color: var(--md-primary); line-height: 1; font-variant-numeric: tabular-nums; }
+
+    /* 4. Contraste Tipográfico + Fondo Vivo */
+    .cf-contrast { flex-direction: column; }
+    .cf-contrast-glow {
+      position: absolute; width: 480px; height: 260px; border-radius: 50%;
+      background: var(--md-primary); opacity: 0.14; filter: blur(68px); pointer-events: none;
+      animation: glow-breathe 7s ease-in-out infinite alternate;
+    }
+    @keyframes glow-breathe { from { transform: scale(0.92); opacity: 0.10; } to { transform: scale(1.08); opacity: 0.20; } }
+    .cf-contrast-time { position: relative; display: flex; align-items: center; font-size: 214px; line-height: 0.92; font-variant-numeric: tabular-nums; }
+    .cf-contrast-h { font-weight: 800; color: var(--md-primary); letter-spacing: -8px; }
+    .cf-contrast-c { font-weight: 300; color: var(--md-on-surface-variant); margin: 0 6px; padding-bottom: 18px; animation: colon-pulse 2s ease-in-out infinite; }
+    .cf-contrast-m { font-weight: 300; color: var(--md-on-surface); letter-spacing: -6px; }
+    @keyframes colon-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .cf-contrast-temp {
+      position: absolute; top: calc(50% + 108px); left: 50%; transform: translateX(-50%);
+      padding: 6px 26px; border-radius: 999px; background: var(--md-surface-container);
+      color: var(--md-on-surface); font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums;
     }
 
-    .clock-hero-temp {
-      position: absolute;
-      top: calc(50% + 108px);
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 6px 26px;
-      border-radius: 999px;
-      background: var(--md-surface-container);
-      color: var(--md-primary);
-      font-size: 36px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
+    /* 5. Editorial Asimétrico */
+    .cf-editorial { justify-content: space-between; padding: 0 10px; gap: 28px; }
+    .cf-editorial-time {
+      font-size: 186px; font-weight: 700; letter-spacing: -8px; line-height: 0.92;
+      color: var(--md-on-surface); font-variant-numeric: tabular-nums;
+    }
+    .cf-editorial-block {
+      width: 210px; height: 290px; border-radius: 36px; background: var(--md-primary);
+      color: var(--md-on-primary); display: flex; align-items: center; justify-content: center;
+      font-size: 76px; font-weight: 800; font-variant-numeric: tabular-nums; flex-shrink: 0;
     }
 
     /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY ================= */
-    #music-view {
-      justify-content: center;
-      padding: 18px 24px 30px 24px;
-    }
-
+    #music-view { justify-content: center; padding: 18px 24px 30px 24px; }
     .music-topbar {
-      position: absolute;
-      top: 14px;
-      left: 20px;
-      right: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 20;
-      pointer-events: none;
+      position: absolute; top: 14px; left: 20px; right: 20px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 20; pointer-events: none;
     }
-
     .music-clock {
-      font-size: 20px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--md-on-surface-variant);
-      background: rgba(18, 19, 22, 0.55);
-      padding: 5px 14px;
-      border-radius: 999px;
+      font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums;
+      color: var(--md-on-surface-variant); background: rgba(18, 19, 22, 0.55); padding: 5px 14px; border-radius: 999px;
     }
-
     .lyrics-back-btn {
-      display: none;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: none;
-      background: var(--md-surface-container-high);
-      color: var(--md-on-surface);
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      pointer-events: auto;
+      display: none; width: 48px; height: 48px; border-radius: 50%; border: none;
+      background: var(--md-surface-container-high); color: var(--md-on-surface);
+      align-items: center; justify-content: center; cursor: pointer; pointer-events: auto;
     }
     .lyrics-back-btn svg { width: 26px; height: 26px; fill: currentColor; }
     #music-view.lyrics-only .lyrics-back-btn { display: flex; }
 
-    .music-body {
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 0;
-    }
-
-    .player-container {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .music-body { flex: 1; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+    .player-container { width: 100%; height: 100%; display: flex; flex-direction: row; align-items: center; justify-content: center; }
     .cover-wrap {
-      width: 260px;
-      height: 260px;
-      border-radius: 28px;
-      overflow: hidden;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-      background: var(--md-surface-container-high);
-      margin-right: 28px;
-      flex-shrink: 0;
+      width: 260px; height: 260px; border-radius: 28px; overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45); background: var(--md-surface-container-high);
+      margin-right: 28px; flex-shrink: 0;
     }
-
     .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-    .track-meta {
-      flex: 1;
-      min-width: 0;
-      max-width: 464px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
+    .track-meta { flex: 1; min-width: 0; max-width: 464px; display: flex; flex-direction: column; justify-content: center; }
 
     .marquee-wrap { width: 100%; overflow: hidden; white-space: nowrap; position: relative; }
     .marquee-inner { display: inline-block; white-space: nowrap; transform: translateX(0); will-change: transform; }
     .marquee-inner.scrolling { animation: marquee-slide var(--marquee-dur, 10s) linear infinite; }
-
-    @keyframes marquee-slide {
-      0%, 16% { transform: translateX(0); }
-      56%, 72% { transform: translateX(var(--marquee-dist, 0px)); }
-      100% { transform: translateX(0); }
-    }
+    @keyframes marquee-slide { 0%, 16% { transform: translateX(0); } 56%, 72% { transform: translateX(var(--marquee-dist, 0px)); } 100% { transform: translateX(0); } }
 
     .track-title { font-size: 38px; font-weight: 700; line-height: 1.18; color: var(--md-on-surface); }
     .track-artist { font-size: 24px; font-weight: 500; line-height: 1.25; color: var(--md-on-surface-variant); margin-top: 6px; }
 
-    /* Barra de progreso ondulada estilo Material Design 3 */
+    /* Barra de progreso ondulada M3: onda fija revelada + pista gris solo en lo restante */
     .progress-area { width: 100%; margin-top: 20px; }
-
-    .progress-bar {
-      position: relative;
-      width: 100%;
-      height: 18px;
-      display: flex;
-      align-items: center;
-    }
-
-    .progress-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-    }
+    .progress-bar { width: 100%; height: 18px; display: flex; align-items: center; }
 
     .progress-fill {
-      position: relative;
-      height: 18px;
-      width: 0%;
-      color: var(--md-primary);
-      display: flex;
-      align-items: center;
+      height: 18px; width: 0%; flex-shrink: 0; overflow: hidden;
+      color: var(--md-primary); display: flex; align-items: center;
       transition: width 0.25s linear;
     }
-
-    .progress-wave-mask {
-      width: 100%;
-      height: 18px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-    }
-
-    .progress-flat {
-      width: 100%;
-      height: 4px;
-      background: currentColor;
-      border-radius: 999px;
-    }
-
-    .progress-wave-svg {
-      display: none;
-      width: 528px;
-      height: 18px;
-      flex-shrink: 0;
-      animation: wave-slide 0.9s linear infinite;
-    }
-
+    .progress-flat { width: 100%; height: 4px; background: currentColor; border-radius: 999px; }
+    .progress-wave-svg { display: none; width: 480px; height: 18px; flex-shrink: 0; }
     .progress-bar.is-playing .progress-flat { display: none; }
     .progress-bar.is-playing .progress-wave-svg { display: block; }
 
     .progress-thumb {
-      position: absolute;
-      right: -2px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 4px;
-      height: 14px;
-      border-radius: 999px;
-      background: currentColor;
+      width: 4px; height: 14px; border-radius: 999px;
+      background: var(--md-primary); flex-shrink: 0; margin: 0 3px;
     }
-
-    @keyframes wave-slide {
-      from { transform: translateX(0); }
-      to { transform: translateX(-24px); }
+    .progress-track-rem {
+      flex: 1; height: 4px; background: rgba(255, 255, 255, 0.22); border-radius: 999px; min-width: 0;
     }
 
     .progress-times {
-      display: flex;
-      justify-content: space-between;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--md-on-surface-variant);
-      margin-top: 6px;
-      font-variant-numeric: tabular-nums;
+      display: flex; justify-content: space-between; font-size: 15px; font-weight: 500;
+      color: var(--md-on-surface-variant); margin-top: 6px; font-variant-numeric: tabular-nums;
     }
 
     .playback-controls { width: 100%; display: flex; align-items: center; justify-content: center; margin-top: 16px; }
-
     .ctrl-btn {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.10);
-      color: var(--md-on-surface);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      margin: 0 7px;
+      width: 64px; height: 64px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.10); color: var(--md-on-surface);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; margin: 0 7px;
       transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-radius 0.25s ease;
     }
     .ctrl-btn:active { transform: scale(0.92); }
     .ctrl-btn svg { width: 34px; height: 34px; fill: currentColor; }
 
-    #btn-shuffle, #btn-toggle-lyrics {
-      width: 54px;
-      height: 54px;
-      background: transparent;
-      color: var(--md-on-surface-variant);
-    }
+    #btn-shuffle, #btn-toggle-lyrics { width: 54px; height: 54px; background: transparent; color: var(--md-on-surface-variant); }
     #btn-shuffle svg, #btn-toggle-lyrics svg { width: 32px; height: 32px; }
     #btn-shuffle.shuffle-on { background: transparent; color: #4ade80; }
 
     .ctrl-btn.play-btn {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--md-primary); color: var(--md-on-primary); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
     .ctrl-btn.play-btn.is-playing { border-radius: 24px; }
     .ctrl-btn.play-btn svg { width: 42px; height: 42px; }
 
     .lyrics-panel {
-      display: none;
-      width: 100%;
-      max-width: 730px;
-      height: 100%;
-      overflow-y: auto;
-      padding: 150px 20px 180px 20px;
-      text-align: center;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+      display: none; width: 100%; max-width: 730px; height: 100%; overflow-y: auto;
+      padding: 150px 20px 180px 20px; text-align: center; scrollbar-width: none; -ms-overflow-style: none;
     }
     .lyrics-panel::-webkit-scrollbar { display: none; }
     #music-view.lyrics-only .player-container { display: none; }
     #music-view.lyrics-only .lyrics-panel { display: block; }
 
     .lyric-line {
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.35;
-      margin-bottom: 24px;
-      color: rgba(227, 226, 230, 0.32);
-      transition: color 0.32s ease, transform 0.32s ease;
-      transform-origin: center center;
+      font-size: 36px; font-weight: 700; line-height: 1.35; margin-bottom: 24px;
+      color: rgba(227, 226, 230, 0.32); transition: color 0.32s ease, transform 0.32s ease; transform-origin: center center;
     }
     .lyric-line.active { color: #ffffff; transform: scale(1.05); }
     .lyric-line.past { color: rgba(227, 226, 230, 0.2); }
     .lyrics-empty { font-size: 24px; color: var(--md-on-surface-variant); font-weight: 500; margin-top: 30px; }
 
     /* ================= PANTALLA 2 (DERECHA): INFO ================= */
-    #info-view {
-      padding: 16px 20px 30px 20px;
-      justify-content: space-between;
-    }
-
+    #info-view { padding: 16px 20px 30px 20px; justify-content: space-between; }
     .weather-card {
-      flex: 1.05;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--md-surface-container);
-      border-radius: 28px;
-      padding: 18px 26px;
+      flex: 1.05; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--md-surface-container); border-radius: 28px; padding: 18px 26px;
     }
-
     .weather-left { display: flex; align-items: center; }
     .weather-icon { font-size: 66px; margin-right: 20px; line-height: 1; }
     .weather-temp { font-size: 62px; font-weight: 700; line-height: 1; color: var(--md-on-surface); }
     .weather-desc { font-size: 21px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 6px; }
-
     .weather-details { display: flex; align-items: center; }
     .w-stat {
-      text-align: center;
-      background: var(--md-surface-container-high);
-      border-radius: 20px;
-      padding: 12px 16px;
-      margin-left: 10px;
-      min-width: 96px;
+      text-align: center; background: var(--md-surface-container-high); border-radius: 20px;
+      padding: 12px 16px; margin-left: 10px; min-width: 96px;
     }
     .w-stat-val { font-size: 25px; font-weight: 700; color: var(--md-primary); font-variant-numeric: tabular-nums; }
     .w-stat-lbl { font-size: 15px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 4px; }
 
     .cal-card {
-      flex: 1.25;
-      margin-bottom: 12px;
-      background: var(--md-surface-container);
-      border-radius: 28px;
-      padding: 18px 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      flex: 1.25; margin-bottom: 12px; background: var(--md-surface-container); border-radius: 28px;
+      padding: 18px 26px; display: flex; flex-direction: column; justify-content: center;
     }
-
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
     .cal-date-label { font-size: 27px; font-weight: 600; color: var(--md-on-surface); }
     .cal-year {
-      font-size: 17px;
-      color: var(--md-on-secondary-container);
-      background: var(--md-secondary-container);
-      padding: 5px 15px;
-      border-radius: 999px;
-      font-weight: 600;
+      font-size: 17px; color: var(--md-on-secondary-container); background: var(--md-secondary-container);
+      padding: 5px 15px; border-radius: 999px; font-weight: 600;
     }
-
     .cal-week-grid { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 6px; text-align: center; }
     .cal-week-col { display: flex; flex-direction: column; align-items: center; }
     .cal-dow { font-size: 15px; font-weight: 600; color: var(--md-on-surface-variant); margin-bottom: 10px; }
     .cal-day { font-size: 24px; font-weight: 500; height: 48px; width: 48px; line-height: 48px; border-radius: 50%; color: var(--md-on-surface); }
     .cal-day.today { background: var(--md-primary); color: var(--md-on-primary); font-weight: 700; }
 
-    .info-actions {
-      width: 100%;
-      height: 76px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .info-actions { width: 100%; height: 76px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; }
     .action-btn {
-      flex: 1;
-      height: 76px;
-      background: var(--md-surface-container-high);
-      border: none;
-      color: var(--md-on-surface);
-      border-radius: 26px;
-      font-size: 18px;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      flex: 1; height: 76px; background: var(--md-surface-container-high); border: none; color: var(--md-on-surface);
+      border-radius: 26px; font-size: 18px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
     .action-btn:active { transform: scale(0.97); }
     .action-btn svg { width: 34px; height: 34px; fill: currentColor; }
@@ -502,64 +303,33 @@
 
     /* ================= BOTTOM SHEET BRILLO ================= */
     #brightness-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.52);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.26s ease;
-      z-index: 60;
+      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.52);
+      opacity: 0; pointer-events: none; transition: opacity 0.26s ease; z-index: 60;
     }
     #brightness-backdrop.open { opacity: 1; pointer-events: auto; }
-
     #brightness-drawer {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      background: var(--md-surface-container);
-      border-radius: 28px 28px 0 0;
-      padding: 14px 36px 32px 36px;
-      transform: translateY(105%);
-      transition: transform 0.32s cubic-bezier(0.2, 0, 0, 1);
-      z-index: 70;
+      position: absolute; left: 0; right: 0; bottom: 0; background: var(--md-surface-container);
+      border-radius: 28px 28px 0 0; padding: 14px 36px 32px 36px;
+      transform: translateY(105%); transition: transform 0.32s cubic-bezier(0.2, 0, 0, 1); z-index: 70;
       box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.55);
     }
     #brightness-drawer.open { transform: translateY(0); }
-
     .drawer-handle { width: 36px; height: 4px; border-radius: 999px; background: var(--md-outline); margin: 0 auto 20px auto; }
     .drawer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
     .drawer-title-group { display: flex; align-items: baseline; }
     .drawer-title { font-size: 22px; font-weight: 600; color: var(--md-on-surface); }
     .drawer-pct { font-size: 16px; font-weight: 600; color: var(--md-primary); margin-left: 12px; font-variant-numeric: tabular-nums; }
-
     .mode-switch { display: flex; border: 1px solid var(--md-outline); border-radius: 999px; overflow: hidden; }
     .mode-btn { border: none; background: transparent; color: var(--md-on-surface); font-size: 14px; font-weight: 600; padding: 9px 20px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
     .mode-btn:first-child { border-right: 1px solid var(--md-outline); }
     .mode-btn.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
-
     .slider-row { display: flex; align-items: center; }
     .slider-icon { width: 24px; height: 24px; fill: var(--md-on-surface-variant); flex-shrink: 0; }
     .slider-icon.bright { width: 28px; height: 28px; fill: var(--md-primary); }
-
-    #brightness-slider {
-      flex: 1;
-      margin: 0 18px;
-      -webkit-appearance: none;
-      appearance: none;
-      height: 16px;
-      border-radius: 999px;
-      background: var(--md-surface-container-high);
-      cursor: pointer;
-    }
+    #brightness-slider { flex: 1; margin: 0 18px; -webkit-appearance: none; appearance: none; height: 16px; border-radius: 999px; background: var(--md-surface-container-high); cursor: pointer; }
     #brightness-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--md-primary);
-      border: 4px solid var(--md-surface-container);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--md-primary); border: 4px solid var(--md-surface-container); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); cursor: pointer;
     }
   </style>
 </head>
@@ -594,17 +364,15 @@
 
               <div class="progress-area">
                 <div id="progress-bar" class="progress-bar">
-                  <div class="progress-track"></div>
                   <div id="progress-fill" class="progress-fill">
-                    <div class="progress-wave-mask">
-                      <div class="progress-flat"></div>
-                      <svg class="progress-wave-svg" viewBox="0 0 528 18" preserveAspectRatio="none">
-                        <path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"
-                          d="M0 9 Q6 3 12 9 T24 9 T36 9 T48 9 T60 9 T72 9 T84 9 T96 9 T108 9 T120 9 T132 9 T144 9 T156 9 T168 9 T180 9 T192 9 T204 9 T216 9 T228 9 T240 9 T252 9 T264 9 T276 9 T288 9 T300 9 T312 9 T324 9 T336 9 T348 9 T360 9 T372 9 T384 9 T396 9 T408 9 T420 9 T432 9 T444 9 T456 9 T468 9 T480 9 T492 9 T504 9 T516 9 T528 9" />
-                      </svg>
-                    </div>
-                    <div class="progress-thumb"></div>
+                    <div class="progress-flat"></div>
+                    <svg class="progress-wave-svg" viewBox="0 0 480 18" preserveAspectRatio="none">
+                      <path fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"
+                        d="M0 9 Q6 3 12 9 T24 9 T36 9 T48 9 T60 9 T72 9 T84 9 T96 9 T108 9 T120 9 T132 9 T144 9 T156 9 T168 9 T180 9 T192 9 T204 9 T216 9 T228 9 T240 9 T252 9 T264 9 T276 9 T288 9 T300 9 T312 9 T324 9 T336 9 T348 9 T360 9 T372 9 T384 9 T396 9 T408 9 T420 9 T432 9 T444 9 T456 9 T468 9 T480 9" />
+                    </svg>
                   </div>
+                  <div class="progress-thumb"></div>
+                  <div class="progress-track-rem"></div>
                 </div>
                 <div class="progress-times">
                   <span id="time-elapsed">0:00</span>
@@ -638,10 +406,63 @@
         </div>
       </section>
 
-      <!-- PANTALLA 1 (CENTRO): RELOJ + TEMPERATURA -->
-      <section id="clock-view" class="screen">
-        <div id="clock-time" class="clock-hero-time">00:00</div>
-        <div id="clock-temp" class="clock-hero-temp">--°</div>
+      <!-- PANTALLA 1 (CENTRO): 5 CARÁTULAS (DOBLE TOQUE PARA CAMBIAR) -->
+      <section id="clock-view" class="screen" data-face="0">
+        <!-- Carátula 0: Pixel Apilado -->
+        <div class="clock-face cf-pixel">
+          <div class="cf-pixel-time">
+            <div class="cf-pixel-h js-clock-h">00</div>
+            <div class="cf-pixel-m js-clock-m">00</div>
+          </div>
+          <div class="cf-pixel-badge">
+            <svg viewBox="0 0 100 100">
+              <path d="M50 3 C57 3 61 10 68 12 C75 14 82 11 86 17 C90 23 86 30 89 37 C92 44 98 47 98 54 C98 61 91 64 89 71 C86 78 90 85 85 90 C80 95 73 91 66 93 C59 95 56 100 50 100 C44 100 41 95 34 93 C27 91 20 95 15 90 C10 85 14 78 11 71 C9 64 2 61 2 54 C2 47 8 44 11 37 C14 30 10 23 14 17 C18 11 25 14 32 12 C39 10 43 3 50 3 Z"/>
+            </svg>
+            <span class="cf-pixel-temp js-clock-temp">--°</span>
+          </div>
+        </div>
+
+        <!-- Carátula 1: Bloques Flip M3 -->
+        <div class="clock-face cf-flip">
+          <div class="cf-flip-row">
+            <div class="cf-flip-card js-clock-h">00</div>
+            <div class="cf-flip-colon">:</div>
+            <div class="cf-flip-card js-clock-m">00</div>
+          </div>
+          <div class="cf-flip-temp js-clock-temp">--°</div>
+        </div>
+
+        <!-- Carátula 2: Analógico Material You -->
+        <div class="clock-face cf-analog">
+          <div class="cf-analog-dial">
+            <svg viewBox="0 0 200 200">
+              <path fill="var(--md-surface-container)" d="M100 6 C114 6 122 20 136 24 C150 28 164 22 172 34 C180 46 172 60 178 74 C184 88 196 94 196 108 C196 122 182 128 178 142 C172 156 180 170 170 180 C160 190 146 182 132 186 C118 190 112 198 100 198 C88 198 82 190 68 186 C54 182 40 190 30 180 C20 170 28 156 22 142 C18 128 4 122 4 108 C4 94 16 88 22 74 C28 60 20 46 28 34 C36 22 50 28 64 24 C78 20 86 6 100 6 Z"/>
+              <line id="analog-hour" x1="100" y1="100" x2="100" y2="54" stroke="var(--md-primary)" stroke-width="11" stroke-linecap="round"/>
+              <line id="analog-min" x1="100" y1="100" x2="100" y2="34" stroke="var(--md-on-surface)" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="8" fill="var(--md-primary)"/>
+            </svg>
+          </div>
+          <div class="cf-analog-temp-card">
+            <span class="cf-analog-temp js-clock-temp">--°</span>
+          </div>
+        </div>
+
+        <!-- Carátula 3: Contraste Tipográfico + Fondo Vivo -->
+        <div class="clock-face cf-contrast">
+          <div class="cf-contrast-glow"></div>
+          <div class="cf-contrast-time">
+            <span class="cf-contrast-h js-clock-h">00</span>
+            <span class="cf-contrast-c">:</span>
+            <span class="cf-contrast-m js-clock-m">00</span>
+          </div>
+          <div class="cf-contrast-temp js-clock-temp">--°</div>
+        </div>
+
+        <!-- Carátula 4: Editorial Asimétrico -->
+        <div class="clock-face cf-editorial">
+          <div class="cf-editorial-time js-clock-full">00:00</div>
+          <div class="cf-editorial-block js-clock-temp">--°</div>
+        </div>
       </section>
 
       <!-- PANTALLA 2 (DERECHA): CLIMA + CALENDARIO + ICONOS -->
@@ -730,52 +551,53 @@
     const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
     const LIGHT_WEBHOOK_STORAGE_KEY = "ifttt_light_webhook";
 
-    const LAT = -27.4692;
-    const LON = -58.8306;
-    const NIGHT_START_HOUR = 23;
-    const NIGHT_END_HOUR = 7;
-    const MUSIC_IDLE_TIMEOUT_MS = 30000;
+    const LAT = -27.4692, LON = -58.8306;
+    const NIGHT_START_HOUR = 23, NIGHT_END_HOUR = 7, MUSIC_IDLE_TIMEOUT_MS = 30000;
 
-    // Paletas Material You
     const ACCENT_THEMES = [
-      { p: "#a8c7fa", onP: "#062e6f", sc: "#333b4a", onSc: "#d3e3fd" }, // Azul Pixel
-      { p: "#d0bcff", onP: "#381e72", sc: "#4a4458", onSc: "#e8def8" }, // Lavanda
-      { p: "#a6d3a0", onP: "#0f3811", sc: "#364b35", onSc: "#c4eed0" }, // Verde Menta
-      { p: "#ffb784", onP: "#4e2600", sc: "#554032", onSc: "#ffdcc2" }, // Durazno
-      { p: "#ffb1c8", onP: "#5e1133", sc: "#5b3f47", onSc: "#ffd9e2" }  // Rosa
+      { p: "#a8c7fa", onP: "#062e6f", sc: "#333b4a", onSc: "#d3e3fd" },
+      { p: "#d0bcff", onP: "#381e72", sc: "#4a4458", onSc: "#e8def8" },
+      { p: "#a6d3a0", onP: "#0f3811", sc: "#364b35", onSc: "#c4eed0" },
+      { p: "#ffb784", onP: "#4e2600", sc: "#554032", onSc: "#ffdcc2" },
+      { p: "#ffb1c8", onP: "#5e1133", sc: "#5b3f47", onSc: "#ffd9e2" }
     ];
     let accentIndex = Number(localStorage.getItem("sc_accent_idx") || 0) % ACCENT_THEMES.length;
+    let clockFaceIndex = Number(localStorage.getItem("sc_clock_face") || 0) % 5;
 
-    let currentScreen = 1;
-    let manualNightOverride = null;
-    let lyricsOnlyMode = false;
-    let lightIsOn = false;
-
+    let currentScreen = 1, manualNightOverride = null, lyricsOnlyMode = false, lightIsOn = false;
     let brightnessMode = localStorage.getItem("sc_bright_mode") || "auto";
     let manualBrightness = Number(localStorage.getItem("sc_bright_level") || 80);
-    let drawerOpen = false;
-    let lastHwBrightSent = -1;
-    let hwBrightTimer = null;
+    let drawerOpen = false, lastHwBrightSent = -1, hwBrightTimer = null;
 
-    let currentTrackId = null;
-    let isPlaying = false;
-    let isShuffle = false;
-    let hasActiveTrack = false;
-    let musicIdleSince = null;
-    let trackDurationMs = 0;
-    let trackProgressMs = 0;
-    let lastProgressSync = 0;
-    let syncedLyrics = [];
-    let activeLyricIndex = -1;
+    let currentTrackId = null, isPlaying = false, isShuffle = false, hasActiveTrack = false;
+    let musicIdleSince = null, trackDurationMs = 0, trackProgressMs = 0, lastProgressSync = 0;
+    let syncedLyrics = [], activeLyricIndex = -1;
 
     function applyAccentTheme(idx) {
-      const t = ACCENT_THEMES[idx % ACCENT_THEMES.length];
-      const r = document.documentElement.style;
+      const t = ACCENT_THEMES[idx % ACCENT_THEMES.length], r = document.documentElement.style;
       r.setProperty("--md-primary", t.p);
       r.setProperty("--md-on-primary", t.onP);
       r.setProperty("--md-secondary-container", t.sc);
       r.setProperty("--md-on-secondary-container", t.onSc);
     }
+
+    function applyClockFace(idx) {
+      clockFaceIndex = idx % 5;
+      document.getElementById("clock-view").setAttribute("data-face", String(clockFaceIndex));
+      localStorage.setItem("sc_clock_face", String(clockFaceIndex));
+    }
+
+    // Doble toque sobre el reloj para rotar carátulas
+    let lastClockTap = 0;
+    document.getElementById("clock-view").addEventListener("click", function () {
+      const nowMs = Date.now();
+      if (nowMs - lastClockTap < 360) {
+        applyClockFace(clockFaceIndex + 1);
+        lastClockTap = 0;
+      } else {
+        lastClockTap = nowMs;
+      }
+    });
 
     // ================= BRILLO GRADUAL + WALLPANEL =================
     function getScheduledAutoBrightness(now) {
@@ -797,19 +619,15 @@
       const hwVal = Math.max(15, Math.min(255, Math.round((levelPct / 100) * 255)));
       if (hwVal === lastHwBrightSent) return;
       lastHwBrightSent = hwVal;
-
       clearTimeout(hwBrightTimer);
       hwBrightTimer = setTimeout(async function () {
         try {
           await fetch("http://127.0.0.1:2971/api/command", {
-            method: "POST",
-            mode: "no-cors",
-            body: JSON.stringify({ brightness: hwVal })
+            method: "POST", mode: "no-cors", body: JSON.stringify({ brightness: hwVal })
           });
           document.getElementById("dimmer-veil").style.opacity = "0";
         } catch (e) {
-          const veilOpacity = ((100 - levelPct) / 100) * 0.88;
-          document.getElementById("dimmer-veil").style.opacity = veilOpacity.toFixed(3);
+          document.getElementById("dimmer-veil").style.opacity = (((100 - levelPct) / 100) * 0.88).toFixed(3);
         }
       }, 100);
     }
@@ -817,7 +635,6 @@
     function applyBrightness(now) {
       let level = brightnessMode === "auto" ? getScheduledAutoBrightness(now || getArgentinaNow()) : manualBrightness;
       level = Math.max(15, Math.min(100, Math.round(level)));
-
       document.getElementById("brightness-pct").textContent = level + "%";
       document.getElementById("brightness-slider").value = String(level);
       document.getElementById("btn-bright-auto").classList.toggle("active", brightnessMode === "auto");
@@ -827,50 +644,35 @@
 
     document.getElementById("brightness-backdrop").addEventListener("click", function () { setDrawerOpen(false); });
     document.getElementById("btn-bright-auto").addEventListener("click", function () {
-      brightnessMode = "auto";
-      localStorage.setItem("sc_bright_mode", "auto");
-      updateClockAndNight();
+      brightnessMode = "auto"; localStorage.setItem("sc_bright_mode", "auto"); updateClockAndNight();
     });
     document.getElementById("btn-bright-manual").addEventListener("click", function () {
-      brightnessMode = "manual";
-      localStorage.setItem("sc_bright_mode", "manual");
-      localStorage.setItem("sc_bright_level", String(manualBrightness));
-      updateClockAndNight();
+      brightnessMode = "manual"; localStorage.setItem("sc_bright_mode", "manual");
+      localStorage.setItem("sc_bright_level", String(manualBrightness)); updateClockAndNight();
     });
     document.getElementById("brightness-slider").addEventListener("input", function () {
-      manualBrightness = Number(this.value);
-      brightnessMode = "manual";
-      localStorage.setItem("sc_bright_mode", "manual");
-      localStorage.setItem("sc_bright_level", String(manualBrightness));
+      manualBrightness = Number(this.value); brightnessMode = "manual";
+      localStorage.setItem("sc_bright_mode", "manual"); localStorage.setItem("sc_bright_level", String(manualBrightness));
       applyBrightness(getArgentinaNow());
     });
 
     // ================= WEBHOOK IFTTT =================
     function getLightWebhook() { return localStorage.getItem(LIGHT_WEBHOOK_STORAGE_KEY) || ""; }
-
     function captureLightWebhookFromUrl() {
       let webhook = "";
-      if (window.location.hash.indexOf("light_webhook=") !== -1) {
-        webhook = new URLSearchParams(window.location.hash.slice(1)).get("light_webhook") || "";
-      } else if (window.location.search.indexOf("light_webhook=") !== -1) {
-        webhook = new URLSearchParams(window.location.search).get("light_webhook") || "";
-      }
+      if (window.location.hash.indexOf("light_webhook=") !== -1) webhook = new URLSearchParams(window.location.hash.slice(1)).get("light_webhook") || "";
+      else if (window.location.search.indexOf("light_webhook=") !== -1) webhook = new URLSearchParams(window.location.search).get("light_webhook") || "";
       if (webhook.trim()) {
         localStorage.setItem(LIGHT_WEBHOOK_STORAGE_KEY, webhook.trim());
         window.history.replaceState({}, document.title, REDIRECT_URI);
       }
     }
-
     function promptLightWebhook() {
       const input = window.prompt("Pegá la URL del webhook de IFTTT (dejalo vacío para borrar):", getLightWebhook());
       if (input === null) return false;
       const trimmed = input.trim();
-      if (trimmed) {
-        localStorage.setItem(LIGHT_WEBHOOK_STORAGE_KEY, trimmed);
-        return true;
-      }
-      localStorage.removeItem(LIGHT_WEBHOOK_STORAGE_KEY);
-      return false;
+      if (trimmed) { localStorage.setItem(LIGHT_WEBHOOK_STORAGE_KEY, trimmed); return true; }
+      localStorage.removeItem(LIGHT_WEBHOOK_STORAGE_KEY); return false;
     }
 
     // ================= NAVEGACIÓN Y GESTOS =================
@@ -878,9 +680,7 @@
       const target = Math.max(0, Math.min(2, idx));
       currentScreen = target;
       document.getElementById("carousel").style.transform = "translateX(" + (-target * 800) + "px)";
-      document.querySelectorAll(".pager-dot").forEach(function (dot, i) {
-        dot.classList.toggle("active", i === target);
-      });
+      document.querySelectorAll(".pager-dot").forEach(function (dot, i) { dot.classList.toggle("active", i === target); });
       document.body.classList.toggle("music-tint", target === 0);
 
       if (target === 0) {
@@ -891,8 +691,7 @@
         refreshMarquees();
         if (lyricsOnlyMode) requestAnimationFrame(function () { scrollActiveLyric(false); });
       } else {
-        musicIdleSince = null;
-        resetAmbientColor();
+        musicIdleSince = null; resetAmbientColor();
       }
       updateClockAndNight();
     }
@@ -902,32 +701,22 @@
 
     function handleGestureEnd(endX, endY) {
       if (touchTarget && touchTarget.id === "brightness-slider") return;
-      const dx = endX - touchStartX;
-      const dy = endY - touchStartY;
-
+      const dx = endX - touchStartX, dy = endY - touchStartY;
       if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.25) {
         if (dy < 0 && !drawerOpen) {
           if (currentScreen === 0 && lyricsOnlyMode && touchStartY < window.innerHeight * 0.72) return;
-          setDrawerOpen(true);
-          return;
+          setDrawerOpen(true); return;
         }
-        if (dy > 0 && drawerOpen) {
-          setDrawerOpen(false);
-          return;
-        }
+        if (dy > 0 && drawerOpen) { setDrawerOpen(false); return; }
       }
-
       if (!drawerOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        if (dx > 0) goToScreen(currentScreen - 1);
-        else goToScreen(currentScreen + 1);
+        if (dx > 0) goToScreen(currentScreen - 1); else goToScreen(currentScreen + 1);
       }
     }
 
     appEl.addEventListener("touchstart", function (e) {
       if (e.touches.length !== 1) return;
-      touchTarget = e.target;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
+      touchTarget = e.target; touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY;
     }, { passive: true });
     appEl.addEventListener("touchend", function (e) {
       if (e.changedTouches.length) handleGestureEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
@@ -936,9 +725,7 @@
       isDragging = true; touchTarget = e.target; touchStartX = e.clientX; touchStartY = e.clientY;
     });
     appEl.addEventListener("mouseup", function (e) {
-      if (!isDragging) return;
-      isDragging = false;
-      handleGestureEnd(e.clientX, e.clientY);
+      if (!isDragging) return; isDragging = false; handleGestureEnd(e.clientX, e.clientY);
     });
     document.querySelectorAll(".pager-dot").forEach(function (dot) {
       dot.addEventListener("click", function () { goToScreen(Number(this.getAttribute("data-screen"))); });
@@ -952,7 +739,6 @@
     let lastRenderedDay = -1;
 
     function pad2(n) { return n < 10 ? "0" + n : "" + n; }
-
     function getArgentinaNow() {
       try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Cordoba" })); }
       catch (e) { return new Date(); }
@@ -960,14 +746,20 @@
 
     function updateClockAndNight() {
       const now = getArgentinaNow();
-      const timeStr = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
-      document.getElementById("clock-time").textContent = timeStr;
+      const hNum = now.getHours(), mNum = now.getMinutes();
+      const hStr = pad2(hNum), mStr = pad2(mNum), timeStr = hStr + ":" + mStr;
+
+      document.querySelectorAll(".js-clock-h").forEach(function (el) { el.textContent = hStr; });
+      document.querySelectorAll(".js-clock-m").forEach(function (el) { el.textContent = mStr; });
+      document.querySelectorAll(".js-clock-full").forEach(function (el) { el.textContent = timeStr; });
       document.getElementById("music-clock").textContent = timeStr;
 
-      if (now.getDate() !== lastRenderedDay) {
-        lastRenderedDay = now.getDate();
-        renderWeekCalendar(now);
-      }
+      const hDeg = ((hNum % 12) + mNum / 60) * 30;
+      const mDeg = mNum * 6;
+      document.getElementById("analog-hour").setAttribute("transform", "rotate(" + hDeg + " 100 100)");
+      document.getElementById("analog-min").setAttribute("transform", "rotate(" + mDeg + " 100 100)");
+
+      if (now.getDate() !== lastRenderedDay) { lastRenderedDay = now.getDate(); renderWeekCalendar(now); }
 
       if (currentScreen === 0) {
         if (isPlaying) musicIdleSince = null;
@@ -977,8 +769,7 @@
         }
       }
 
-      const h = now.getHours();
-      const isNightHours = (h >= NIGHT_START_HOUR || h < NIGHT_END_HOUR);
+      const isNightHours = (hNum >= NIGHT_START_HOUR || hNum < NIGHT_END_HOUR);
       const shouldNight = manualNightOverride !== null ? manualNightOverride : (isNightHours && !(currentScreen === 0 && isPlaying));
       document.body.classList.toggle("night-mode", shouldNight);
       document.getElementById("icon-night").innerHTML = shouldNight ? ICON_SUN : ICON_MOON;
@@ -1010,26 +801,19 @@
     function applyMarquee(wrapId, innerId) {
       const wrap = document.getElementById(wrapId), inner = document.getElementById(innerId);
       if (!wrap || !inner) return;
-      inner.classList.remove("scrolling");
-      inner.style.removeProperty("--marquee-dist");
-      inner.style.removeProperty("--marquee-dur");
+      inner.classList.remove("scrolling"); inner.style.removeProperty("--marquee-dist"); inner.style.removeProperty("--marquee-dur");
       void inner.offsetWidth;
       const overflow = inner.scrollWidth - wrap.clientWidth;
       if (overflow > 4) {
         const dist = overflow + 14;
-        const dur = Math.max(7, Math.round((dist / 28 + 4.5) * 10) / 10);
         inner.style.setProperty("--marquee-dist", "-" + dist + "px");
-        inner.style.setProperty("--marquee-dur", dur + "s");
+        inner.style.setProperty("--marquee-dur", Math.max(7, Math.round((dist / 28 + 4.5) * 10) / 10) + "s");
         inner.classList.add("scrolling");
       }
     }
-
     function refreshMarquees() {
       if (lyricsOnlyMode || currentScreen !== 0) return;
-      requestAnimationFrame(function () {
-        applyMarquee("title-wrap", "track-title");
-        applyMarquee("artist-wrap", "track-artist");
-      });
+      requestAnimationFrame(function () { applyMarquee("title-wrap", "track-title"); applyMarquee("artist-wrap", "track-artist"); });
     }
 
     // ================= CLIMA =================
@@ -1046,20 +830,18 @@
 
     async function fetchWeather() {
       try {
-        const url = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
+        const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
           "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day" +
-          "&hourly=precipitation_probability&forecast_days=1&timezone=America%2FArgentina%2FCordoba";
-        const res = await fetch(url);
+          "&hourly=precipitation_probability&forecast_days=1&timezone=America%2FArgentina%2FCordoba");
         if (!res.ok) return;
-        const data = await res.json();
-        const cur = data.current;
+        const data = await res.json(), cur = data.current;
         const info = weatherInfoFromCode(cur.weather_code, cur.is_day === 1);
         const tempRounded = Math.round(cur.temperature_2m) + "°";
         const nowHour = getArgentinaNow().getHours();
         const rainProb = (data.hourly && data.hourly.precipitation_probability && data.hourly.precipitation_probability[nowHour] != null)
           ? data.hourly.precipitation_probability[nowHour] : 0;
 
-        document.getElementById("clock-temp").textContent = tempRounded;
+        document.querySelectorAll(".js-clock-temp").forEach(function (el) { el.textContent = tempRounded; });
         document.getElementById("weather-icon").textContent = info.icon;
         document.getElementById("weather-temp").textContent = tempRounded;
         document.getElementById("weather-desc").textContent = info.text + " · Corrientes";
@@ -1071,62 +853,42 @@
 
     // ================= SPOTIFY OAUTH PKCE =================
     function generateRandomString(len) {
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
-      const arr = new Uint8Array(len);
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~", arr = new Uint8Array(len);
       window.crypto.getRandomValues(arr);
-      let out = "";
-      for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
-      return out;
+      let out = ""; for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length]; return out;
     }
-
     async function sha256(plain) { return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(plain)); }
-
     function base64urlEncode(buf) {
       let str = "", bytes = new Uint8Array(buf);
       for (let i = 0; i < bytes.byteLength; i++) str += String.fromCharCode(bytes[i]);
       return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
-
     function checkScopeUpgrade() {
-      const savedScopes = localStorage.getItem("sp_scopes");
-      const hasToken = !!localStorage.getItem("sp_access_token") || !!localStorage.getItem("sp_refresh_token");
-      if (hasToken && savedScopes !== SCOPES) {
-        localStorage.removeItem("sp_access_token");
-        localStorage.removeItem("sp_refresh_token");
-        localStorage.removeItem("sp_expires_at");
+      const saved = localStorage.getItem("sp_scopes");
+      if ((localStorage.getItem("sp_access_token") || localStorage.getItem("sp_refresh_token")) && saved !== SCOPES) {
+        localStorage.removeItem("sp_access_token"); localStorage.removeItem("sp_refresh_token"); localStorage.removeItem("sp_expires_at");
       }
     }
-
     async function startSpotifyLogin() {
-      const verifier = generateRandomString(64);
-      localStorage.setItem("sp_verifier", verifier);
+      const verifier = generateRandomString(64); localStorage.setItem("sp_verifier", verifier);
       const challenge = base64urlEncode(await sha256(verifier));
-      const params = new URLSearchParams({
+      window.location.href = "https://accounts.spotify.com/authorize?" + new URLSearchParams({
         response_type: "code", client_id: SPOTIFY_CLIENT_ID, scope: SCOPES,
         code_challenge_method: "S256", code_challenge: challenge, redirect_uri: REDIRECT_URI
-      });
-      window.location.href = "https://accounts.spotify.com/authorize?" + params.toString();
+      }).toString();
     }
-
     async function handleSpotifyCallback() {
-      const code = new URLSearchParams(window.location.search).get("code");
-      const verifier = localStorage.getItem("sp_verifier");
+      const code = new URLSearchParams(window.location.search).get("code"), verifier = localStorage.getItem("sp_verifier");
       if (!code || !verifier) return;
       try {
         const res = await fetch("https://accounts.spotify.com/api/token", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: new URLSearchParams({
-            client_id: SPOTIFY_CLIENT_ID, grant_type: "authorization_code",
-            code: code, redirect_uri: REDIRECT_URI, code_verifier: verifier
-          }).toString()
+          method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ client_id: SPOTIFY_CLIENT_ID, grant_type: "authorization_code", code: code, redirect_uri: REDIRECT_URI, code_verifier: verifier }).toString()
         });
-        const data = await res.json();
-        if (data.access_token) saveTokens(data);
+        const data = await res.json(); if (data.access_token) saveTokens(data);
       } catch (e) {}
       window.history.replaceState({}, document.title, REDIRECT_URI);
     }
-
     function saveTokens(data) {
       localStorage.setItem("sp_access_token", data.access_token);
       if (data.refresh_token) localStorage.setItem("sp_refresh_token", data.refresh_token);
@@ -1134,51 +896,35 @@
       localStorage.setItem("sp_expires_at", String(Date.now() + (data.expires_in - 120) * 1000));
       updateSpotifyButtons();
     }
-
     async function getValidAccessToken() {
-      const token = localStorage.getItem("sp_access_token");
-      const refresh = localStorage.getItem("sp_refresh_token");
+      const token = localStorage.getItem("sp_access_token"), refresh = localStorage.getItem("sp_refresh_token");
       const expiresAt = Number(localStorage.getItem("sp_expires_at") || 0);
       if (!token && !refresh) return null;
       if (token && Date.now() < expiresAt) return token;
       if (!refresh) return null;
       try {
         const res = await fetch("https://accounts.spotify.com/api/token", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams({ client_id: SPOTIFY_CLIENT_ID, grant_type: "refresh_token", refresh_token: refresh }).toString()
         });
-        const data = await res.json();
-        if (data.access_token) { saveTokens(data); return data.access_token; }
+        const data = await res.json(); if (data.access_token) { saveTokens(data); return data.access_token; }
       } catch (e) {}
       return null;
     }
-
     function updateSpotifyButtons() {
       const hasToken = !!localStorage.getItem("sp_refresh_token") || !!localStorage.getItem("sp_access_token");
       document.getElementById("btn-spotify-login").style.display = hasToken ? "none" : "flex";
     }
-
     function updatePlayPauseIcon() {
       document.getElementById("btn-play-pause").classList.toggle("is-playing", isPlaying);
       document.getElementById("progress-bar").classList.toggle("is-playing", isPlaying);
       document.getElementById("icon-play-pause").innerHTML = isPlaying
-        ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
-        : '<path d="M8 5v14l11-7z"/>';
+        ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
     }
-
-    function updateShuffleButton() {
-      document.getElementById("btn-shuffle").classList.toggle("shuffle-on", isShuffle);
-    }
-
+    function updateShuffleButton() { document.getElementById("btn-shuffle").classList.toggle("shuffle-on", isShuffle); }
     async function spotifyControl(method, endpoint) {
-      const token = await getValidAccessToken();
-      if (!token) return;
-      try {
-        await fetch("https://api.spotify.com/v1/me/player/" + endpoint, {
-          method: method, headers: { Authorization: "Bearer " + token }
-        });
-      } catch (e) {}
+      const token = await getValidAccessToken(); if (!token) return;
+      try { await fetch("https://api.spotify.com/v1/me/player/" + endpoint, { method: method, headers: { Authorization: "Bearer " + token } }); } catch (e) {}
     }
 
     // ================= COLOR DINÁMICO =================
@@ -1189,25 +935,20 @@
         ctx.drawImage(img, 0, 0, 24, 24);
         const data = ctx.getImageData(0, 0, 24, 24).data;
         let best1 = [42, 58, 92], bestScore1 = -1, rSum = 0, gSum = 0, bSum = 0, count = 0;
-
         for (let i = 0; i < data.length; i += 4) {
           const r = data[i], g = data[i + 1], b = data[i + 2];
-          const max = Math.max(r, g, b), min = Math.min(r, g, b);
-          const lum = (max + min) / 2, sat = max === 0 ? 0 : (max - min) / max;
+          const max = Math.max(r, g, b), min = Math.min(r, g, b), lum = (max + min) / 2, sat = max === 0 ? 0 : (max - min) / max;
           if (lum > 25 && lum < 225) {
             rSum += r; gSum += g; bSum += b; count++;
             const score = sat * 1.6 + (1 - Math.abs(lum - 125) / 125);
             if (score > bestScore1) { bestScore1 = score; best1 = [r, g, b]; }
           }
         }
-        const avg = count > 0
-          ? [Math.round(rSum / count * 0.7), Math.round(gSum / count * 0.7), Math.round(bSum / count * 0.7)]
-          : [20, 24, 34];
+        const avg = count > 0 ? [Math.round(rSum / count * 0.7), Math.round(gSum / count * 0.7), Math.round(bSum / count * 0.7)] : [20, 24, 34];
         document.documentElement.style.setProperty("--c1", best1.join(","));
         document.documentElement.style.setProperty("--c2", avg.join(","));
       } catch (e) { resetAmbientColor(); }
     }
-
     function resetAmbientColor() {
       document.documentElement.style.setProperty("--c1", "42, 58, 92");
       document.documentElement.style.setProperty("--c2", "20, 24, 34");
@@ -1226,7 +967,6 @@
       }
       return result;
     }
-
     async function fetchLyrics(artist, title, album, durationSec) {
       const panel = document.getElementById("lyrics-panel");
       panel.innerHTML = '<div class="lyrics-empty">Buscando letra...</div>';
@@ -1238,46 +978,34 @@
         if (!res.ok) throw new Error();
         const data = await res.json();
         if (data.syncedLyrics) {
-          syncedLyrics = parseLRC(data.syncedLyrics);
-          panel.innerHTML = "";
+          syncedLyrics = parseLRC(data.syncedLyrics); panel.innerHTML = "";
           syncedLyrics.forEach(function (item, idx) {
-            const div = document.createElement("div");
-            div.className = "lyric-line"; div.id = "lyric-" + idx; div.textContent = item.text;
-            panel.appendChild(div);
+            const div = document.createElement("div"); div.className = "lyric-line"; div.id = "lyric-" + idx; div.textContent = item.text; panel.appendChild(div);
           });
-          panel.scrollTop = 0;
-          return;
+          panel.scrollTop = 0; return;
         }
         if (data.plainLyrics) {
           panel.innerHTML = "";
           data.plainLyrics.split("\n").forEach(function (line) {
             if (!line.trim()) return;
-            const div = document.createElement("div");
-            div.className = "lyric-line"; div.style.color = "rgba(227,226,230,0.82)"; div.style.fontSize = "28px";
+            const div = document.createElement("div"); div.className = "lyric-line"; div.style.color = "rgba(227,226,230,0.82)"; div.style.fontSize = "28px";
             div.textContent = line; panel.appendChild(div);
           });
-          panel.scrollTop = 0;
-          return;
+          panel.scrollTop = 0; return;
         }
       } catch (e) {}
       panel.innerHTML = '<div class="lyrics-empty">Sin letra sincronizada para este tema</div>';
     }
-
     function scrollActiveLyric(smooth) {
       if (activeLyricIndex < 0) return;
-      const activeEl = document.getElementById("lyric-" + activeLyricIndex);
-      const panel = document.getElementById("lyrics-panel");
+      const activeEl = document.getElementById("lyric-" + activeLyricIndex), panel = document.getElementById("lyrics-panel");
       if (!activeEl || !panel || panel.clientHeight === 0) return;
       panel.scrollTo({ top: Math.max(0, activeEl.offsetTop - (panel.clientHeight - activeEl.clientHeight) / 2), behavior: smooth ? "smooth" : "auto" });
     }
-
     function updateLyricHighlight(currentMs) {
       if (!syncedLyrics.length) return;
       let newIdx = -1;
-      for (let i = 0; i < syncedLyrics.length; i++) {
-        if (currentMs >= syncedLyrics[i].timeMs - 250) newIdx = i;
-        else break;
-      }
+      for (let i = 0; i < syncedLyrics.length; i++) { if (currentMs >= syncedLyrics[i].timeMs - 250) newIdx = i; else break; }
       if (newIdx !== activeLyricIndex) {
         activeLyricIndex = newIdx;
         for (let i = 0; i < syncedLyrics.length; i++) {
@@ -1293,11 +1021,8 @@
       const totalSec = Math.max(0, Math.floor(ms / 1000));
       return Math.floor(totalSec / 60) + ":" + pad2(totalSec % 60);
     }
-
     async function pollSpotify() {
-      const token = await getValidAccessToken();
-      updateSpotifyButtons();
-      if (!token) return;
+      const token = await getValidAccessToken(); updateSpotifyButtons(); if (!token) return;
       try {
         const res = await fetch("https://api.spotify.com/v1/me/player", { headers: { Authorization: "Bearer " + token } });
         if (res.status === 204 || res.status === 404) {
@@ -1306,42 +1031,28 @@
           return;
         }
         if (!res.ok) return;
-        const data = await res.json();
-        if (!data || !data.item) return;
+        const data = await res.json(); if (!data || !data.item) return;
 
-        hasActiveTrack = true;
-        isPlaying = !!data.is_playing;
-        isShuffle = !!data.shuffle_state;
-        trackDurationMs = data.item.duration_ms || 0;
-        trackProgressMs = data.progress_ms || 0;
-        lastProgressSync = Date.now();
-        updatePlayPauseIcon();
-        updateShuffleButton();
+        hasActiveTrack = true; isPlaying = !!data.is_playing; isShuffle = !!data.shuffle_state;
+        trackDurationMs = data.item.duration_ms || 0; trackProgressMs = data.progress_ms || 0; lastProgressSync = Date.now();
+        updatePlayPauseIcon(); updateShuffleButton();
 
         if (data.item.id !== currentTrackId) {
           currentTrackId = data.item.id;
-          const title = data.item.name;
-          const artist = data.item.artists.map(function (a) { return a.name; }).join(", ");
+          const title = data.item.name, artist = data.item.artists.map(function (a) { return a.name; }).join(", ");
           const album = data.item.album ? data.item.album.name : "";
           const artUrl = (data.item.album && data.item.album.images && data.item.album.images.length) ? data.item.album.images[0].url : "";
 
           document.getElementById("track-title").textContent = title;
           document.getElementById("track-artist").textContent = artist;
           document.getElementById("time-total").textContent = formatMs(trackDurationMs);
-
-          const img = document.getElementById("album-art");
-          img.onload = function () { applyAmbientFromImage(img); };
-          img.src = artUrl;
-
-          fetchLyrics(data.item.artists[0].name, title, album, trackDurationMs / 1000);
-          refreshMarquees();
+          const img = document.getElementById("album-art"); img.onload = function () { applyAmbientFromImage(img); }; img.src = artUrl;
+          fetchLyrics(data.item.artists[0].name, title, album, trackDurationMs / 1000); refreshMarquees();
         }
-
         if (isPlaying) musicIdleSince = null;
         else if (currentScreen === 0 && musicIdleSince === null) musicIdleSince = Date.now();
       } catch (e) {}
     }
-
     function tickProgress() {
       if (!hasActiveTrack || trackDurationMs <= 0) return;
       const estimated = isPlaying ? Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync)) : trackProgressMs;
@@ -1354,10 +1065,8 @@
     function setLyricsMode(enable) {
       lyricsOnlyMode = enable;
       document.getElementById("music-view").classList.toggle("lyrics-only", lyricsOnlyMode);
-      if (lyricsOnlyMode) requestAnimationFrame(function () { scrollActiveLyric(false); });
-      else refreshMarquees();
+      if (lyricsOnlyMode) requestAnimationFrame(function () { scrollActiveLyric(false); }); else refreshMarquees();
     }
-
     document.getElementById("btn-spotify-login").addEventListener("click", startSpotifyLogin);
     document.getElementById("btn-toggle-lyrics").addEventListener("click", function () { setLyricsMode(true); });
     document.getElementById("btn-exit-lyrics").addEventListener("click", function () { setLyricsMode(false); });
@@ -1374,12 +1083,10 @@
     const lightBtn = document.getElementById("btn-light");
     let lightHoldTimer = null, lightHoldTriggered = false;
     function startLightHold() {
-      lightHoldTriggered = false;
-      clearTimeout(lightHoldTimer);
+      lightHoldTriggered = false; clearTimeout(lightHoldTimer);
       lightHoldTimer = setTimeout(function () { lightHoldTriggered = true; promptLightWebhook(); }, 1000);
     }
     function cancelLightHold() { clearTimeout(lightHoldTimer); }
-
     lightBtn.addEventListener("touchstart", startLightHold, { passive: true });
     lightBtn.addEventListener("touchend", cancelLightHold, { passive: true });
     lightBtn.addEventListener("touchcancel", cancelLightHold, { passive: true });
@@ -1389,43 +1096,25 @@
     lightBtn.addEventListener("click", async function () {
       if (lightHoldTriggered) { lightHoldTriggered = false; return; }
       let webhookUrl = getLightWebhook();
-      if (!webhookUrl) {
-        if (!promptLightWebhook()) return;
-        webhookUrl = getLightWebhook();
-      }
-      lightIsOn = !lightIsOn;
-      this.classList.toggle("light-on", lightIsOn);
+      if (!webhookUrl) { if (!promptLightWebhook()) return; webhookUrl = getLightWebhook(); }
+      lightIsOn = !lightIsOn; this.classList.toggle("light-on", lightIsOn);
       try { await fetch(webhookUrl, { mode: "no-cors" }); } catch (e) {}
     });
 
     document.getElementById("btn-shuffle").addEventListener("click", async function () {
-      isShuffle = !isShuffle;
-      updateShuffleButton();
-      await spotifyControl("PUT", "shuffle?state=" + (isShuffle ? "true" : "false"));
-      setTimeout(pollSpotify, 500);
+      isShuffle = !isShuffle; updateShuffleButton();
+      await spotifyControl("PUT", "shuffle?state=" + (isShuffle ? "true" : "false")); setTimeout(pollSpotify, 500);
     });
     document.getElementById("btn-play-pause").addEventListener("click", async function () {
-      const action = isPlaying ? "pause" : "play";
-      isPlaying = !isPlaying;
+      const action = isPlaying ? "pause" : "play"; isPlaying = !isPlaying;
       musicIdleSince = isPlaying ? null : Date.now();
       if (!isPlaying) trackProgressMs = Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync));
       else lastProgressSync = Date.now();
-      updatePlayPauseIcon();
-      await spotifyControl("PUT", action);
-      setTimeout(pollSpotify, 500);
+      updatePlayPauseIcon(); await spotifyControl("PUT", action); setTimeout(pollSpotify, 500);
     });
-    document.getElementById("btn-next").addEventListener("click", async function () {
-      await spotifyControl("POST", "next");
-      setTimeout(pollSpotify, 500);
-    });
-    document.getElementById("btn-prev").addEventListener("click", async function () {
-      await spotifyControl("POST", "previous");
-      setTimeout(pollSpotify, 500);
-    });
-    document.addEventListener("click", function (e) {
-      const btn = e.target.closest("button");
-      if (btn) btn.blur();
-    });
+    document.getElementById("btn-next").addEventListener("click", async function () { await spotifyControl("POST", "next"); setTimeout(pollSpotify, 500); });
+    document.getElementById("btn-prev").addEventListener("click", async function () { await spotifyControl("POST", "previous"); setTimeout(pollSpotify, 500); });
+    document.addEventListener("click", function (e) { const btn = e.target.closest("button"); if (btn) btn.blur(); });
 
     // ================= AUTO-ESCALADO E INICIO =================
     function fitScreen() {
@@ -1437,6 +1126,7 @@
     (async function init() {
       fitScreen();
       applyAccentTheme(accentIndex);
+      applyClockFace(clockFaceIndex);
       captureLightWebhookFromUrl();
       checkScopeUpgrade();
       updateClockAndNight();
