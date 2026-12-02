@@ -24,6 +24,14 @@
       user-select: none;
     }
 
+    button,
+    button:focus,
+    button:active,
+    *:focus {
+      outline: none !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html, body {
       width: 100vw;
       height: 100vh;
@@ -733,7 +741,6 @@
       inner.style.removeProperty("--marquee-dist");
       inner.style.removeProperty("--marquee-dur");
 
-      // Forzar reflow para reiniciar la animación si cambió el tema
       void inner.offsetWidth;
 
       const overflow = inner.scrollWidth - wrap.clientWidth;
@@ -1258,6 +1265,12 @@
     document.getElementById("btn-prev").addEventListener("click", async function () {
       await spotifyControl("POST", "previous");
       setTimeout(pollSpotify, 500);
+    });
+
+    // Soltar foco automáticamente al tocar cualquier botón (evita recuadro naranja en WebView)
+    document.addEventListener("click", function (e) {
+      const btn = e.target.closest("button");
+      if (btn) btn.blur();
     });
 
     // ================= AUTO-ESCALADO =================
