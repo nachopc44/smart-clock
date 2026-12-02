@@ -6,15 +6,12 @@
   <title>Smart Clock</title>
   <style>
     :root {
-      /* Material Design 3 - Dark Theme (Google / Pixel Tonal Palette) */
       --md-bg: #121316;
       --md-surface: #1b1c20;
       --md-surface-container: #202228;
       --md-surface-container-high: #2a2d35;
       --md-primary: #a8c7fa;
       --md-on-primary: #062e6f;
-      --md-primary-container: #0842a0;
-      --md-on-primary-container: #d3e3fd;
       --md-secondary-container: #333b4a;
       --md-on-secondary-container: #d3e3fd;
       --md-on-surface: #e3e2e6;
@@ -24,8 +21,6 @@
       --md-on-amber-container: #ffdf9e;
       --md-green-container: #0f5223;
       --md-on-green-container: #c4eed0;
-
-      /* Colores dinámicos para la pantalla de música */
       --c1: 42, 58, 92;
       --c2: 20, 24, 34;
     }
@@ -38,11 +33,7 @@
       user-select: none;
     }
 
-    button,
-    button:focus,
-    button:active,
-    input:focus,
-    *:focus {
+    button, button:focus, button:active, input:focus, *:focus {
       outline: none !important;
       -webkit-tap-highlight-color: transparent;
     }
@@ -56,10 +47,9 @@
       font-family: "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    /* Fondo tonal dinámico (solo se tiñe en la pantalla de música) */
     #ambient-bg {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+      inset: 0;
       z-index: 0;
       background: var(--md-bg);
       transition: background 0.9s ease;
@@ -72,10 +62,9 @@
         #121316;
     }
 
-    /* Capa de atenuación de respaldo por software */
     #dimmer-veil {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+      inset: 0;
       z-index: 40;
       background: #000000;
       pointer-events: none;
@@ -87,7 +76,6 @@
       color: #ffdf9e;
     }
 
-    /* Contenedor fijo 800x480 con auto-escalado */
     #app {
       position: fixed;
       top: 50%;
@@ -99,7 +87,6 @@
       z-index: 10;
     }
 
-    /* Carrusel horizontal de 3 pantallas (0: Música, 1: Reloj, 2: Info) */
     #carousel {
       display: flex;
       width: 2400px;
@@ -119,7 +106,6 @@
       flex-direction: column;
     }
 
-    /* Indicador inferior estilo Material 3 */
     .pager-dots {
       position: absolute;
       bottom: 12px;
@@ -145,16 +131,16 @@
       background: var(--md-primary);
     }
 
-    /* ================= PANTALLA 1 (CENTRO): RELOJ MATERIAL YOU ================= */
+    /* ================= PANTALLA 1 (CENTRO): RELOJ ================= */
     #clock-view {
       align-items: center;
       justify-content: center;
     }
 
     .clock-hero-time {
-      font-size: 204px;
+      font-size: 214px;
       font-weight: 700;
-      line-height: 0.94;
+      line-height: 0.92;
       letter-spacing: -6px;
       font-variant-numeric: tabular-nums;
       color: var(--md-on-surface);
@@ -162,27 +148,30 @@
     }
 
     .clock-hero-temp {
-      margin-top: 18px;
-      padding: 8px 26px;
+      position: absolute;
+      top: calc(50% + 108px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 26px;
       border-radius: 999px;
       background: var(--md-surface-container);
       color: var(--md-primary);
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
-    /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY MATERIAL YOU ================= */
+    /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY ================= */
     #music-view {
       justify-content: center;
-      padding: 20px 28px 32px 28px;
+      padding: 18px 24px 30px 24px;
     }
 
     .music-topbar {
       position: absolute;
-      top: 16px;
-      left: 24px;
-      right: 24px;
+      top: 14px;
+      left: 20px;
+      right: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -202,8 +191,8 @@
 
     .lyrics-back-btn {
       display: none;
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: none;
       background: var(--md-surface-container-high);
@@ -213,14 +202,8 @@
       cursor: pointer;
       pointer-events: auto;
     }
-    .lyrics-back-btn svg {
-      width: 24px;
-      height: 24px;
-      fill: currentColor;
-    }
-    #music-view.lyrics-only .lyrics-back-btn {
-      display: flex;
-    }
+    .lyrics-back-btn svg { width: 26px; height: 26px; fill: currentColor; }
+    #music-view.lyrics-only .lyrics-back-btn { display: flex; }
 
     .music-body {
       flex: 1;
@@ -242,49 +225,30 @@
     }
 
     .cover-wrap {
-      width: 266px;
-      height: 266px;
+      width: 260px;
+      height: 260px;
       border-radius: 28px;
       overflow: hidden;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
       background: var(--md-surface-container-high);
-      margin-right: 30px;
+      margin-right: 28px;
       flex-shrink: 0;
     }
 
-    .cover-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .cover-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .track-meta {
       flex: 1;
       min-width: 0;
-      max-width: 448px;
+      max-width: 464px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
-    .marquee-wrap {
-      width: 100%;
-      overflow: hidden;
-      white-space: nowrap;
-      position: relative;
-    }
-
-    .marquee-inner {
-      display: inline-block;
-      white-space: nowrap;
-      transform: translateX(0);
-      will-change: transform;
-    }
-
-    .marquee-inner.scrolling {
-      animation: marquee-slide var(--marquee-dur, 10s) linear infinite;
-    }
+    .marquee-wrap { width: 100%; overflow: hidden; white-space: nowrap; position: relative; }
+    .marquee-inner { display: inline-block; white-space: nowrap; transform: translateX(0); will-change: transform; }
+    .marquee-inner.scrolling { animation: marquee-slide var(--marquee-dur, 10s) linear infinite; }
 
     @keyframes marquee-slide {
       0%, 16% { transform: translateX(0); }
@@ -292,66 +256,22 @@
       100% { transform: translateX(0); }
     }
 
-    .track-title {
-      font-size: 38px;
-      font-weight: 700;
-      line-height: 1.18;
-      color: var(--md-on-surface);
-    }
+    .track-title { font-size: 38px; font-weight: 700; line-height: 1.18; color: var(--md-on-surface); }
+    .track-artist { font-size: 24px; font-weight: 500; line-height: 1.25; color: var(--md-on-surface-variant); margin-top: 6px; }
 
-    .track-artist {
-      font-size: 24px;
-      font-weight: 500;
-      line-height: 1.25;
-      color: var(--md-on-surface-variant);
-      margin-top: 6px;
-    }
+    .progress-area { width: 100%; margin-top: 22px; }
+    .progress-bar { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.16); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--md-primary); border-radius: 999px; transition: width 0.25s linear; }
+    .progress-times { display: flex; justify-content: space-between; font-size: 15px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 8px; font-variant-numeric: tabular-nums; }
 
-    .progress-area {
-      width: 100%;
-      margin-top: 24px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--md-primary);
-      border-radius: 999px;
-      transition: width 0.25s linear;
-    }
-
-    .progress-times {
-      display: flex;
-      justify-content: space-between;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--md-on-surface-variant);
-      margin-top: 8px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .playback-controls {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 20px;
-    }
+    .playback-controls { width: 100%; display: flex; align-items: center; justify-content: center; margin-top: 18px; }
 
     .ctrl-btn {
-      width: 56px;
-      height: 56px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.10);
       color: var(--md-on-surface);
       display: flex;
       align-items: center;
@@ -360,41 +280,29 @@
       margin: 0 7px;
       transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease, border-radius 0.25s ease;
     }
+    .ctrl-btn:active { transform: scale(0.92); }
+    .ctrl-btn svg { width: 34px; height: 34px; fill: currentColor; }
 
-    .ctrl-btn:active {
-      transform: scale(0.92);
+    #btn-shuffle, #btn-toggle-lyrics {
+      width: 54px;
+      height: 54px;
+      background: transparent;
+      color: var(--md-on-surface-variant);
     }
-
-    .ctrl-btn.shuffle-on {
-      background: var(--md-green-container);
-      color: var(--md-on-green-container);
-    }
+    #btn-shuffle svg, #btn-toggle-lyrics svg { width: 32px; height: 32px; }
+    #btn-shuffle.shuffle-on { background: transparent; color: #4ade80; }
 
     .ctrl-btn.play-btn {
-      width: 72px;
-      height: 72px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
       background: var(--md-primary);
       color: var(--md-on-primary);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
+    .ctrl-btn.play-btn.is-playing { border-radius: 24px; }
+    .ctrl-btn.play-btn svg { width: 42px; height: 42px; }
 
-    .ctrl-btn.play-btn.is-playing {
-      border-radius: 22px;
-    }
-
-    .ctrl-btn svg {
-      width: 28px;
-      height: 28px;
-      fill: currentColor;
-    }
-
-    .ctrl-btn.play-btn svg {
-      width: 36px;
-      height: 36px;
-    }
-
-    /* Modo Solo Letras */
     .lyrics-panel {
       display: none;
       width: 100%;
@@ -407,7 +315,6 @@
       -ms-overflow-style: none;
     }
     .lyrics-panel::-webkit-scrollbar { display: none; }
-
     #music-view.lyrics-only .player-container { display: none; }
     #music-view.lyrics-only .lyrics-panel { display: block; }
 
@@ -420,91 +327,47 @@
       transition: color 0.32s ease, transform 0.32s ease;
       transform-origin: center center;
     }
+    .lyric-line.active { color: #ffffff; transform: scale(1.05); }
+    .lyric-line.past { color: rgba(227, 226, 230, 0.2); }
+    .lyrics-empty { font-size: 24px; color: var(--md-on-surface-variant); font-weight: 500; margin-top: 30px; }
 
-    .lyric-line.active {
-      color: #ffffff;
-      transform: scale(1.05);
-    }
-
-    .lyric-line.past {
-      color: rgba(227, 226, 230, 0.2);
-    }
-
-    .lyrics-empty {
-      font-size: 24px;
-      color: var(--md-on-surface-variant);
-      font-weight: 500;
-      margin-top: 30px;
-    }
-
-    /* ================= PANTALLA 2 (DERECHA): CARDS MATERIAL 3 ================= */
+    /* ================= PANTALLA 2 (DERECHA): INFO ================= */
     #info-view {
+      padding: 16px 20px 30px 20px;
       justify-content: space-between;
     }
 
     .weather-card {
+      flex: 1.05;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       background: var(--md-surface-container);
       border-radius: 28px;
-      padding: 20px 26px;
+      padding: 18px 26px;
     }
 
-    .weather-left {
-      display: flex;
-      align-items: center;
-    }
+    .weather-left { display: flex; align-items: center; }
+    .weather-icon { font-size: 66px; margin-right: 20px; line-height: 1; }
+    .weather-temp { font-size: 62px; font-weight: 700; line-height: 1; color: var(--md-on-surface); }
+    .weather-desc { font-size: 21px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 6px; }
 
-    .weather-icon {
-      font-size: 52px;
-      margin-right: 18px;
-      line-height: 1;
-    }
-
-    .weather-temp {
-      font-size: 46px;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--md-on-surface);
-    }
-
-    .weather-desc {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--md-on-surface-variant);
-      margin-top: 6px;
-    }
-
-    .weather-details {
-      display: flex;
-      align-items: center;
-    }
-
+    .weather-details { display: flex; align-items: center; }
     .w-stat {
       text-align: center;
       background: var(--md-surface-container-high);
-      border-radius: 18px;
-      padding: 10px 14px;
+      border-radius: 20px;
+      padding: 12px 16px;
       margin-left: 10px;
-      min-width: 82px;
+      min-width: 96px;
     }
-
-    .w-stat-val {
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--md-primary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .w-stat-lbl {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--md-on-surface-variant);
-      margin-top: 3px;
-    }
+    .w-stat-val { font-size: 25px; font-weight: 700; color: var(--md-primary); font-variant-numeric: tabular-nums; }
+    .w-stat-lbl { font-size: 15px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 4px; }
 
     .cal-card {
+      flex: 1.25;
+      margin-bottom: 12px;
       background: var(--md-surface-container);
       border-radius: 28px;
       padding: 18px 26px;
@@ -513,129 +376,62 @@
       justify-content: center;
     }
 
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .cal-date-label {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--md-on-surface);
-    }
-
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .cal-date-label { font-size: 27px; font-weight: 600; color: var(--md-on-surface); }
     .cal-year {
-      font-size: 14px;
+      font-size: 17px;
       color: var(--md-on-secondary-container);
       background: var(--md-secondary-container);
-      padding: 4px 12px;
+      padding: 5px 15px;
       border-radius: 999px;
       font-weight: 600;
     }
 
-    .cal-week-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      column-gap: 6px;
-      text-align: center;
-    }
+    .cal-week-grid { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 6px; text-align: center; }
+    .cal-week-col { display: flex; flex-direction: column; align-items: center; }
+    .cal-dow { font-size: 15px; font-weight: 600; color: var(--md-on-surface-variant); margin-bottom: 10px; }
+    .cal-day { font-size: 24px; font-weight: 500; height: 48px; width: 48px; line-height: 48px; border-radius: 50%; color: var(--md-on-surface); }
+    .cal-day.today { background: var(--md-primary); color: var(--md-on-primary); font-weight: 700; }
 
-    .cal-week-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    .info-actions { height: 76px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; }
 
-    .cal-dow {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--md-on-surface-variant);
-      margin-bottom: 8px;
-    }
-
-    .cal-day {
-      font-size: 18px;
-      font-weight: 500;
-      height: 40px;
-      width: 40px;
-      line-height: 40px;
-      border-radius: 50%;
-      color: var(--md-on-surface);
-    }
-
-    .cal-day.today {
-      background: var(--md-primary);
-      color: var(--md-on-primary);
-      font-weight: 700;
-    }
-
-    .info-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* M3 Filled Tonal Buttons */
     .action-btn {
       flex: 1;
-      height: 60px;
+      height: 76px;
       background: var(--md-surface-container-high);
       border: none;
       color: var(--md-on-surface);
-      border-radius: 24px;
-      font-size: 15px;
+      border-radius: 26px;
+      font-size: 18px;
       font-weight: 600;
       cursor: pointer;
-      margin-right: 14px;
+      margin-right: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
-    .action-btn:last-child {
-      margin-right: 0;
-    }
-    .action-btn:active {
-      transform: scale(0.97);
-    }
-    .action-btn svg {
-      width: 26px;
-      height: 26px;
-      fill: currentColor;
-    }
+    .action-btn:last-child { margin-right: 0; }
+    .action-btn:active { transform: scale(0.97); }
+    .action-btn svg { width: 34px; height: 34px; fill: currentColor; }
+    .action-btn.light-on { background: var(--md-amber-container); color: var(--md-on-amber-container); }
+    .action-btn.spotify-btn { background: var(--md-green-container); color: var(--md-on-green-container); }
 
-    .action-btn.light-on {
-      background: var(--md-amber-container);
-      color: var(--md-on-amber-container);
-    }
-
-    .action-btn.spotify-btn {
-      background: var(--md-green-container);
-      color: var(--md-on-green-container);
-    }
-
-    /* ================= M3 MODAL BOTTOM SHEET (BRILLO) ================= */
+    /* ================= BOTTOM SHEET BRILLO ================= */
     #brightness-backdrop {
       position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
+      inset: 0;
       background: rgba(0, 0, 0, 0.52);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.26s ease;
       z-index: 60;
     }
-    #brightness-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    #brightness-backdrop.open { opacity: 1; pointer-events: auto; }
 
     #brightness-drawer {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       background: var(--md-surface-container);
       border-radius: 28px 28px 0 0;
       padding: 14px 36px 32px 36px;
@@ -644,91 +440,23 @@
       z-index: 70;
       box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.55);
     }
-    #brightness-drawer.open {
-      transform: translateY(0);
-    }
+    #brightness-drawer.open { transform: translateY(0); }
 
-    .drawer-handle {
-      width: 36px;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--md-outline);
-      margin: 0 auto 20px auto;
-    }
+    .drawer-handle { width: 36px; height: 4px; border-radius: 999px; background: var(--md-outline); margin: 0 auto 20px auto; }
+    .drawer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .drawer-title-group { display: flex; align-items: baseline; }
+    .drawer-title { font-size: 22px; font-weight: 600; color: var(--md-on-surface); }
+    .drawer-pct { font-size: 16px; font-weight: 600; color: var(--md-primary); margin-left: 12px; font-variant-numeric: tabular-nums; }
 
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
+    .mode-switch { display: flex; border: 1px solid var(--md-outline); border-radius: 999px; overflow: hidden; }
+    .mode-btn { border: none; background: transparent; color: var(--md-on-surface); font-size: 14px; font-weight: 600; padding: 9px 20px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+    .mode-btn:first-child { border-right: 1px solid var(--md-outline); }
+    .mode-btn.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
-    .drawer-title-group {
-      display: flex;
-      align-items: baseline;
-    }
+    .slider-row { display: flex; align-items: center; }
+    .slider-icon { width: 24px; height: 24px; fill: var(--md-on-surface-variant); flex-shrink: 0; }
+    .slider-icon.bright { width: 28px; height: 28px; fill: var(--md-primary); }
 
-    .drawer-title {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--md-on-surface);
-    }
-
-    .drawer-pct {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--md-primary);
-      margin-left: 12px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* M3 Segmented Button */
-    .mode-switch {
-      display: flex;
-      border: 1px solid var(--md-outline);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .mode-btn {
-      border: none;
-      background: transparent;
-      color: var(--md-on-surface);
-      font-size: 14px;
-      font-weight: 600;
-      padding: 9px 20px;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .mode-btn:first-child {
-      border-right: 1px solid var(--md-outline);
-    }
-
-    .mode-btn.active {
-      background: var(--md-secondary-container);
-      color: var(--md-on-secondary-container);
-    }
-
-    .slider-row {
-      display: flex;
-      align-items: center;
-    }
-
-    .slider-icon {
-      width: 24px;
-      height: 24px;
-      fill: var(--md-on-surface-variant);
-      flex-shrink: 0;
-    }
-
-    .slider-icon.bright {
-      width: 28px;
-      height: 28px;
-      fill: var(--md-primary);
-    }
-
-    /* M3 Thick Track Slider */
     #brightness-slider {
       flex: 1;
       margin: 0 18px;
@@ -739,7 +467,6 @@
       background: var(--md-surface-container-high);
       cursor: pointer;
     }
-
     #brightness-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -824,7 +551,7 @@
         <div id="clock-temp" class="clock-hero-temp">--°</div>
       </section>
 
-      <!-- PANTALLA 2 (DERECHA): CLIMA DETALLADO + CALENDARIO + ICONOS -->
+      <!-- PANTALLA 2 (DERECHA): CLIMA + CALENDARIO + ICONOS -->
       <section id="info-view" class="screen">
         <div class="weather-card">
           <div class="weather-left">
@@ -877,7 +604,7 @@
       <div class="pager-dot" data-screen="2"></div>
     </div>
 
-    <!-- M3 MODAL BOTTOM SHEET: BRILLO -->
+    <!-- BOTTOM SHEET BRILLO -->
     <div id="brightness-backdrop"></div>
     <div id="brightness-drawer">
       <div class="drawer-handle"></div>
@@ -902,22 +629,18 @@
   <canvas id="color-canvas" width="24" height="24" style="display:none;"></canvas>
 
   <script>
-    // ================= CONFIGURACIÓN =================
     const SPOTIFY_CLIENT_ID = "f2ce64b5f328464a932a52ab6dd7e031";
     const REDIRECT_URI = "https://nachopc44.github.io/smart-clock/";
     const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
-
     const LIGHT_WEBHOOK_STORAGE_KEY = "ifttt_light_webhook";
 
-    // Corrientes, Argentina
     const LAT = -27.4692;
     const LON = -58.8306;
     const NIGHT_START_HOUR = 23;
     const NIGHT_END_HOUR = 7;
     const MUSIC_IDLE_TIMEOUT_MS = 30000;
 
-    // ================= ESTADO =================
-    let currentScreen = 1; // 0 = Música, 1 = Reloj, 2 = Info
+    let currentScreen = 1;
     let manualNightOverride = null;
     let lyricsOnlyMode = false;
     let lightIsOn = false;
@@ -936,18 +659,17 @@
     let trackDurationMs = 0;
     let trackProgressMs = 0;
     let lastProgressSync = 0;
-
     let syncedLyrics = [];
     let activeLyricIndex = -1;
 
-    // ================= BRILLO AUTOMÁTICO GRADUAL (OPCIÓN 1) =================
+    // ================= BRILLO GRADUAL + WALLPANEL =================
     function getScheduledAutoBrightness(now) {
-      const minutes = now.getHours() * 60 + now.getMinutes();
-      if (minutes >= 540 && minutes < 1080) return 80;  // 09:00 - 18:00 (Día)
-      if (minutes >= 1080 && minutes < 1230) return 50; // 18:00 - 20:30 (Atardecer)
-      if (minutes >= 1230 && minutes < 1380) return 30; // 20:30 - 23:00 (Noche)
-      if (minutes >= 420 && minutes < 540) return 65;   // 07:00 - 09:00 (Mañana)
-      return 15;                                        // 23:00 - 07:00 (Madrugada)
+      const m = now.getHours() * 60 + now.getMinutes();
+      if (m >= 540 && m < 1080) return 80;
+      if (m >= 1080 && m < 1230) return 50;
+      if (m >= 1230 && m < 1380) return 30;
+      if (m >= 420 && m < 540) return 65;
+      return 15;
     }
 
     function setDrawerOpen(open) {
@@ -978,38 +700,28 @@
     }
 
     function applyBrightness(now) {
-      let level = manualBrightness;
-      if (brightnessMode === "auto") {
-        level = getScheduledAutoBrightness(now || getArgentinaNow());
-      }
+      let level = brightnessMode === "auto" ? getScheduledAutoBrightness(now || getArgentinaNow()) : manualBrightness;
       level = Math.max(15, Math.min(100, Math.round(level)));
 
       document.getElementById("brightness-pct").textContent = level + "%";
       document.getElementById("brightness-slider").value = String(level);
-
       document.getElementById("btn-bright-auto").classList.toggle("active", brightnessMode === "auto");
       document.getElementById("btn-bright-manual").classList.toggle("active", brightnessMode === "manual");
-
       sendWallPanelBrightness(level);
     }
 
-    document.getElementById("brightness-backdrop").addEventListener("click", function () {
-      setDrawerOpen(false);
-    });
-
+    document.getElementById("brightness-backdrop").addEventListener("click", function () { setDrawerOpen(false); });
     document.getElementById("btn-bright-auto").addEventListener("click", function () {
       brightnessMode = "auto";
       localStorage.setItem("sc_bright_mode", "auto");
       updateClockAndNight();
     });
-
     document.getElementById("btn-bright-manual").addEventListener("click", function () {
       brightnessMode = "manual";
       localStorage.setItem("sc_bright_mode", "manual");
       localStorage.setItem("sc_bright_level", String(manualBrightness));
       updateClockAndNight();
     });
-
     document.getElementById("brightness-slider").addEventListener("input", function () {
       manualBrightness = Number(this.value);
       brightnessMode = "manual";
@@ -1018,21 +730,16 @@
       applyBrightness(getArgentinaNow());
     });
 
-    // ================= WEBHOOK LOCALSTORAGE (IFTTT) =================
-    function getLightWebhook() {
-      return localStorage.getItem(LIGHT_WEBHOOK_STORAGE_KEY) || "";
-    }
+    // ================= WEBHOOK IFTTT =================
+    function getLightWebhook() { return localStorage.getItem(LIGHT_WEBHOOK_STORAGE_KEY) || ""; }
 
     function captureLightWebhookFromUrl() {
       let webhook = "";
-      if (window.location.hash && window.location.hash.indexOf("light_webhook=") !== -1) {
-        const hashParams = new URLSearchParams(window.location.hash.slice(1));
-        webhook = hashParams.get("light_webhook") || "";
-      } else if (window.location.search && window.location.search.indexOf("light_webhook=") !== -1) {
-        const searchParams = new URLSearchParams(window.location.search);
-        webhook = searchParams.get("light_webhook") || "";
+      if (window.location.hash.indexOf("light_webhook=") !== -1) {
+        webhook = new URLSearchParams(window.location.hash.slice(1)).get("light_webhook") || "";
+      } else if (window.location.search.indexOf("light_webhook=") !== -1) {
+        webhook = new URLSearchParams(window.location.search).get("light_webhook") || "";
       }
-
       if (webhook.trim()) {
         localStorage.setItem(LIGHT_WEBHOOK_STORAGE_KEY, webhook.trim());
         window.history.replaceState({}, document.title, REDIRECT_URI);
@@ -1040,44 +747,34 @@
     }
 
     function promptLightWebhook() {
-      const current = getLightWebhook();
-      const input = window.prompt("Pegá la URL del webhook de IFTTT (dejalo vacío para borrar):", current);
+      const input = window.prompt("Pegá la URL del webhook de IFTTT (dejalo vacío para borrar):", getLightWebhook());
       if (input === null) return false;
       const trimmed = input.trim();
       if (trimmed) {
         localStorage.setItem(LIGHT_WEBHOOK_STORAGE_KEY, trimmed);
         return true;
-      } else {
-        localStorage.removeItem(LIGHT_WEBHOOK_STORAGE_KEY);
-        return false;
       }
+      localStorage.removeItem(LIGHT_WEBHOOK_STORAGE_KEY);
+      return false;
     }
 
-    // ================= NAVEGACIÓN Y GESTOS (HORIZONTAL + VERTICAL) =================
+    // ================= NAVEGACIÓN Y GESTOS =================
     function goToScreen(idx) {
       const target = Math.max(0, Math.min(2, idx));
       currentScreen = target;
       document.getElementById("carousel").style.transform = "translateX(" + (-target * 800) + "px)";
-
-      const dots = document.querySelectorAll(".pager-dot");
-      dots.forEach(function (dot, i) {
+      document.querySelectorAll(".pager-dot").forEach(function (dot, i) {
         dot.classList.toggle("active", i === target);
       });
-
       document.body.classList.toggle("music-tint", target === 0);
 
       if (target === 0) {
         musicIdleSince = isPlaying ? null : Date.now();
         const img = document.getElementById("album-art");
-        if (hasActiveTrack && img.complete && img.naturalWidth > 0) {
-          applyAmbientFromImage(img);
-        } else {
-          resetAmbientColor();
-        }
+        if (hasActiveTrack && img.complete && img.naturalWidth > 0) applyAmbientFromImage(img);
+        else resetAmbientColor();
         refreshMarquees();
-        if (lyricsOnlyMode) {
-          requestAnimationFrame(function () { scrollActiveLyric(false); });
-        }
+        if (lyricsOnlyMode) requestAnimationFrame(function () { scrollActiveLyric(false); });
       } else {
         musicIdleSince = null;
         resetAmbientColor();
@@ -1085,25 +782,17 @@
       updateClockAndNight();
     }
 
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let touchTarget = null;
-    let isDragging = false;
-
+    let touchStartX = 0, touchStartY = 0, touchTarget = null, isDragging = false;
     const appEl = document.getElementById("app");
 
     function handleGestureEnd(endX, endY) {
       if (touchTarget && touchTarget.id === "brightness-slider") return;
-
       const dx = endX - touchStartX;
       const dy = endY - touchStartY;
 
-      // Gesto vertical: abrir o cerrar el panel de brillo
       if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.25) {
         if (dy < 0 && !drawerOpen) {
-          if (currentScreen === 0 && lyricsOnlyMode && touchStartY < window.innerHeight * 0.72) {
-            return;
-          }
+          if (currentScreen === 0 && lyricsOnlyMode && touchStartY < window.innerHeight * 0.72) return;
           setDrawerOpen(true);
           return;
         }
@@ -1113,7 +802,6 @@
         }
       }
 
-      // Gesto horizontal: cambiar pantalla (solo si el panel de brillo está cerrado)
       if (!drawerOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (dx > 0) goToScreen(currentScreen - 1);
         else goToScreen(currentScreen + 1);
@@ -1126,58 +814,38 @@
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
-
     appEl.addEventListener("touchend", function (e) {
-      if (!e.changedTouches.length) return;
-      handleGestureEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      if (e.changedTouches.length) handleGestureEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
     }, { passive: true });
-
     appEl.addEventListener("mousedown", function (e) {
-      isDragging = true;
-      touchTarget = e.target;
-      touchStartX = e.clientX;
-      touchStartY = e.clientY;
+      isDragging = true; touchTarget = e.target; touchStartX = e.clientX; touchStartY = e.clientY;
     });
-
     appEl.addEventListener("mouseup", function (e) {
       if (!isDragging) return;
       isDragging = false;
       handleGestureEnd(e.clientX, e.clientY);
     });
-
     document.querySelectorAll(".pager-dot").forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        goToScreen(Number(this.getAttribute("data-screen")));
-      });
+      dot.addEventListener("click", function () { goToScreen(Number(this.getAttribute("data-screen"))); });
     });
 
-    // ================= RELOJ Y CALENDARIO SEMANAL =================
+    // ================= RELOJ Y CALENDARIO =================
     const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
     const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-
     const ICON_MOON = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
     const ICON_SUN = '<path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/>';
-
     let lastRenderedDay = -1;
 
     function pad2(n) { return n < 10 ? "0" + n : "" + n; }
 
     function getArgentinaNow() {
-      try {
-        return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Cordoba" }));
-      } catch (e) {
-        return new Date();
-      }
-    }
-
-    function updateNightIcon(isNight) {
-      document.getElementById("icon-night").innerHTML = isNight ? ICON_SUN : ICON_MOON;
+      try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Cordoba" })); }
+      catch (e) { return new Date(); }
     }
 
     function updateClockAndNight() {
       const now = getArgentinaNow();
       const timeStr = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
-
       document.getElementById("clock-time").textContent = timeStr;
       document.getElementById("music-clock").textContent = timeStr;
 
@@ -1187,39 +855,28 @@
       }
 
       if (currentScreen === 0) {
-        if (isPlaying) {
-          musicIdleSince = null;
-        } else {
+        if (isPlaying) musicIdleSince = null;
+        else {
           if (musicIdleSince === null) musicIdleSince = Date.now();
-          if (Date.now() - musicIdleSince >= MUSIC_IDLE_TIMEOUT_MS) {
-            goToScreen(1);
-            return;
-          }
+          if (Date.now() - musicIdleSince >= MUSIC_IDLE_TIMEOUT_MS) { goToScreen(1); return; }
         }
       }
 
       const h = now.getHours();
       const isNightHours = (h >= NIGHT_START_HOUR || h < NIGHT_END_HOUR);
-      const shouldNight = manualNightOverride !== null
-        ? manualNightOverride
-        : (isNightHours && !(currentScreen === 0 && isPlaying));
+      const shouldNight = manualNightOverride !== null ? manualNightOverride : (isNightHours && !(currentScreen === 0 && isPlaying));
       document.body.classList.toggle("night-mode", shouldNight);
-      updateNightIcon(shouldNight);
+      document.getElementById("icon-night").innerHTML = shouldNight ? ICON_SUN : ICON_MOON;
       applyBrightness(now);
     }
 
     function renderWeekCalendar(date) {
-      const year = date.getFullYear();
-      const month = date.getMonth();
-      const today = date.getDate();
-
-      document.getElementById("cal-date-label").textContent =
-        DAYS[date.getDay()] + ", " + today + " de " + MONTHS[month];
+      const year = date.getFullYear(), month = date.getMonth(), today = date.getDate();
+      document.getElementById("cal-date-label").textContent = DAYS[date.getDay()] + ", " + today + " de " + MONTHS[month];
       document.getElementById("cal-year").textContent = year;
 
       const grid = document.getElementById("cal-week-grid");
       grid.innerHTML = "";
-
       const dows = ["L", "M", "X", "J", "V", "S", "D"];
       const dowIndex = date.getDay() === 0 ? 6 : date.getDay() - 1;
       const monday = new Date(year, month, today - dowIndex);
@@ -1227,36 +884,21 @@
       for (let i = 0; i < 7; i++) {
         const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
         const isToday = (d.getDate() === today && d.getMonth() === month && d.getFullYear() === year);
-
         const col = document.createElement("div");
         col.className = "cal-week-col";
-
-        const label = document.createElement("div");
-        label.className = "cal-dow";
-        label.textContent = dows[i];
-
-        const num = document.createElement("div");
-        num.className = "cal-day" + (isToday ? " today" : "");
-        num.textContent = d.getDate();
-
-        col.appendChild(label);
-        col.appendChild(num);
+        col.innerHTML = '<div class="cal-dow">' + dows[i] + '</div><div class="cal-day' + (isToday ? " today" : "") + '">' + d.getDate() + "</div>";
         grid.appendChild(col);
       }
     }
 
-    // ================= MARQUEE (TEXTO DESLIZANTE) =================
+    // ================= MARQUEE =================
     function applyMarquee(wrapId, innerId) {
-      const wrap = document.getElementById(wrapId);
-      const inner = document.getElementById(innerId);
+      const wrap = document.getElementById(wrapId), inner = document.getElementById(innerId);
       if (!wrap || !inner) return;
-
       inner.classList.remove("scrolling");
       inner.style.removeProperty("--marquee-dist");
       inner.style.removeProperty("--marquee-dur");
-
       void inner.offsetWidth;
-
       const overflow = inner.scrollWidth - wrap.clientWidth;
       if (overflow > 4) {
         const dist = overflow + 14;
@@ -1275,7 +917,7 @@
       });
     }
 
-    // ================= CLIMA (OPEN-METEO) =================
+    // ================= CLIMA =================
     function weatherInfoFromCode(code, isDay) {
       if (code === 0) return { icon: isDay ? "☀️" : "🌙", text: "Despejado" };
       if (code <= 2) return { icon: isDay ? "⛅" : "☁️", text: "Parcialmente nublado" };
@@ -1289,9 +931,7 @@
 
     async function fetchWeather() {
       try {
-        const url =
-          "https://api.open-meteo.com/v1/forecast?latitude=" + LAT +
-          "&longitude=" + LON +
+        const url = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
           "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day" +
           "&hourly=precipitation_probability&forecast_days=1&timezone=America%2FArgentina%2FCordoba";
         const res = await fetch(url);
@@ -1300,12 +940,9 @@
         const cur = data.current;
         const info = weatherInfoFromCode(cur.weather_code, cur.is_day === 1);
         const tempRounded = Math.round(cur.temperature_2m) + "°";
-
         const nowHour = getArgentinaNow().getHours();
-        let rainProb = 0;
-        if (data.hourly && data.hourly.precipitation_probability && data.hourly.precipitation_probability[nowHour] != null) {
-          rainProb = data.hourly.precipitation_probability[nowHour];
-        }
+        const rainProb = (data.hourly && data.hourly.precipitation_probability && data.hourly.precipitation_probability[nowHour] != null)
+          ? data.hourly.precipitation_probability[nowHour] : 0;
 
         document.getElementById("clock-temp").textContent = tempRounded;
         document.getElementById("weather-icon").textContent = info.icon;
@@ -1318,28 +955,20 @@
     }
 
     // ================= SPOTIFY OAUTH PKCE =================
-    function generateRandomString(length) {
+    function generateRandomString(len) {
       const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
-      const array = new Uint8Array(length);
-      window.crypto.getRandomValues(array);
+      const arr = new Uint8Array(len);
+      window.crypto.getRandomValues(arr);
       let out = "";
-      for (let i = 0; i < length; i++) {
-        out += chars[array[i] % chars.length];
-      }
+      for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
       return out;
     }
 
-    async function sha256(plain) {
-      const data = new TextEncoder().encode(plain);
-      return window.crypto.subtle.digest("SHA-256", data);
-    }
+    async function sha256(plain) { return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(plain)); }
 
-    function base64urlEncode(buffer) {
-      let str = "";
-      const bytes = new Uint8Array(buffer);
-      for (let i = 0; i < bytes.byteLength; i++) {
-        str += String.fromCharCode(bytes[i]);
-      }
+    function base64urlEncode(buf) {
+      let str = "", bytes = new Uint8Array(buf);
+      for (let i = 0; i < bytes.byteLength; i++) str += String.fromCharCode(bytes[i]);
       return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
@@ -1356,60 +985,38 @@
     async function startSpotifyLogin() {
       const verifier = generateRandomString(64);
       localStorage.setItem("sp_verifier", verifier);
-      const hashed = await sha256(verifier);
-      const challenge = base64urlEncode(hashed);
-
+      const challenge = base64urlEncode(await sha256(verifier));
       const params = new URLSearchParams({
-        response_type: "code",
-        client_id: SPOTIFY_CLIENT_ID,
-        scope: SCOPES,
-        code_challenge_method: "S256",
-        code_challenge: challenge,
-        redirect_uri: REDIRECT_URI
+        response_type: "code", client_id: SPOTIFY_CLIENT_ID, scope: SCOPES,
+        code_challenge_method: "S256", code_challenge: challenge, redirect_uri: REDIRECT_URI
       });
-
       window.location.href = "https://accounts.spotify.com/authorize?" + params.toString();
     }
 
     async function handleSpotifyCallback() {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get("code");
-      if (!code) return;
-
+      const code = new URLSearchParams(window.location.search).get("code");
       const verifier = localStorage.getItem("sp_verifier");
-      if (!verifier) return;
-
-      const body = new URLSearchParams({
-        client_id: SPOTIFY_CLIENT_ID,
-        grant_type: "authorization_code",
-        code: code,
-        redirect_uri: REDIRECT_URI,
-        code_verifier: verifier
-      });
-
+      if (!code || !verifier) return;
       try {
         const res = await fetch("https://accounts.spotify.com/api/token", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: body.toString()
+          body: new URLSearchParams({
+            client_id: SPOTIFY_CLIENT_ID, grant_type: "authorization_code",
+            code: code, redirect_uri: REDIRECT_URI, code_verifier: verifier
+          }).toString()
         });
         const data = await res.json();
-        if (data.access_token) {
-          saveTokens(data);
-        }
+        if (data.access_token) saveTokens(data);
       } catch (e) {}
-
       window.history.replaceState({}, document.title, REDIRECT_URI);
     }
 
     function saveTokens(data) {
       localStorage.setItem("sp_access_token", data.access_token);
-      if (data.refresh_token) {
-        localStorage.setItem("sp_refresh_token", data.refresh_token);
-      }
+      if (data.refresh_token) localStorage.setItem("sp_refresh_token", data.refresh_token);
       localStorage.setItem("sp_scopes", SCOPES);
-      const expiresAt = Date.now() + (data.expires_in - 120) * 1000;
-      localStorage.setItem("sp_expires_at", String(expiresAt));
+      localStorage.setItem("sp_expires_at", String(Date.now() + (data.expires_in - 120) * 1000));
       updateSpotifyButtons();
     }
 
@@ -1417,27 +1024,17 @@
       const token = localStorage.getItem("sp_access_token");
       const refresh = localStorage.getItem("sp_refresh_token");
       const expiresAt = Number(localStorage.getItem("sp_expires_at") || 0);
-
       if (!token && !refresh) return null;
       if (token && Date.now() < expiresAt) return token;
       if (!refresh) return null;
-
       try {
-        const body = new URLSearchParams({
-          client_id: SPOTIFY_CLIENT_ID,
-          grant_type: "refresh_token",
-          refresh_token: refresh
-        });
         const res = await fetch("https://accounts.spotify.com/api/token", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: body.toString()
+          body: new URLSearchParams({ client_id: SPOTIFY_CLIENT_ID, grant_type: "refresh_token", refresh_token: refresh }).toString()
         });
         const data = await res.json();
-        if (data.access_token) {
-          saveTokens(data);
-          return data.access_token;
-        }
+        if (data.access_token) { saveTokens(data); return data.access_token; }
       } catch (e) {}
       return null;
     }
@@ -1448,14 +1045,10 @@
     }
 
     function updatePlayPauseIcon() {
-      const btn = document.getElementById("btn-play-pause");
-      const icon = document.getElementById("icon-play-pause");
-      btn.classList.toggle("is-playing", isPlaying);
-      if (isPlaying) {
-        icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-      } else {
-        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-      }
+      document.getElementById("btn-play-pause").classList.toggle("is-playing", isPlaying);
+      document.getElementById("icon-play-pause").innerHTML = isPlaying
+        ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
     }
 
     function updateShuffleButton() {
@@ -1467,50 +1060,36 @@
       if (!token) return;
       try {
         await fetch("https://api.spotify.com/v1/me/player/" + endpoint, {
-          method: method,
-          headers: { Authorization: "Bearer " + token }
+          method: method, headers: { Authorization: "Bearer " + token }
         });
       } catch (e) {}
     }
 
-    // ================= COLOR DINÁMICO DE CARÁTULA =================
+    // ================= COLOR DINÁMICO =================
     function applyAmbientFromImage(img) {
       if (currentScreen !== 0) return;
       try {
-        const canvas = document.getElementById("color-canvas");
-        const ctx = canvas.getContext("2d");
+        const ctx = document.getElementById("color-canvas").getContext("2d");
         ctx.drawImage(img, 0, 0, 24, 24);
         const data = ctx.getImageData(0, 0, 24, 24).data;
-
-        let best1 = [42, 58, 92], bestScore1 = -1;
-        let rSum = 0, gSum = 0, bSum = 0, count = 0;
+        let best1 = [42, 58, 92], bestScore1 = -1, rSum = 0, gSum = 0, bSum = 0, count = 0;
 
         for (let i = 0; i < data.length; i += 4) {
           const r = data[i], g = data[i + 1], b = data[i + 2];
-          const max = Math.max(r, g, b);
-          const min = Math.min(r, g, b);
-          const lum = (max + min) / 2;
-          const sat = max === 0 ? 0 : (max - min) / max;
-
+          const max = Math.max(r, g, b), min = Math.min(r, g, b);
+          const lum = (max + min) / 2, sat = max === 0 ? 0 : (max - min) / max;
           if (lum > 25 && lum < 225) {
             rSum += r; gSum += g; bSum += b; count++;
             const score = sat * 1.6 + (1 - Math.abs(lum - 125) / 125);
-            if (score > bestScore1) {
-              bestScore1 = score;
-              best1 = [r, g, b];
-            }
+            if (score > bestScore1) { bestScore1 = score; best1 = [r, g, b]; }
           }
         }
-
         const avg = count > 0
           ? [Math.round(rSum / count * 0.7), Math.round(gSum / count * 0.7), Math.round(bSum / count * 0.7)]
           : [20, 24, 34];
-
         document.documentElement.style.setProperty("--c1", best1.join(","));
         document.documentElement.style.setProperty("--c2", avg.join(","));
-      } catch (e) {
-        resetAmbientColor();
-      }
+      } catch (e) { resetAmbientColor(); }
     }
 
     function resetAmbientColor() {
@@ -1518,22 +1097,15 @@
       document.documentElement.style.setProperty("--c2", "20, 24, 34");
     }
 
-    // ================= LETRAS SINCRONIZADAS (LRCLIB) =================
+    // ================= LETRAS SINCRONIZADAS =================
     function parseLRC(lrcText) {
-      const lines = lrcText.split("\n");
-      const result = [];
-      const regex = /\[(\d{2}):(\d{2})(?:\.(\d{2,3}))?\]\s*(.*)/;
-
+      const lines = lrcText.split("\n"), result = [], regex = /\[(\d{2}):(\d{2})(?:\.(\d{2,3}))?\]\s*(.*)/;
       for (let i = 0; i < lines.length; i++) {
         const m = lines[i].match(regex);
         if (m) {
-          const min = parseInt(m[1], 10);
-          const sec = parseInt(m[2], 10);
           const msPart = m[3] ? (m[3].length === 2 ? parseInt(m[3], 10) * 10 : parseInt(m[3], 10)) : 0;
           const text = m[4].trim();
-          if (text) {
-            result.push({ timeMs: (min * 60 + sec) * 1000 + msPart, text: text });
-          }
+          if (text) result.push({ timeMs: (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) * 1000 + msPart, text: text });
         }
       }
       return result;
@@ -1542,23 +1114,22 @@
     async function fetchLyrics(artist, title, album, durationSec) {
       const panel = document.getElementById("lyrics-panel");
       panel.innerHTML = '<div class="lyrics-empty">Buscando letra...</div>';
-      syncedLyrics = [];
-      activeLyricIndex = -1;
-
+      syncedLyrics = []; activeLyricIndex = -1;
       try {
-        const params = new URLSearchParams({
-          artist_name: artist,
-          track_name: title,
-          album_name: album,
-          duration: String(Math.round(durationSec))
-        });
-        const res = await fetch("https://lrclib.net/api/get?" + params.toString());
-        if (!res.ok) throw new Error("No encontrada");
+        const res = await fetch("https://lrclib.net/api/get?" + new URLSearchParams({
+          artist_name: artist, track_name: title, album_name: album, duration: String(Math.round(durationSec))
+        }).toString());
+        if (!res.ok) throw new Error();
         const data = await res.json();
-
         if (data.syncedLyrics) {
           syncedLyrics = parseLRC(data.syncedLyrics);
-          renderSyncedLyrics();
+          panel.innerHTML = "";
+          syncedLyrics.forEach(function (item, idx) {
+            const div = document.createElement("div");
+            div.className = "lyric-line"; div.id = "lyric-" + idx; div.textContent = item.text;
+            panel.appendChild(div);
+          });
+          panel.scrollTop = 0;
           return;
         }
         if (data.plainLyrics) {
@@ -1566,31 +1137,14 @@
           data.plainLyrics.split("\n").forEach(function (line) {
             if (!line.trim()) return;
             const div = document.createElement("div");
-            div.className = "lyric-line";
-            div.style.color = "rgba(227,226,230,0.82)";
-            div.style.fontSize = "24px";
-            div.textContent = line;
-            panel.appendChild(div);
+            div.className = "lyric-line"; div.style.color = "rgba(227,226,230,0.82)"; div.style.fontSize = "28px";
+            div.textContent = line; panel.appendChild(div);
           });
           panel.scrollTop = 0;
           return;
         }
       } catch (e) {}
-
       panel.innerHTML = '<div class="lyrics-empty">Sin letra sincronizada para este tema</div>';
-    }
-
-    function renderSyncedLyrics() {
-      const panel = document.getElementById("lyrics-panel");
-      panel.innerHTML = "";
-      syncedLyrics.forEach(function (item, idx) {
-        const div = document.createElement("div");
-        div.className = "lyric-line";
-        div.id = "lyric-" + idx;
-        div.textContent = item.text;
-        panel.appendChild(div);
-      });
-      panel.scrollTop = 0;
     }
 
     function scrollActiveLyric(smooth) {
@@ -1598,60 +1152,43 @@
       const activeEl = document.getElementById("lyric-" + activeLyricIndex);
       const panel = document.getElementById("lyrics-panel");
       if (!activeEl || !panel || panel.clientHeight === 0) return;
-      const targetScroll = activeEl.offsetTop - (panel.clientHeight - activeEl.clientHeight) / 2;
-      panel.scrollTo({ top: Math.max(0, targetScroll), behavior: smooth ? "smooth" : "auto" });
+      panel.scrollTo({ top: Math.max(0, activeEl.offsetTop - (panel.clientHeight - activeEl.clientHeight) / 2), behavior: smooth ? "smooth" : "auto" });
     }
 
     function updateLyricHighlight(currentMs) {
       if (!syncedLyrics.length) return;
       let newIdx = -1;
       for (let i = 0; i < syncedLyrics.length; i++) {
-        if (currentMs >= syncedLyrics[i].timeMs - 250) {
-          newIdx = i;
-        } else {
-          break;
-        }
+        if (currentMs >= syncedLyrics[i].timeMs - 250) newIdx = i;
+        else break;
       }
-
       if (newIdx !== activeLyricIndex) {
         activeLyricIndex = newIdx;
         for (let i = 0; i < syncedLyrics.length; i++) {
           const el = document.getElementById("lyric-" + i);
-          if (!el) continue;
-          el.className = "lyric-line" + (i === newIdx ? " active" : (i < newIdx ? " past" : ""));
+          if (el) el.className = "lyric-line" + (i === newIdx ? " active" : (i < newIdx ? " past" : ""));
         }
         scrollActiveLyric(true);
       }
     }
 
-    // ================= POLLING DE SPOTIFY =================
+    // ================= POLLING SPOTIFY =================
     function formatMs(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const m = Math.floor(totalSec / 60);
-      const s = totalSec % 60;
-      return m + ":" + pad2(s);
+      return Math.floor(totalSec / 60) + ":" + pad2(totalSec % 60);
     }
 
     async function pollSpotify() {
       const token = await getValidAccessToken();
       updateSpotifyButtons();
       if (!token) return;
-
       try {
-        const res = await fetch("https://api.spotify.com/v1/me/player", {
-          headers: { Authorization: "Bearer " + token }
-        });
-
+        const res = await fetch("https://api.spotify.com/v1/me/player", { headers: { Authorization: "Bearer " + token } });
         if (res.status === 204 || res.status === 404) {
-          isPlaying = false;
-          hasActiveTrack = false;
-          updatePlayPauseIcon();
-          if (currentScreen === 0 && musicIdleSince === null) {
-            musicIdleSince = Date.now();
-          }
+          isPlaying = false; hasActiveTrack = false; updatePlayPauseIcon();
+          if (currentScreen === 0 && musicIdleSince === null) musicIdleSince = Date.now();
           return;
         }
-
         if (!res.ok) return;
         const data = await res.json();
         if (!data || !data.item) return;
@@ -1667,13 +1204,10 @@
 
         if (data.item.id !== currentTrackId) {
           currentTrackId = data.item.id;
-
           const title = data.item.name;
           const artist = data.item.artists.map(function (a) { return a.name; }).join(", ");
           const album = data.item.album ? data.item.album.name : "";
-          const artUrl = (data.item.album && data.item.album.images && data.item.album.images.length)
-            ? data.item.album.images[0].url
-            : "";
+          const artUrl = (data.item.album && data.item.album.images && data.item.album.images.length) ? data.item.album.images[0].url : "";
 
           document.getElementById("track-title").textContent = title;
           document.getElementById("track-artist").textContent = artist;
@@ -1687,74 +1221,43 @@
           refreshMarquees();
         }
 
-        if (isPlaying) {
-          musicIdleSince = null;
-        } else if (currentScreen === 0 && musicIdleSince === null) {
-          musicIdleSince = Date.now();
-        }
+        if (isPlaying) musicIdleSince = null;
+        else if (currentScreen === 0 && musicIdleSince === null) musicIdleSince = Date.now();
       } catch (e) {}
     }
 
     function tickProgress() {
       if (!hasActiveTrack || trackDurationMs <= 0) return;
-      const estimated = isPlaying
-        ? Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync))
-        : trackProgressMs;
-      const pct = (estimated / trackDurationMs) * 100;
-      document.getElementById("progress-fill").style.width = pct.toFixed(2) + "%";
+      const estimated = isPlaying ? Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync)) : trackProgressMs;
+      document.getElementById("progress-fill").style.width = ((estimated / trackDurationMs) * 100).toFixed(2) + "%";
       document.getElementById("time-elapsed").textContent = formatMs(estimated);
-      if (isPlaying) {
-        updateLyricHighlight(estimated);
-      }
+      if (isPlaying) updateLyricHighlight(estimated);
     }
 
-    // ================= EVENTOS DE BOTONES =================
+    // ================= EVENTOS =================
     function setLyricsMode(enable) {
       lyricsOnlyMode = enable;
       document.getElementById("music-view").classList.toggle("lyrics-only", lyricsOnlyMode);
-      if (lyricsOnlyMode) {
-        requestAnimationFrame(function () { scrollActiveLyric(false); });
-      } else {
-        refreshMarquees();
-      }
+      if (lyricsOnlyMode) requestAnimationFrame(function () { scrollActiveLyric(false); });
+      else refreshMarquees();
     }
 
     document.getElementById("btn-spotify-login").addEventListener("click", startSpotifyLogin);
-
-    document.getElementById("btn-toggle-lyrics").addEventListener("click", function () {
-      setLyricsMode(true);
-    });
-
-    document.getElementById("btn-exit-lyrics").addEventListener("click", function () {
-      setLyricsMode(false);
-    });
-
+    document.getElementById("btn-toggle-lyrics").addEventListener("click", function () { setLyricsMode(true); });
+    document.getElementById("btn-exit-lyrics").addEventListener("click", function () { setLyricsMode(false); });
     document.getElementById("btn-night").addEventListener("click", function () {
-      if (manualNightOverride === null) {
-        manualNightOverride = !document.body.classList.contains("night-mode");
-      } else {
-        manualNightOverride = !manualNightOverride;
-      }
+      manualNightOverride = manualNightOverride === null ? !document.body.classList.contains("night-mode") : !manualNightOverride;
       updateClockAndNight();
     });
 
-    // Botón de luz: toque normal alterna; mantener apretado 1s permite editar la URL
     const lightBtn = document.getElementById("btn-light");
-    let lightHoldTimer = null;
-    let lightHoldTriggered = false;
-
+    let lightHoldTimer = null, lightHoldTriggered = false;
     function startLightHold() {
       lightHoldTriggered = false;
       clearTimeout(lightHoldTimer);
-      lightHoldTimer = setTimeout(function () {
-        lightHoldTriggered = true;
-        promptLightWebhook();
-      }, 1000);
+      lightHoldTimer = setTimeout(function () { lightHoldTriggered = true; promptLightWebhook(); }, 1000);
     }
-
-    function cancelLightHold() {
-      clearTimeout(lightHoldTimer);
-    }
+    function cancelLightHold() { clearTimeout(lightHoldTimer); }
 
     lightBtn.addEventListener("touchstart", startLightHold, { passive: true });
     lightBtn.addEventListener("touchend", cancelLightHold, { passive: true });
@@ -1762,25 +1265,16 @@
     lightBtn.addEventListener("mousedown", startLightHold);
     lightBtn.addEventListener("mouseup", cancelLightHold);
     lightBtn.addEventListener("mouseleave", cancelLightHold);
-
     lightBtn.addEventListener("click", async function () {
-      if (lightHoldTriggered) {
-        lightHoldTriggered = false;
-        return;
-      }
-
+      if (lightHoldTriggered) { lightHoldTriggered = false; return; }
       let webhookUrl = getLightWebhook();
       if (!webhookUrl) {
-        const saved = promptLightWebhook();
-        if (!saved) return;
+        if (!promptLightWebhook()) return;
         webhookUrl = getLightWebhook();
       }
-
       lightIsOn = !lightIsOn;
       this.classList.toggle("light-on", lightIsOn);
-      try {
-        await fetch(webhookUrl, { mode: "no-cors" });
-      } catch (e) {}
+      try { await fetch(webhookUrl, { mode: "no-cors" }); } catch (e) {}
     });
 
     document.getElementById("btn-shuffle").addEventListener("click", async function () {
@@ -1789,45 +1283,36 @@
       await spotifyControl("PUT", "shuffle?state=" + (isShuffle ? "true" : "false"));
       setTimeout(pollSpotify, 500);
     });
-
     document.getElementById("btn-play-pause").addEventListener("click", async function () {
       const action = isPlaying ? "pause" : "play";
       isPlaying = !isPlaying;
       musicIdleSince = isPlaying ? null : Date.now();
-      if (!isPlaying) {
-        trackProgressMs = Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync));
-      } else {
-        lastProgressSync = Date.now();
-      }
+      if (!isPlaying) trackProgressMs = Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync));
+      else lastProgressSync = Date.now();
       updatePlayPauseIcon();
       await spotifyControl("PUT", action);
       setTimeout(pollSpotify, 500);
     });
-
     document.getElementById("btn-next").addEventListener("click", async function () {
       await spotifyControl("POST", "next");
       setTimeout(pollSpotify, 500);
     });
-
     document.getElementById("btn-prev").addEventListener("click", async function () {
       await spotifyControl("POST", "previous");
       setTimeout(pollSpotify, 500);
     });
-
-    // Soltar foco automáticamente al tocar cualquier botón
     document.addEventListener("click", function (e) {
       const btn = e.target.closest("button");
       if (btn) btn.blur();
     });
 
-    // ================= AUTO-ESCALADO =================
+    // ================= AUTO-ESCALADO E INICIO =================
     function fitScreen() {
       const s = Math.min(window.innerWidth / 800, window.innerHeight / 480);
       document.getElementById("app").style.transform = "translate(-50%, -50%) scale(" + s + ")";
     }
     window.addEventListener("resize", fitScreen);
 
-    // ================= INICIO =================
     (async function init() {
       fitScreen();
       captureLightWebhookFromUrl();
