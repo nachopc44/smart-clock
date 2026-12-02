@@ -66,7 +66,7 @@
     body.night-mode #night-veil {
       opacity: 1;
     }
-    body.night-mode #clock-view .time-main {
+    body.night-mode #clock-view .time-digit {
       color: #f6b26b;
     }
 
@@ -86,7 +86,7 @@
       width: 100%;
       height: 100%;
       display: none;
-      padding: 26px 32px;
+      padding: 24px 32px;
     }
     .view.active {
       display: flex;
@@ -99,32 +99,38 @@
       justify-content: space-between;
     }
 
+    /* Izquierda: solo reloj apilado a todo el alto */
     .clock-left {
-      flex: 1.15;
+      width: 310px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding-right: 26px;
+      align-items: center;
+      justify-content: center;
+      padding-right: 16px;
     }
 
-    .time-block {
-      margin-top: 8px;
-    }
-
-    .time-main {
-      font-size: 118px;
-      font-weight: 700;
-      line-height: 0.95;
-      letter-spacing: -4px;
+    .time-digit {
+      font-size: 210px;
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -10px;
       font-variant-numeric: tabular-nums;
       color: var(--text-main);
     }
 
-    .date-text {
-      margin-top: 12px;
-      font-size: 24px;
-      font-weight: 500;
-      color: var(--text-muted);
+    .time-digit.minutes {
+      color: rgba(245, 245, 247, 0.84);
+      margin-top: 6px;
+    }
+
+    /* Derecha: Clima -> Calendario semanal -> Botones */
+    .clock-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-left: 14px;
     }
 
     .weather-card {
@@ -133,9 +139,8 @@
       justify-content: space-between;
       background: var(--surface);
       border: 1px solid var(--surface-border);
-      border-radius: 20px;
-      padding: 16px 22px;
-      margin-top: 18px;
+      border-radius: 22px;
+      padding: 20px 24px;
     }
 
     .weather-left {
@@ -144,13 +149,13 @@
     }
 
     .weather-icon {
-      font-size: 40px;
-      margin-right: 14px;
+      font-size: 46px;
+      margin-right: 16px;
       line-height: 1;
     }
 
     .weather-temp {
-      font-size: 38px;
+      font-size: 42px;
       font-weight: 700;
       line-height: 1;
     }
@@ -158,77 +163,56 @@
     .weather-desc {
       font-size: 16px;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .weather-right {
       text-align: right;
       font-size: 15px;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    .clock-actions {
-      display: flex;
-      align-items: center;
-      margin-top: 14px;
-    }
-
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-main);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-right: 10px;
-    }
-    .pill-btn.spotify-btn {
-      background: rgba(29, 185, 84, 0.22);
-      border-color: rgba(29, 185, 84, 0.55);
-      color: #86efac;
-    }
-
-    /* Calendario mensual */
-    .clock-right {
-      flex: 0.92;
+    /* Cápsula de calendario semanal */
+    .cal-card {
       background: var(--surface);
       border: 1px solid var(--surface-border);
-      border-radius: 24px;
-      padding: 20px 22px;
+      border-radius: 22px;
+      padding: 18px 22px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: center;
     }
 
     .cal-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .cal-month {
-      font-size: 22px;
+    .cal-date-label {
+      font-size: 20px;
       font-weight: 700;
-      text-transform: capitalize;
+      color: var(--text-main);
     }
 
     .cal-year {
-      font-size: 16px;
+      font-size: 15px;
       color: var(--text-muted);
       font-weight: 600;
     }
 
-    .cal-grid {
+    .cal-week-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      row-gap: 8px;
       column-gap: 4px;
       text-align: center;
-      flex: 1;
+    }
+
+    .cal-week-col {
+      display: flex;
+      flex-direction: column;
       align-items: center;
     }
 
@@ -236,28 +220,51 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--text-muted);
-      padding-bottom: 4px;
+      margin-bottom: 8px;
     }
 
     .cal-day {
-      font-size: 17px;
-      font-weight: 500;
-      height: 36px;
-      line-height: 36px;
+      font-size: 18px;
+      font-weight: 600;
+      height: 38px;
+      width: 38px;
+      line-height: 38px;
       border-radius: 50%;
-      width: 36px;
-      margin: 0 auto;
       color: rgba(255, 255, 255, 0.86);
-    }
-
-    .cal-day.empty {
-      visibility: hidden;
     }
 
     .cal-day.today {
       background: var(--accent);
       color: #111;
       font-weight: 800;
+    }
+
+    .clock-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 14px 16px;
+      border-radius: 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 12px;
+      text-align: center;
+    }
+    .pill-btn:last-child {
+      margin-right: 0;
+    }
+    .pill-btn.spotify-btn {
+      background: rgba(29, 185, 84, 0.22);
+      border-color: rgba(29, 185, 84, 0.55);
+      color: #86efac;
     }
 
     /* ================= VISTA SPOTIFY ESTILO APPLE MUSIC ================= */
@@ -529,42 +536,40 @@
   <div id="night-veil"></div>
 
   <div id="app">
-    <!-- VISTA 1: RELOJ + CLIMA + CALENDARIO -->
+    <!-- VISTA 1: RELOJ APILADO + CLIMA + CALENDARIO SEMANAL -->
     <section id="clock-view" class="view active">
       <div class="clock-left">
-        <div class="time-block">
-          <div id="clock-time" class="time-main">00:00</div>
-          <div id="clock-date" class="date-text">Cargando fecha...</div>
-        </div>
-
-        <div>
-          <div class="weather-card">
-            <div class="weather-left">
-              <div id="weather-icon" class="weather-icon">⛅</div>
-              <div>
-                <div id="weather-temp" class="weather-temp">--°</div>
-                <div id="weather-desc" class="weather-desc">Corrientes</div>
-              </div>
-            </div>
-            <div id="weather-extra" class="weather-right">
-              ST --°<br />Corrientes
-            </div>
-          </div>
-
-          <div class="clock-actions">
-            <button id="btn-spotify-login" class="pill-btn spotify-btn">Conectar Spotify</button>
-            <button id="btn-go-music" class="pill-btn" style="display:none;">Ver reproducción</button>
-            <button id="btn-night" class="pill-btn">🌙 Noche</button>
-          </div>
-        </div>
+        <div id="clock-hours" class="time-digit">00</div>
+        <div id="clock-minutes" class="time-digit minutes">00</div>
       </div>
 
       <div class="clock-right">
-        <div class="cal-header">
-          <div id="cal-month" class="cal-month">Mes</div>
-          <div id="cal-year" class="cal-year">2026</div>
+        <div class="weather-card">
+          <div class="weather-left">
+            <div id="weather-icon" class="weather-icon">⛅</div>
+            <div>
+              <div id="weather-temp" class="weather-temp">--°</div>
+              <div id="weather-desc" class="weather-desc">Corrientes</div>
+            </div>
+          </div>
+          <div id="weather-extra" class="weather-right">
+            ST --°<br />Corrientes
+          </div>
         </div>
-        <div id="cal-grid" class="cal-grid"></div>
+
+        <div class="cal-card">
+          <div class="cal-header">
+            <div id="cal-date-label" class="cal-date-label">Cargando fecha...</div>
+            <div id="cal-year" class="cal-year">2026</div>
+          </div>
+          <div id="cal-week-grid" class="cal-week-grid"></div>
+        </div>
+
+        <div class="clock-actions">
+          <button id="btn-spotify-login" class="pill-btn spotify-btn">Conectar Spotify</button>
+          <button id="btn-go-music" class="pill-btn" style="display:none;">Ver reproducción</button>
+          <button id="btn-night" class="pill-btn">🌙 Noche</button>
+        </div>
       </div>
     </section>
 
@@ -656,7 +661,7 @@
     let syncedLyrics = [];
     let activeLyricIndex = -1;
 
-    // ================= RELOJ Y CALENDARIO =================
+    // ================= RELOJ Y CALENDARIO SEMANAL =================
     const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
     const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 
@@ -676,16 +681,14 @@
       const now = getArgentinaNow();
       const hh = pad2(now.getHours());
       const mm = pad2(now.getMinutes());
-      const timeStr = hh + ":" + mm;
 
-      document.getElementById("clock-time").textContent = timeStr;
-      document.getElementById("music-clock").textContent = timeStr;
-      document.getElementById("clock-date").textContent =
-        DAYS[now.getDay()] + ", " + now.getDate() + " de " + MONTHS[now.getMonth()];
+      document.getElementById("clock-hours").textContent = hh;
+      document.getElementById("clock-minutes").textContent = mm;
+      document.getElementById("music-clock").textContent = hh + ":" + mm;
 
       if (now.getDate() !== lastRenderedDay) {
         lastRenderedDay = now.getDate();
-        renderCalendar(now);
+        renderWeekCalendar(now);
       }
 
       const h = now.getHours();
@@ -694,40 +697,40 @@
       document.body.classList.toggle("night-mode", shouldNight);
     }
 
-    function renderCalendar(date) {
+    function renderWeekCalendar(date) {
       const year = date.getFullYear();
       const month = date.getMonth();
       const today = date.getDate();
 
-      document.getElementById("cal-month").textContent = MONTHS[month];
+      document.getElementById("cal-date-label").textContent =
+        DAYS[date.getDay()] + ", " + today + " de " + MONTHS[month];
       document.getElementById("cal-year").textContent = year;
 
-      const grid = document.getElementById("cal-grid");
+      const grid = document.getElementById("cal-week-grid");
       grid.innerHTML = "";
 
       const dows = ["L", "M", "X", "J", "V", "S", "D"];
-      dows.forEach(function (d) {
-        const el = document.createElement("div");
-        el.className = "cal-dow";
-        el.textContent = d;
-        grid.appendChild(el);
-      });
+      const dowIndex = date.getDay() === 0 ? 6 : date.getDay() - 1; // 0=Lunes .. 6=Domingo
+      const monday = new Date(year, month, today - dowIndex);
 
-      const firstDay = new Date(year, month, 1).getDay();
-      const offset = (firstDay === 0) ? 6 : (firstDay - 1);
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+        const isToday = (d.getDate() === today && d.getMonth() === month && d.getFullYear() === year);
 
-      for (let i = 0; i < offset; i++) {
-        const empty = document.createElement("div");
-        empty.className = "cal-day empty";
-        grid.appendChild(empty);
-      }
+        const col = document.createElement("div");
+        col.className = "cal-week-col";
 
-      for (let d = 1; d <= daysInMonth; d++) {
-        const cell = document.createElement("div");
-        cell.className = "cal-day" + (d === today ? " today" : "");
-        cell.textContent = d;
-        grid.appendChild(cell);
+        const label = document.createElement("div");
+        label.className = "cal-dow";
+        label.textContent = dows[i];
+
+        const num = document.createElement("div");
+        num.className = "cal-day" + (isToday ? " today" : "");
+        num.textContent = d.getDate();
+
+        col.appendChild(label);
+        col.appendChild(num);
+        grid.appendChild(col);
       }
     }
 
@@ -1267,7 +1270,7 @@
       setTimeout(pollSpotify, 500);
     });
 
-    // Soltar foco automáticamente al tocar cualquier botón (evita recuadro naranja en WebView)
+    // Soltar foco automáticamente al tocar cualquier botón
     document.addEventListener("click", function (e) {
       const btn = e.target.closest("button");
       if (btn) btn.blur();
