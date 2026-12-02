@@ -318,8 +318,8 @@
     }
 
     .ctrl-btn {
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       border: none;
       background: rgba(255, 255, 255, 0.13);
@@ -328,8 +328,8 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      margin: 0 10px;
-      transition: transform 0.12s ease, background 0.15s ease;
+      margin: 0 8px;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
     }
 
     .ctrl-btn:active {
@@ -337,17 +337,22 @@
       background: rgba(255, 255, 255, 0.26);
     }
 
+    .ctrl-btn.shuffle-on {
+      background: rgba(29, 185, 84, 0.25);
+      color: #4ade80;
+    }
+
     .ctrl-btn.play-btn {
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       background: #ffffff;
       color: #11131a;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
     }
 
     .ctrl-btn svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
     }
 
@@ -611,6 +616,9 @@
               </div>
 
               <div class="playback-controls">
+                <button id="btn-shuffle" class="ctrl-btn" aria-label="Modo aleatorio">
+                  <svg viewBox="0 0 24 24"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+                </button>
                 <button id="btn-prev" class="ctrl-btn" aria-label="Anterior">
                   <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
                 </button>
@@ -701,8 +709,8 @@
     const REDIRECT_URI = "https://nachopc44.github.io/smart-clock/";
     const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
 
-    // Pegá acá el webhook para prender/apagar tu Cololight
-    const LIGHT_WEBHOOK_URL = "";
+    // Clave en localStorage donde se guarda el webhook de IFTTT (no queda en GitHub)
+    const LIGHT_WEBHOOK_STORAGE_KEY = "ifttt_light_webhook";
 
     // Corrientes, Argentina
     const LAT = -27.4692;
@@ -719,6 +727,7 @@
 
     let currentTrackId = null;
     let isPlaying = false;
+    let isShuffle = false;
     let hasActiveTrack = false;
     let musicIdleSince = null;
     let trackDurationMs = 0;
@@ -727,6 +736,41 @@
 
     let syncedLyrics = [];
     let activeLyricIndex = -1;
+
+    // ================= WEBHOOK LOCALSTORAGE (IFTTT) =================
+    function getLightWebhook() {
+      return localStorage.getItem(LIGHT_WEBHOOK_STORAGE_KEY) || "";
+    }
+
+    function captureLightWebhookFromUrl() {
+      let webhook = "";
+      if (window.location.hash && window.location.hash.indexOf("light_webhook=") !== -1) {
+        const hashParams = new URLSearchParams(window.location.hash.slice(1));
+        webhook = hashParams.get("light_webhook") || "";
+      } else if (window.location.search && window.location.search.indexOf("light_webhook=") !== -1) {
+        const searchParams = new URLSearchParams(window.location.search);
+        webhook = searchParams.get("light_webhook") || "";
+      }
+
+      if (webhook.trim()) {
+        localStorage.setItem(LIGHT_WEBHOOK_STORAGE_KEY, webhook.trim());
+        window.history.replaceState({}, document.title, REDIRECT_URI);
+      }
+    }
+
+    function promptLightWebhook() {
+      const current = getLightWebhook();
+      const input = window.prompt("Pegá la URL del webhook de IFTTT (dejalo vacío para borrar):", current);
+      if (input === null) return false;
+      const trimmed = input.trim();
+      if (trimmed) {
+        localStorage.setItem(LIGHT_WEBHOOK_STORAGE_KEY, trimmed);
+        return true;
+      } else {
+        localStorage.removeItem(LIGHT_WEBHOOK_STORAGE_KEY);
+        return false;
+      }
+    }
 
     // ================= NAVEGACIÓN ENTRE PANTALLAS =================
     function goToScreen(idx) {
@@ -1108,6 +1152,10 @@
       }
     }
 
+    function updateShuffleButton() {
+      document.getElementById("btn-shuffle").classList.toggle("shuffle-on", isShuffle);
+    }
+
     async function spotifyControl(method, endpoint) {
       const token = await getValidAccessToken();
       if (!token) return;
@@ -1284,7 +1332,7 @@
       if (!token) return;
 
       try {
-        const res = await fetch("https://api.spotify.com/v1/me/player/currently-playing", {
+        const res = await fetch("https://api.spotify.com/v1/me/player", {
           headers: { Authorization: "Bearer " + token }
         });
 
@@ -1304,10 +1352,12 @@
 
         hasActiveTrack = true;
         isPlaying = !!data.is_playing;
+        isShuffle = !!data.shuffle_state;
         trackDurationMs = data.item.duration_ms || 0;
         trackProgressMs = data.progress_ms || 0;
         lastProgressSync = Date.now();
         updatePlayPauseIcon();
+        updateShuffleButton();
 
         if (data.item.id !== currentTrackId) {
           currentTrackId = data.item.id;
@@ -1382,14 +1432,56 @@
       updateClockAndNight();
     });
 
-    document.getElementById("btn-light").addEventListener("click", async function () {
+    // Botón de luz: toque normal alterna; mantener apretado 1s permite editar la URL
+    const lightBtn = document.getElementById("btn-light");
+    let lightHoldTimer = null;
+    let lightHoldTriggered = false;
+
+    function startLightHold() {
+      lightHoldTriggered = false;
+      clearTimeout(lightHoldTimer);
+      lightHoldTimer = setTimeout(function () {
+        lightHoldTriggered = true;
+        promptLightWebhook();
+      }, 1000);
+    }
+
+    function cancelLightHold() {
+      clearTimeout(lightHoldTimer);
+    }
+
+    lightBtn.addEventListener("touchstart", startLightHold, { passive: true });
+    lightBtn.addEventListener("touchend", cancelLightHold, { passive: true });
+    lightBtn.addEventListener("touchcancel", cancelLightHold, { passive: true });
+    lightBtn.addEventListener("mousedown", startLightHold);
+    lightBtn.addEventListener("mouseup", cancelLightHold);
+    lightBtn.addEventListener("mouseleave", cancelLightHold);
+
+    lightBtn.addEventListener("click", async function () {
+      if (lightHoldTriggered) {
+        lightHoldTriggered = false;
+        return;
+      }
+
+      let webhookUrl = getLightWebhook();
+      if (!webhookUrl) {
+        const saved = promptLightWebhook();
+        if (!saved) return;
+        webhookUrl = getLightWebhook();
+      }
+
       lightIsOn = !lightIsOn;
       this.classList.toggle("light-on", lightIsOn);
-      if (LIGHT_WEBHOOK_URL) {
-        try {
-          await fetch(LIGHT_WEBHOOK_URL, { mode: "no-cors" });
-        } catch (e) {}
-      }
+      try {
+        await fetch(webhookUrl, { mode: "no-cors" });
+      } catch (e) {}
+    });
+
+    document.getElementById("btn-shuffle").addEventListener("click", async function () {
+      isShuffle = !isShuffle;
+      updateShuffleButton();
+      await spotifyControl("PUT", "shuffle?state=" + (isShuffle ? "true" : "false"));
+      setTimeout(pollSpotify, 500);
     });
 
     document.getElementById("btn-play-pause").addEventListener("click", async function () {
@@ -1432,6 +1524,7 @@
     // ================= INICIO =================
     (async function init() {
       fitScreen();
+      captureLightWebhookFromUrl();
       checkScopeUpgrade();
       updateClockAndNight();
       fetchWeather();
