@@ -89,6 +89,9 @@
     #clock-view[data-face="3"] .cf-contrast { display: flex; }
     #clock-view[data-face="4"] .cf-editorial { display: flex; }
 
+    /* Centrado óptico para temperaturas con símbolo ° */
+    .opt-temp { padding-left: 0.24em; }
+
     /* 1. Pixel Apilado */
     .cf-pixel { gap: 68px; }
     .cf-pixel-time { display: flex; flex-direction: column; align-items: center; line-height: 0.86; font-variant-numeric: tabular-nums; }
@@ -120,11 +123,11 @@
     .cf-analog-dial svg { width: 100%; height: 100%; display: block; }
     .cf-analog-temp-card {
       background: var(--md-surface-container); border-radius: 36px;
-      padding: 36px 48px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 36px 48px; display: flex; align-items: center; justify-content: center;
     }
     .cf-analog-temp { font-size: 92px; font-weight: 700; color: var(--md-primary); line-height: 1; font-variant-numeric: tabular-nums; }
 
-    /* 4. Contraste Tipográfico + Fondo Vivo */
+    /* 4. Contraste Tipográfico */
     .cf-contrast { flex-direction: column; }
     .cf-contrast-glow {
       position: absolute; width: 480px; height: 260px; border-radius: 50%;
@@ -191,14 +194,13 @@
     .track-title { font-size: 38px; font-weight: 700; line-height: 1.18; color: var(--md-on-surface); }
     .track-artist { font-size: 24px; font-weight: 500; line-height: 1.25; color: var(--md-on-surface-variant); margin-top: 6px; }
 
-    /* Barra de progreso ondulada M3: onda fija revelada + pista gris solo en lo restante */
+    /* Barra de progreso ondulada M3 (60fps continua sin saltos) */
     .progress-area { width: 100%; margin-top: 20px; }
     .progress-bar { width: 100%; height: 18px; display: flex; align-items: center; }
 
     .progress-fill {
       height: 18px; width: 0%; flex-shrink: 0; overflow: hidden;
-      color: var(--md-primary); display: flex; align-items: center;
-      transition: width 0.25s linear;
+      color: var(--md-primary); display: flex; align-items: center; will-change: width;
     }
     .progress-flat { width: 100%; height: 4px; background: currentColor; border-radius: 999px; }
     .progress-wave-svg { display: none; width: 480px; height: 18px; flex-shrink: 0; }
@@ -293,27 +295,31 @@
     .action-btn {
       flex: 1; height: 76px; background: var(--md-surface-container-high); border: none; color: var(--md-on-surface);
       border-radius: 26px; font-size: 18px; font-weight: 600; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
     .action-btn:active { transform: scale(0.97); }
     .action-btn svg { width: 34px; height: 34px; fill: currentColor; }
     .action-btn.light-on { background: var(--md-amber-container); color: var(--md-on-amber-container); }
+    .action-btn.alarm-active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
     .action-btn.theme-btn { color: var(--md-primary); }
+    .action-btn.theme-dynamic { background: var(--md-primary); color: var(--md-on-primary); }
     .action-btn.spotify-btn { background: var(--md-green-container); color: var(--md-on-green-container); }
 
-    /* ================= BOTTOM SHEET BRILLO ================= */
-    #brightness-backdrop {
+    /* ================= BOTTOM SHEETS (BRILLO Y ALARMA) ================= */
+    .sheet-backdrop {
       position: absolute; inset: 0; background: rgba(0, 0, 0, 0.52);
       opacity: 0; pointer-events: none; transition: opacity 0.26s ease; z-index: 60;
     }
-    #brightness-backdrop.open { opacity: 1; pointer-events: auto; }
-    #brightness-drawer {
+    .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .sheet-drawer {
       position: absolute; left: 0; right: 0; bottom: 0; background: var(--md-surface-container);
       border-radius: 28px 28px 0 0; padding: 14px 36px 32px 36px;
       transform: translateY(105%); transition: transform 0.32s cubic-bezier(0.2, 0, 0, 1); z-index: 70;
       box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.55);
     }
-    #brightness-drawer.open { transform: translateY(0); }
+    .sheet-drawer.open { transform: translateY(0); }
     .drawer-handle { width: 36px; height: 4px; border-radius: 999px; background: var(--md-outline); margin: 0 auto 20px auto; }
     .drawer-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
     .drawer-title-group { display: flex; align-items: baseline; }
@@ -323,6 +329,7 @@
     .mode-btn { border: none; background: transparent; color: var(--md-on-surface); font-size: 14px; font-weight: 600; padding: 9px 20px; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
     .mode-btn:first-child { border-right: 1px solid var(--md-outline); }
     .mode-btn.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+
     .slider-row { display: flex; align-items: center; }
     .slider-icon { width: 24px; height: 24px; fill: var(--md-on-surface-variant); flex-shrink: 0; }
     .slider-icon.bright { width: 28px; height: 28px; fill: var(--md-primary); }
@@ -331,6 +338,33 @@
       -webkit-appearance: none; appearance: none; width: 30px; height: 30px; border-radius: 50%;
       background: var(--md-primary); border: 4px solid var(--md-surface-container); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); cursor: pointer;
     }
+
+    /* Picker de alarma táctil */
+    .alarm-picker { display: flex; align-items: center; justify-content: center; gap: 22px; }
+    .alarm-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .alarm-step-btn {
+      width: 68px; height: 42px; border-radius: 16px; border: none;
+      background: var(--md-surface-container-high); color: var(--md-on-surface);
+      font-size: 24px; font-weight: 700; cursor: pointer;
+    }
+    .alarm-step-btn:active { transform: scale(0.94); }
+    .alarm-val { font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--md-primary); }
+    .alarm-colon { font-size: 56px; font-weight: 700; color: var(--md-on-surface-variant); padding-bottom: 6px; }
+
+    /* Overlay de alarma sonando */
+    #alarm-ringing {
+      position: absolute; inset: 0; z-index: 90; background: var(--md-bg);
+      display: none; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    #alarm-ringing.active { display: flex; }
+    .ring-time { font-size: 130px; font-weight: 800; color: var(--md-primary); line-height: 1; font-variant-numeric: tabular-nums; }
+    .ring-actions { display: flex; gap: 20px; }
+    .ring-btn {
+      height: 68px; padding: 0 36px; border-radius: 999px; border: none;
+      font-size: 20px; font-weight: 700; cursor: pointer;
+    }
+    .ring-btn.snooze { background: var(--md-surface-container-high); color: var(--md-on-surface); }
+    .ring-btn.stop { background: var(--md-primary); color: var(--md-on-primary); }
   </style>
 </head>
 <body>
@@ -408,7 +442,6 @@
 
       <!-- PANTALLA 1 (CENTRO): 5 CARÁTULAS (DOBLE TOQUE PARA CAMBIAR) -->
       <section id="clock-view" class="screen" data-face="0">
-        <!-- Carátula 0: Pixel Apilado -->
         <div class="clock-face cf-pixel">
           <div class="cf-pixel-time">
             <div class="cf-pixel-h js-clock-h">00</div>
@@ -418,21 +451,19 @@
             <svg viewBox="0 0 100 100">
               <path d="M50 3 C57 3 61 10 68 12 C75 14 82 11 86 17 C90 23 86 30 89 37 C92 44 98 47 98 54 C98 61 91 64 89 71 C86 78 90 85 85 90 C80 95 73 91 66 93 C59 95 56 100 50 100 C44 100 41 95 34 93 C27 91 20 95 15 90 C10 85 14 78 11 71 C9 64 2 61 2 54 C2 47 8 44 11 37 C14 30 10 23 14 17 C18 11 25 14 32 12 C39 10 43 3 50 3 Z"/>
             </svg>
-            <span class="cf-pixel-temp js-clock-temp">--°</span>
+            <span class="cf-pixel-temp opt-temp js-clock-temp">--°</span>
           </div>
         </div>
 
-        <!-- Carátula 1: Bloques Flip M3 -->
         <div class="clock-face cf-flip">
           <div class="cf-flip-row">
             <div class="cf-flip-card js-clock-h">00</div>
             <div class="cf-flip-colon">:</div>
             <div class="cf-flip-card js-clock-m">00</div>
           </div>
-          <div class="cf-flip-temp js-clock-temp">--°</div>
+          <div class="cf-flip-temp opt-temp js-clock-temp">--°</div>
         </div>
 
-        <!-- Carátula 2: Analógico Material You -->
         <div class="clock-face cf-analog">
           <div class="cf-analog-dial">
             <svg viewBox="0 0 200 200">
@@ -443,11 +474,10 @@
             </svg>
           </div>
           <div class="cf-analog-temp-card">
-            <span class="cf-analog-temp js-clock-temp">--°</span>
+            <span class="cf-analog-temp opt-temp js-clock-temp">--°</span>
           </div>
         </div>
 
-        <!-- Carátula 3: Contraste Tipográfico + Fondo Vivo -->
         <div class="clock-face cf-contrast">
           <div class="cf-contrast-glow"></div>
           <div class="cf-contrast-time">
@@ -455,13 +485,12 @@
             <span class="cf-contrast-c">:</span>
             <span class="cf-contrast-m js-clock-m">00</span>
           </div>
-          <div class="cf-contrast-temp js-clock-temp">--°</div>
+          <div class="cf-contrast-temp opt-temp js-clock-temp">--°</div>
         </div>
 
-        <!-- Carátula 4: Editorial Asimétrico -->
         <div class="clock-face cf-editorial">
           <div class="cf-editorial-time js-clock-full">00:00</div>
-          <div class="cf-editorial-block js-clock-temp">--°</div>
+          <div class="cf-editorial-block opt-temp js-clock-temp">--°</div>
         </div>
       </section>
 
@@ -478,7 +507,7 @@
 
           <div class="weather-details">
             <div class="w-stat">
-              <div id="weather-feels" class="w-stat-val">--°</div>
+              <div id="weather-feels" class="w-stat-val opt-temp">--°</div>
               <div class="w-stat-lbl">Sensación</div>
             </div>
             <div class="w-stat">
@@ -504,8 +533,9 @@
           <button id="btn-light" class="action-btn" aria-label="Luz">
             <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
           </button>
-          <button id="btn-night" class="action-btn" aria-label="Modo noche o día">
-            <svg id="icon-night" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+          <button id="btn-alarm" class="action-btn" aria-label="Alarmas">
+            <svg viewBox="0 0 24 24"><path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            <span id="alarm-btn-label" style="display:none; font-size:19px;">07:00</span>
           </button>
           <button id="btn-theme" class="action-btn theme-btn" aria-label="Cambiar color de acento">
             <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
@@ -522,8 +552,8 @@
     </div>
 
     <!-- BOTTOM SHEET BRILLO -->
-    <div id="brightness-backdrop"></div>
-    <div id="brightness-drawer">
+    <div id="brightness-backdrop" class="sheet-backdrop"></div>
+    <div id="brightness-drawer" class="sheet-drawer">
       <div class="drawer-handle"></div>
       <div class="drawer-header">
         <div class="drawer-title-group">
@@ -539,6 +569,43 @@
         <svg class="slider-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/></svg>
         <input id="brightness-slider" type="range" min="15" max="100" value="80" />
         <svg class="slider-icon bright" viewBox="0 0 24 24"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>
+      </div>
+    </div>
+
+    <!-- BOTTOM SHEET ALARMA -->
+    <div id="alarm-backdrop" class="sheet-backdrop"></div>
+    <div id="alarm-drawer" class="sheet-drawer">
+      <div class="drawer-handle"></div>
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <span class="drawer-title">Alarma</span>
+        </div>
+        <div class="mode-switch">
+          <button id="btn-alarm-off" class="mode-btn active">Apagada</button>
+          <button id="btn-alarm-on" class="mode-btn">Activada</button>
+        </div>
+      </div>
+      <div class="alarm-picker">
+        <div class="alarm-col">
+          <button id="btn-ah-up" class="alarm-step-btn">+</button>
+          <div id="alarm-h-val" class="alarm-val">07</div>
+          <button id="btn-ah-down" class="alarm-step-btn">−</button>
+        </div>
+        <div class="alarm-colon">:</div>
+        <div class="alarm-col">
+          <button id="btn-am-up" class="alarm-step-btn">+</button>
+          <div id="alarm-m-val" class="alarm-val">00</div>
+          <button id="btn-am-down" class="alarm-step-btn">−</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERLAY ALARMA SONANDO -->
+    <div id="alarm-ringing">
+      <div id="ring-time" class="ring-time">07:00</div>
+      <div class="ring-actions">
+        <button id="btn-alarm-snooze" class="ring-btn snooze">Posponer 5 min</button>
+        <button id="btn-alarm-stop" class="ring-btn stop">Detener</button>
       </div>
     </div>
   </div>
@@ -562,41 +629,162 @@
       { p: "#ffb1c8", onP: "#5e1133", sc: "#5b3f47", onSc: "#ffd9e2" }
     ];
     let accentIndex = Number(localStorage.getItem("sc_accent_idx") || 0) % ACCENT_THEMES.length;
+    let dynamicAccent = localStorage.getItem("sc_accent_dynamic") === "1";
+    let lastAlbumRgb = [168, 199, 250];
     let clockFaceIndex = Number(localStorage.getItem("sc_clock_face") || 0) % 5;
 
-    let currentScreen = 1, manualNightOverride = null, lyricsOnlyMode = false, lightIsOn = false;
+    let currentScreen = 1, lyricsOnlyMode = false, lightIsOn = false;
     let brightnessMode = localStorage.getItem("sc_bright_mode") || "auto";
     let manualBrightness = Number(localStorage.getItem("sc_bright_level") || 80);
-    let drawerOpen = false, lastHwBrightSent = -1, hwBrightTimer = null;
+    let drawerOpen = false, alarmDrawerOpen = false, lastHwBrightSent = -1, hwBrightTimer = null;
+
+    let alarmHour = Number(localStorage.getItem("sc_alarm_h") || 7);
+    let alarmMin = Number(localStorage.getItem("sc_alarm_m") || 0);
+    let alarmEnabled = localStorage.getItem("sc_alarm_on") === "1";
+    let lastAlarmTriggeredKey = "", alarmAudioTimer = null, alarmAudioCtx = null;
 
     let currentTrackId = null, isPlaying = false, isShuffle = false, hasActiveTrack = false;
     let musicIdleSince = null, trackDurationMs = 0, trackProgressMs = 0, lastProgressSync = 0;
-    let syncedLyrics = [], activeLyricIndex = -1;
+    let syncedLyrics = [], activeLyricIndex = -1, lastElapsedText = "";
 
-    function applyAccentTheme(idx) {
-      const t = ACCENT_THEMES[idx % ACCENT_THEMES.length], r = document.documentElement.style;
+    function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+    // ================= TEMAS Y COLOR DINÁMICO DE CARÁTULA =================
+    function mixRgb(rgb, target, weight) {
+      return rgb.map(function (c, i) { return Math.round(c * (1 - weight) + target[i] * weight); });
+    }
+    function rgbStr(rgb) { return "rgb(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ")"; }
+
+    function applyDynamicPalette(rgb) {
+      const r = document.documentElement.style;
+      const primary = mixRgb(rgb, [255, 255, 255], 0.48);
+      const onPrimary = mixRgb(rgb, [12, 14, 18], 0.78);
+      const secCont = mixRgb(rgb, [32, 34, 40], 0.68);
+      const onSecCont = mixRgb(rgb, [255, 255, 255], 0.72);
+      r.setProperty("--md-primary", rgbStr(primary));
+      r.setProperty("--md-on-primary", rgbStr(onPrimary));
+      r.setProperty("--md-secondary-container", rgbStr(secCont));
+      r.setProperty("--md-on-secondary-container", rgbStr(onSecCont));
+    }
+
+    function applyAccentTheme() {
+      document.getElementById("btn-theme").classList.toggle("theme-dynamic", dynamicAccent);
+      if (dynamicAccent) {
+        applyDynamicPalette(lastAlbumRgb);
+        return;
+      }
+      const t = ACCENT_THEMES[accentIndex % ACCENT_THEMES.length], r = document.documentElement.style;
       r.setProperty("--md-primary", t.p);
       r.setProperty("--md-on-primary", t.onP);
       r.setProperty("--md-secondary-container", t.sc);
       r.setProperty("--md-on-secondary-container", t.onSc);
     }
 
+    // Botón de tema: toque normal cambia color fijo; mantener apretado 800ms activa modo dinámico
+    const themeBtn = document.getElementById("btn-theme");
+    let themeHoldTimer = null, themeHoldTriggered = false;
+    function startThemeHold() {
+      themeHoldTriggered = false; clearTimeout(themeHoldTimer);
+      themeHoldTimer = setTimeout(function () {
+        themeHoldTriggered = true;
+        dynamicAccent = true;
+        localStorage.setItem("sc_accent_dynamic", "1");
+        applyAccentTheme();
+      }, 800);
+    }
+    function cancelThemeHold() { clearTimeout(themeHoldTimer); }
+    themeBtn.addEventListener("touchstart", startThemeHold, { passive: true });
+    themeBtn.addEventListener("touchend", cancelThemeHold, { passive: true });
+    themeBtn.addEventListener("touchcancel", cancelThemeHold, { passive: true });
+    themeBtn.addEventListener("mousedown", startThemeHold);
+    themeBtn.addEventListener("mouseup", cancelThemeHold);
+    themeBtn.addEventListener("mouseleave", cancelThemeHold);
+    themeBtn.addEventListener("click", function () {
+      if (themeHoldTriggered) { themeHoldTriggered = false; return; }
+      dynamicAccent = false;
+      localStorage.setItem("sc_accent_dynamic", "0");
+      accentIndex = (accentIndex + 1) % ACCENT_THEMES.length;
+      localStorage.setItem("sc_accent_idx", String(accentIndex));
+      applyAccentTheme();
+    });
+
+    // ================= CARÁTULAS (DOBLE TOQUE) =================
     function applyClockFace(idx) {
       clockFaceIndex = idx % 5;
       document.getElementById("clock-view").setAttribute("data-face", String(clockFaceIndex));
       localStorage.setItem("sc_clock_face", String(clockFaceIndex));
     }
-
-    // Doble toque sobre el reloj para rotar carátulas
     let lastClockTap = 0;
     document.getElementById("clock-view").addEventListener("click", function () {
       const nowMs = Date.now();
-      if (nowMs - lastClockTap < 360) {
-        applyClockFace(clockFaceIndex + 1);
-        lastClockTap = 0;
-      } else {
-        lastClockTap = nowMs;
-      }
+      if (nowMs - lastClockTap < 360) { applyClockFace(clockFaceIndex + 1); lastClockTap = 0; }
+      else lastClockTap = nowMs;
+    });
+
+    // ================= ALARMAS =================
+    function renderAlarmUI() {
+      document.getElementById("alarm-h-val").textContent = pad2(alarmHour);
+      document.getElementById("alarm-m-val").textContent = pad2(alarmMin);
+      document.getElementById("btn-alarm-on").classList.toggle("active", alarmEnabled);
+      document.getElementById("btn-alarm-off").classList.toggle("active", !alarmEnabled);
+      document.getElementById("btn-alarm").classList.toggle("alarm-active", alarmEnabled);
+      const lbl = document.getElementById("alarm-btn-label");
+      lbl.textContent = pad2(alarmHour) + ":" + pad2(alarmMin);
+      lbl.style.display = alarmEnabled ? "inline" : "none";
+      localStorage.setItem("sc_alarm_h", String(alarmHour));
+      localStorage.setItem("sc_alarm_m", String(alarmMin));
+      localStorage.setItem("sc_alarm_on", alarmEnabled ? "1" : "0");
+    }
+
+    function setAlarmDrawerOpen(open) {
+      alarmDrawerOpen = open;
+      document.getElementById("alarm-drawer").classList.toggle("open", open);
+      document.getElementById("alarm-backdrop").classList.toggle("open", open);
+    }
+
+    function playAlarmChime() {
+      try {
+        if (!alarmAudioCtx) alarmAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = alarmAudioCtx.currentTime;
+        [523.25, 659.25, 783.99].forEach(function (freq, idx) {
+          const osc = alarmAudioCtx.createOscillator(), gain = alarmAudioCtx.createGain();
+          osc.type = "sine"; osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, now + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.35);
+          osc.connect(gain); gain.connect(alarmAudioCtx.destination);
+          osc.start(now + idx * 0.18); osc.stop(now + idx * 0.18 + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function triggerAlarm(timeStr) {
+      document.getElementById("ring-time").textContent = timeStr;
+      document.getElementById("alarm-ringing").classList.add("active");
+      playAlarmChime();
+      clearInterval(alarmAudioTimer);
+      alarmAudioTimer = setInterval(playAlarmChime, 1600);
+    }
+
+    function stopAlarmSound() {
+      clearInterval(alarmAudioTimer);
+      document.getElementById("alarm-ringing").classList.remove("active");
+    }
+
+    document.getElementById("btn-alarm").addEventListener("click", function () { setAlarmDrawerOpen(true); });
+    document.getElementById("alarm-backdrop").addEventListener("click", function () { setAlarmDrawerOpen(false); });
+    document.getElementById("btn-alarm-on").addEventListener("click", function () { alarmEnabled = true; renderAlarmUI(); });
+    document.getElementById("btn-alarm-off").addEventListener("click", function () { alarmEnabled = false; renderAlarmUI(); });
+    document.getElementById("btn-ah-up").addEventListener("click", function () { alarmHour = (alarmHour + 1) % 24; alarmEnabled = true; renderAlarmUI(); });
+    document.getElementById("btn-ah-down").addEventListener("click", function () { alarmHour = (alarmHour + 23) % 24; alarmEnabled = true; renderAlarmUI(); });
+    document.getElementById("btn-am-up").addEventListener("click", function () { alarmMin = (alarmMin + 1) % 60; alarmEnabled = true; renderAlarmUI(); });
+    document.getElementById("btn-am-down").addEventListener("click", function () { alarmMin = (alarmMin + 59) % 60; alarmEnabled = true; renderAlarmUI(); });
+    document.getElementById("btn-alarm-stop").addEventListener("click", function () { stopAlarmSound(); });
+    document.getElementById("btn-alarm-snooze").addEventListener("click", function () {
+      stopAlarmSound();
+      const total = (alarmHour * 60 + alarmMin + 5) % 1440;
+      alarmHour = Math.floor(total / 60); alarmMin = total % 60; alarmEnabled = true;
+      renderAlarmUI();
     });
 
     // ================= BRILLO GRADUAL + WALLPANEL =================
@@ -703,13 +891,14 @@
       if (touchTarget && touchTarget.id === "brightness-slider") return;
       const dx = endX - touchStartX, dy = endY - touchStartY;
       if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.25) {
-        if (dy < 0 && !drawerOpen) {
+        if (dy < 0 && !drawerOpen && !alarmDrawerOpen) {
           if (currentScreen === 0 && lyricsOnlyMode && touchStartY < window.innerHeight * 0.72) return;
           setDrawerOpen(true); return;
         }
         if (dy > 0 && drawerOpen) { setDrawerOpen(false); return; }
+        if (dy > 0 && alarmDrawerOpen) { setAlarmDrawerOpen(false); return; }
       }
-      if (!drawerOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (!drawerOpen && !alarmDrawerOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (dx > 0) goToScreen(currentScreen - 1); else goToScreen(currentScreen + 1);
       }
     }
@@ -734,11 +923,8 @@
     // ================= RELOJ Y CALENDARIO =================
     const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
     const DAYS = ["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
-    const ICON_MOON = '<path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/>';
-    const ICON_SUN = '<path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/>';
     let lastRenderedDay = -1;
 
-    function pad2(n) { return n < 10 ? "0" + n : "" + n; }
     function getArgentinaNow() {
       try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Argentina/Cordoba" })); }
       catch (e) { return new Date(); }
@@ -754,10 +940,17 @@
       document.querySelectorAll(".js-clock-full").forEach(function (el) { el.textContent = timeStr; });
       document.getElementById("music-clock").textContent = timeStr;
 
-      const hDeg = ((hNum % 12) + mNum / 60) * 30;
-      const mDeg = mNum * 6;
-      document.getElementById("analog-hour").setAttribute("transform", "rotate(" + hDeg + " 100 100)");
-      document.getElementById("analog-min").setAttribute("transform", "rotate(" + mDeg + " 100 100)");
+      document.getElementById("analog-hour").setAttribute("transform", "rotate(" + (((hNum % 12) + mNum / 60) * 30) + " 100 100)");
+      document.getElementById("analog-min").setAttribute("transform", "rotate(" + (mNum * 6) + " 100 100)");
+
+      // Chequeo de alarma
+      if (alarmEnabled && hNum === alarmHour && mNum === alarmMin) {
+        const key = now.getDate() + "-" + hStr + ":" + mStr;
+        if (lastAlarmTriggeredKey !== key) {
+          lastAlarmTriggeredKey = key;
+          triggerAlarm(timeStr);
+        }
+      }
 
       if (now.getDate() !== lastRenderedDay) { lastRenderedDay = now.getDate(); renderWeekCalendar(now); }
 
@@ -770,9 +963,7 @@
       }
 
       const isNightHours = (hNum >= NIGHT_START_HOUR || hNum < NIGHT_END_HOUR);
-      const shouldNight = manualNightOverride !== null ? manualNightOverride : (isNightHours && !(currentScreen === 0 && isPlaying));
-      document.body.classList.toggle("night-mode", shouldNight);
-      document.getElementById("icon-night").innerHTML = shouldNight ? ICON_SUN : ICON_MOON;
+      document.body.classList.toggle("night-mode", isNightHours && !(currentScreen === 0 && isPlaying));
       applyBrightness(now);
     }
 
@@ -927,9 +1118,8 @@
       try { await fetch("https://api.spotify.com/v1/me/player/" + endpoint, { method: method, headers: { Authorization: "Bearer " + token } }); } catch (e) {}
     }
 
-    // ================= COLOR DINÁMICO =================
+    // ================= COLOR DINÁMICO DE CARÁTULA =================
     function applyAmbientFromImage(img) {
-      if (currentScreen !== 0) return;
       try {
         const ctx = document.getElementById("color-canvas").getContext("2d");
         ctx.drawImage(img, 0, 0, 24, 24);
@@ -944,9 +1134,13 @@
             if (score > bestScore1) { bestScore1 = score; best1 = [r, g, b]; }
           }
         }
-        const avg = count > 0 ? [Math.round(rSum / count * 0.7), Math.round(gSum / count * 0.7), Math.round(bSum / count * 0.7)] : [20, 24, 34];
-        document.documentElement.style.setProperty("--c1", best1.join(","));
-        document.documentElement.style.setProperty("--c2", avg.join(","));
+        lastAlbumRgb = best1;
+        if (dynamicAccent) applyDynamicPalette(best1);
+        if (currentScreen === 0) {
+          const avg = count > 0 ? [Math.round(rSum / count * 0.7), Math.round(gSum / count * 0.7), Math.round(bSum / count * 0.7)] : [20, 24, 34];
+          document.documentElement.style.setProperty("--c1", best1.join(","));
+          document.documentElement.style.setProperty("--c2", avg.join(","));
+        }
       } catch (e) { resetAmbientColor(); }
     }
     function resetAmbientColor() {
@@ -1016,7 +1210,7 @@
       }
     }
 
-    // ================= POLLING SPOTIFY =================
+    // ================= POLLING SPOTIFY Y BARRA SMOOTH 60FPS =================
     function formatMs(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
       return Math.floor(totalSec / 60) + ":" + pad2(totalSec % 60);
@@ -1033,11 +1227,20 @@
         if (!res.ok) return;
         const data = await res.json(); if (!data || !data.item) return;
 
+        const prevPlaying = isPlaying;
+        const isNewTrack = data.item.id !== currentTrackId;
         hasActiveTrack = true; isPlaying = !!data.is_playing; isShuffle = !!data.shuffle_state;
-        trackDurationMs = data.item.duration_ms || 0; trackProgressMs = data.progress_ms || 0; lastProgressSync = Date.now();
+        trackDurationMs = data.item.duration_ms || 0;
+
+        // Solo resincronizar si cambió de tema, cambió play/pausa o el desfase supera 1.5s
+        const currentEst = prevPlaying ? trackProgressMs + (Date.now() - lastProgressSync) : trackProgressMs;
+        if (isNewTrack || prevPlaying !== isPlaying || Math.abs((data.progress_ms || 0) - currentEst) > 1500) {
+          trackProgressMs = data.progress_ms || 0;
+          lastProgressSync = Date.now();
+        }
         updatePlayPauseIcon(); updateShuffleButton();
 
-        if (data.item.id !== currentTrackId) {
+        if (isNewTrack) {
           currentTrackId = data.item.id;
           const title = data.item.name, artist = data.item.artists.map(function (a) { return a.name; }).join(", ");
           const album = data.item.album ? data.item.album.name : "";
@@ -1053,12 +1256,19 @@
         else if (currentScreen === 0 && musicIdleSince === null) musicIdleSince = Date.now();
       } catch (e) {}
     }
-    function tickProgress() {
-      if (!hasActiveTrack || trackDurationMs <= 0) return;
-      const estimated = isPlaying ? Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync)) : trackProgressMs;
-      document.getElementById("progress-fill").style.width = ((estimated / trackDurationMs) * 100).toFixed(2) + "%";
-      document.getElementById("time-elapsed").textContent = formatMs(estimated);
-      if (isPlaying) updateLyricHighlight(estimated);
+
+    function animateProgress() {
+      if (hasActiveTrack && trackDurationMs > 0) {
+        const estimated = isPlaying ? Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync)) : trackProgressMs;
+        document.getElementById("progress-fill").style.width = ((estimated / trackDurationMs) * 100).toFixed(3) + "%";
+        const elapsedTxt = formatMs(estimated);
+        if (elapsedTxt !== lastElapsedText) {
+          lastElapsedText = elapsedTxt;
+          document.getElementById("time-elapsed").textContent = elapsedTxt;
+        }
+        if (isPlaying) updateLyricHighlight(estimated);
+      }
+      requestAnimationFrame(animateProgress);
     }
 
     // ================= EVENTOS =================
@@ -1070,15 +1280,6 @@
     document.getElementById("btn-spotify-login").addEventListener("click", startSpotifyLogin);
     document.getElementById("btn-toggle-lyrics").addEventListener("click", function () { setLyricsMode(true); });
     document.getElementById("btn-exit-lyrics").addEventListener("click", function () { setLyricsMode(false); });
-    document.getElementById("btn-night").addEventListener("click", function () {
-      manualNightOverride = manualNightOverride === null ? !document.body.classList.contains("night-mode") : !manualNightOverride;
-      updateClockAndNight();
-    });
-    document.getElementById("btn-theme").addEventListener("click", function () {
-      accentIndex = (accentIndex + 1) % ACCENT_THEMES.length;
-      localStorage.setItem("sc_accent_idx", String(accentIndex));
-      applyAccentTheme(accentIndex);
-    });
 
     const lightBtn = document.getElementById("btn-light");
     let lightHoldTimer = null, lightHoldTriggered = false;
@@ -1125,8 +1326,9 @@
 
     (async function init() {
       fitScreen();
-      applyAccentTheme(accentIndex);
+      applyAccentTheme();
       applyClockFace(clockFaceIndex);
+      renderAlarmUI();
       captureLightWebhookFromUrl();
       checkScopeUpgrade();
       updateClockAndNight();
@@ -1135,8 +1337,8 @@
       updateSpotifyButtons();
       await pollSpotify();
 
+      requestAnimationFrame(animateProgress);
       setInterval(updateClockAndNight, 1000);
-      setInterval(tickProgress, 250);
       setInterval(pollSpotify, 3500);
       setInterval(fetchWeather, 15 * 60 * 1000);
     })();
