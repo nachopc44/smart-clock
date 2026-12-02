@@ -414,3 +414,659 @@
 
     #music-view.cover-only .music-body {
       justify-content: center;
+    }
+
+    #music-view.cover-only .music-left {
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: center;
+      padding-right: 0;
+    }
+
+    #music-view.cover-only .cover-wrap {
+      width: 290px;
+      height: 290px;
+      margin-bottom: 0;
+      margin-right: 36px;
+      flex-shrink: 0;
+    }
+
+    #music-view.cover-only .track-meta {
+      flex: 1;
+      max-width: 390px;
+    }
+
+    #music-view.cover-only .track-title {
+      font-size: 34px;
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    #music-view.cover-only .track-artist {
+      font-size: 22px;
+      margin-top: 8px;
+    }
+
+    #music-view.cover-only .progress-area {
+      margin-top: 26px;
+    }
+
+    #music-view.cover-only .progress-bar {
+      height: 7px;
+    }
+  </style>
+</head>
+<body>
+  <div id="ambient-bg"></div>
+  <div id="night-veil"></div>
+
+  <!-- VISTA 1: RELOJ + CLIMA + CALENDARIO -->
+  <section id="clock-view" class="view active">
+    <div class="clock-left">
+      <div class="time-block">
+        <div id="clock-time" class="time-main">00:00</div>
+        <div id="clock-date" class="date-text">Cargando fecha...</div>
+      </div>
+
+      <div>
+        <div class="weather-card">
+          <div class="weather-left">
+            <div id="weather-icon" class="weather-icon">⛅</div>
+            <div>
+              <div id="weather-temp" class="weather-temp">--°</div>
+              <div id="weather-desc" class="weather-desc">Corrientes</div>
+            </div>
+          </div>
+          <div id="weather-extra" class="weather-right">
+            ST --°<br />Corrientes
+          </div>
+        </div>
+
+        <div class="clock-actions">
+          <button id="btn-spotify-login" class="pill-btn spotify-btn">Conectar Spotify</button>
+          <button id="btn-go-music" class="pill-btn" style="display:none;">Ver reproducción</button>
+          <button id="btn-night" class="pill-btn">🌙 Noche</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="clock-right">
+      <div class="cal-header">
+        <div id="cal-month" class="cal-month">Mes</div>
+        <div id="cal-year" class="cal-year">2026</div>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
+    </div>
+  </section>
+
+  <!-- VISTA 2: SPOTIFY ESTILO APPLE MUSIC -->
+  <section id="music-view" class="view">
+    <div class="music-topbar">
+      <div id="music-clock" class="music-clock">00:00</div>
+      <div class="music-controls-top">
+        <button id="btn-toggle-lyrics" class="top-chip">Solo carátula</button>
+        <button id="btn-go-clock" class="top-chip">Reloj</button>
+      </div>
+    </div>
+
+    <div class="music-body">
+      <div class="music-left">
+        <div class="cover-wrap">
+          <img id="album-art" src="" alt="Carátula" crossorigin="anonymous" />
+        </div>
+        <div class="track-meta" style="width:100%;">
+          <div id="track-title" class="track-title">Sin reproducción</div>
+          <div id="track-artist" class="track-artist">Spotify</div>
+          <div class="progress-area">
+            <div class="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <div class="progress-times">
+              <span id="time-elapsed">0:00</span>
+              <span id="time-total">0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="lyrics-panel" class="lyrics-panel">
+        <div class="lyrics-empty">Buscando letra...</div>
+      </div>
+    </div>
+  </section>
+
+  <canvas id="color-canvas" width="24" height="24" style="display:none;"></canvas>
+
+  <script>
+    // ================= CONFIGURACIÓN =================
+    const SPOTIFY_CLIENT_ID = "f2ce64b5f328464a932a52ab6dd7e031";
+    const REDIRECT_URI = "https://nachopc44.github.io/smart-clock/";
+    const SCOPES = "user-read-currently-playing user-read-playback-state";
+
+    // Corrientes, Argentina
+    const LAT = -27.4692;
+    const LON = -58.8306;
+    const NIGHT_START_HOUR = 23;
+    const NIGHT_END_HOUR = 7;
+
+    // ================= ESTADO =================
+    let manualClockOverride = false;
+    let manualNightOverride = null; // null = auto, true/false = manual
+    let coverOnlyMode = false;
+
+    let currentTrackId = null;
+    let isPlaying = false;
+    let trackDurationMs = 0;
+    let trackProgressMs = 0;
+    let lastProgressSync = 0;
+
+    let syncedLyrics = []; // [{ timeMs, text }]
+    let activeLyricIndex = -1;
+
+    // ================= RELOJ Y CALENDARIO =================
+    const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    const DAYS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+
+    let lastRenderedDay = -1;
+
+    function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+    function updateClockAndNight() {
+      const now = new Date();
+      const hh = pad2(now.getHours());
+      const mm = pad2(now.getMinutes());
+      const timeStr = hh + ":" + mm;
+
+      document.getElementById("clock-time").textContent = timeStr;
+      document.getElementById("music-clock").textContent = timeStr;
+      document.getElementById("clock-date").textContent =
+        DAYS[now.getDay()] + ", " + now.getDate() + " de " + MONTHS[now.getMonth()];
+
+      if (now.getDate() !== lastRenderedDay) {
+        lastRenderedDay = now.getDate();
+        renderCalendar(now);
+      }
+
+      // Modo noche automático (solo atenúa cuando no se está mostrando música activa)
+      const h = now.getHours();
+      const isNightHours = (h >= NIGHT_START_HOUR || h < NIGHT_END_HOUR);
+      const shouldNight = manualNightOverride !== null ? manualNightOverride : (isNightHours && !isPlaying);
+      document.body.classList.toggle("night-mode", shouldNight);
+    }
+
+    function renderCalendar(date) {
+      const year = date.getFullYear();
+      const month = date.getMonth();
+      const today = date.getDate();
+
+      document.getElementById("cal-month").textContent = MONTHS[month];
+      document.getElementById("cal-year").textContent = year;
+
+      const grid = document.getElementById("cal-grid");
+      grid.innerHTML = "";
+
+      const dows = ["L", "M", "X", "J", "V", "S", "D"];
+      dows.forEach(function (d) {
+        const el = document.createElement("div");
+        el.className = "cal-dow";
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+
+      const firstDay = new Date(year, month, 1).getDay(); // 0=Dom
+      const offset = (firstDay === 0) ? 6 : (firstDay - 1);
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < offset; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day empty";
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement("div");
+        cell.className = "cal-day" + (d === today ? " today" : "");
+        cell.textContent = d;
+        grid.appendChild(cell);
+      }
+    }
+
+    // ================= CLIMA (OPEN-METEO) =================
+    function weatherInfoFromCode(code, isDay) {
+      if (code === 0) return { icon: isDay ? "☀️" : "🌙", text: "Despejado" };
+      if (code <= 2) return { icon: isDay ? "⛅" : "☁️", text: "Parcialmente nublado" };
+      if (code === 3) return { icon: "☁️", text: "Nublado" };
+      if (code === 45 || code === 48) return { icon: "🌫️", text: "Neblina" };
+      if (code >= 51 && code <= 67) return { icon: "🌧️", text: "Lluvia" };
+      if (code >= 80 && code <= 82) return { icon: "🌦️", text: "Chaparrones" };
+      if (code >= 95) return { icon: "⛈️", text: "Tormenta" };
+      return { icon: "🌤️", text: "Clima actual" };
+    }
+
+    async function fetchWeather() {
+      try {
+        const url =
+          "https://api.open-meteo.com/v1/forecast?latitude=" + LAT +
+          "&longitude=" + LON +
+          "&current=temperature_2m,apparent_temperature,weather_code,is_day&timezone=America%2FArgentina%2FCordoba";
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        const cur = data.current;
+        const info = weatherInfoFromCode(cur.weather_code, cur.is_day === 1);
+        document.getElementById("weather-icon").textContent = info.icon;
+        document.getElementById("weather-temp").textContent = Math.round(cur.temperature_2m) + "°";
+        document.getElementById("weather-desc").textContent = info.text;
+        document.getElementById("weather-extra").innerHTML =
+          "ST " + Math.round(cur.apparent_temperature) + "°<br/>Corrientes";
+      } catch (e) {
+        // Silencioso si no hay red momentáneamente
+      }
+    }
+
+    // ================= SPOTIFY OAUTH PKCE =================
+    function generateRandomString(length) {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~";
+      const array = new Uint8Array(length);
+      window.crypto.getRandomValues(array);
+      let out = "";
+      for (let i = 0; i < length; i++) {
+        out += chars[array[i] % chars.length];
+      }
+      return out;
+    }
+
+    async function sha256(plain) {
+      const data = new TextEncoder().encode(plain);
+      return window.crypto.subtle.digest("SHA-256", data);
+    }
+
+    function base64urlEncode(buffer) {
+      let str = "";
+      const bytes = new Uint8Array(buffer);
+      for (let i = 0; i < bytes.byteLength; i++) {
+        str += String.fromCharCode(bytes[i]);
+      }
+      return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    async function startSpotifyLogin() {
+      const verifier = generateRandomString(64);
+      localStorage.setItem("sp_verifier", verifier);
+      const hashed = await sha256(verifier);
+      const challenge = base64urlEncode(hashed);
+
+      const params = new URLSearchParams({
+        response_type: "code",
+        client_id: SPOTIFY_CLIENT_ID,
+        scope: SCOPES,
+        code_challenge_method: "S256",
+        code_challenge: challenge,
+        redirect_uri: REDIRECT_URI
+      });
+
+      window.location.href = "https://accounts.spotify.com/authorize?" + params.toString();
+    }
+
+    async function handleSpotifyCallback() {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      if (!code) return;
+
+      const verifier = localStorage.getItem("sp_verifier");
+      if (!verifier) return;
+
+      const body = new URLSearchParams({
+        client_id: SPOTIFY_CLIENT_ID,
+        grant_type: "authorization_code",
+        code: code,
+        redirect_uri: REDIRECT_URI,
+        code_verifier: verifier
+      });
+
+      try {
+        const res = await fetch("https://accounts.spotify.com/api/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        });
+        const data = await res.json();
+        if (data.access_token) {
+          saveTokens(data);
+        }
+      } catch (e) {}
+
+      window.history.replaceState({}, document.title, REDIRECT_URI);
+    }
+
+    function saveTokens(data) {
+      localStorage.setItem("sp_access_token", data.access_token);
+      if (data.refresh_token) {
+        localStorage.setItem("sp_refresh_token", data.refresh_token);
+      }
+      const expiresAt = Date.now() + (data.expires_in - 120) * 1000;
+      localStorage.setItem("sp_expires_at", String(expiresAt));
+      updateSpotifyButtons();
+    }
+
+    async function getValidAccessToken() {
+      const token = localStorage.getItem("sp_access_token");
+      const refresh = localStorage.getItem("sp_refresh_token");
+      const expiresAt = Number(localStorage.getItem("sp_expires_at") || 0);
+
+      if (!token && !refresh) return null;
+      if (token && Date.now() < expiresAt) return token;
+      if (!refresh) return null;
+
+      try {
+        const body = new URLSearchParams({
+          client_id: SPOTIFY_CLIENT_ID,
+          grant_type: "refresh_token",
+          refresh_token: refresh
+        });
+        const res = await fetch("https://accounts.spotify.com/api/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        });
+        const data = await res.json();
+        if (data.access_token) {
+          saveTokens(data);
+          return data.access_token;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function updateSpotifyButtons() {
+      const hasToken = !!localStorage.getItem("sp_refresh_token") || !!localStorage.getItem("sp_access_token");
+      document.getElementById("btn-spotify-login").style.display = hasToken ? "none" : "inline-block";
+      document.getElementById("btn-go-music").style.display = (hasToken && isPlaying) ? "inline-block" : "none";
+    }
+
+    // ================= COLOR DINÁMICO DE CARÁTULA =================
+    function applyAmbientFromImage(img) {
+      try {
+        const canvas = document.getElementById("color-canvas");
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, 24, 24);
+        const data = ctx.getImageData(0, 0, 24, 24).data;
+
+        let best1 = [50, 70, 120], bestScore1 = -1;
+        let rSum = 0, gSum = 0, bSum = 0, count = 0;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const max = Math.max(r, g, b);
+          const min = Math.min(r, g, b);
+          const lum = (max + min) / 2;
+          const sat = max === 0 ? 0 : (max - min) / max;
+
+          if (lum > 25 && lum < 225) {
+            rSum += r; gSum += g; bSum += b; count++;
+            const score = sat * 1.6 + (1 - Math.abs(lum - 125) / 125);
+            if (score > bestScore1) {
+              bestScore1 = score;
+              best1 = [r, g, b];
+            }
+          }
+        }
+
+        const avg = count > 0
+          ? [Math.round(rSum / count * 0.7), Math.round(gSum / count * 0.7), Math.round(bSum / count * 0.7)]
+          : [25, 30, 48];
+
+        document.documentElement.style.setProperty("--c1", best1.join(","));
+        document.documentElement.style.setProperty("--c2", avg.join(","));
+      } catch (e) {
+        resetAmbientColor();
+      }
+    }
+
+    function resetAmbientColor() {
+      document.documentElement.style.setProperty("--c1", "42, 54, 88");
+      document.documentElement.style.setProperty("--c2", "18, 22, 38");
+    }
+
+    // ================= LETRAS SINCRONIZADAS (LRCLIB) =================
+    function parseLRC(lrcText) {
+      const lines = lrcText.split("\n");
+      const result = [];
+      const regex = /\[(\d{2}):(\d{2})(?:\.(\d{2,3}))?\]\s*(.*)/;
+
+      for (let i = 0; i < lines.length; i++) {
+        const m = lines[i].match(regex);
+        if (m) {
+          const min = parseInt(m[1], 10);
+          const sec = parseInt(m[2], 10);
+          const msPart = m[3] ? (m[3].length === 2 ? parseInt(m[3], 10) * 10 : parseInt(m[3], 10)) : 0;
+          const text = m[4].trim();
+          if (text) {
+            result.push({ timeMs: (min * 60 + sec) * 1000 + msPart, text: text });
+          }
+        }
+      }
+      return result;
+    }
+
+    async function fetchLyrics(artist, title, album, durationSec) {
+      const panel = document.getElementById("lyrics-panel");
+      panel.innerHTML = '<div class="lyrics-empty">Buscando letra...</div>';
+      syncedLyrics = [];
+      activeLyricIndex = -1;
+
+      try {
+        const params = new URLSearchParams({
+          artist_name: artist,
+          track_name: title,
+          album_name: album,
+          duration: String(Math.round(durationSec))
+        });
+        const res = await fetch("https://lrclib.net/api/get?" + params.toString());
+        if (!res.ok) throw new Error("No encontrada");
+        const data = await res.json();
+
+        if (data.syncedLyrics) {
+          syncedLyrics = parseLRC(data.syncedLyrics);
+          renderSyncedLyrics();
+          return;
+        }
+        if (data.plainLyrics) {
+          panel.innerHTML = "";
+          data.plainLyrics.split("\n").forEach(function (line) {
+            if (!line.trim()) return;
+            const div = document.createElement("div");
+            div.className = "lyric-line";
+            div.style.color = "rgba(255,255,255,0.78)";
+            div.style.fontSize = "22px";
+            div.textContent = line;
+            panel.appendChild(div);
+          });
+          panel.scrollTop = 0;
+          return;
+        }
+      } catch (e) {}
+
+      panel.innerHTML = '<div class="lyrics-empty">Sin letra sincronizada para este tema</div>';
+    }
+
+    function renderSyncedLyrics() {
+      const panel = document.getElementById("lyrics-panel");
+      panel.innerHTML = "";
+      syncedLyrics.forEach(function (item, idx) {
+        const div = document.createElement("div");
+        div.className = "lyric-line";
+        div.id = "lyric-" + idx;
+        div.textContent = item.text;
+        panel.appendChild(div);
+      });
+      panel.scrollTop = 0;
+    }
+
+    function updateLyricHighlight(currentMs) {
+      if (!syncedLyrics.length) return;
+      let newIdx = -1;
+      for (let i = 0; i < syncedLyrics.length; i++) {
+        if (currentMs >= syncedLyrics[i].timeMs - 250) {
+          newIdx = i;
+        } else {
+          break;
+        }
+      }
+
+      if (newIdx !== activeLyricIndex) {
+        activeLyricIndex = newIdx;
+        for (let i = 0; i < syncedLyrics.length; i++) {
+          const el = document.getElementById("lyric-" + i);
+          if (!el) continue;
+          el.className = "lyric-line" + (i === newIdx ? " active" : (i < newIdx ? " past" : ""));
+        }
+        if (newIdx >= 0) {
+          const activeEl = document.getElementById("lyric-" + newIdx);
+          const panel = document.getElementById("lyrics-panel");
+          if (activeEl) {
+            const targetScroll = activeEl.offsetTop - panel.clientHeight * 0.36;
+            panel.scrollTo({ top: Math.max(0, targetScroll), behavior: "smooth" });
+          }
+        }
+      }
+    }
+
+    // ================= POLLING DE SPOTIFY =================
+    function formatMs(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return m + ":" + pad2(s);
+    }
+
+    function switchView(name) {
+      document.getElementById("clock-view").classList.toggle("active", name === "clock");
+      document.getElementById("music-view").classList.toggle("active", name === "music");
+      if (name === "clock") {
+        resetAmbientColor();
+      } else {
+        const img = document.getElementById("album-art");
+        if (img.complete && img.naturalWidth > 0) applyAmbientFromImage(img);
+      }
+    }
+
+    async function pollSpotify() {
+      const token = await getValidAccessToken();
+      updateSpotifyButtons();
+      if (!token) return;
+
+      try {
+        const res = await fetch("https://api.spotify.com/v1/me/player/currently-playing", {
+          headers: { Authorization: "Bearer " + token }
+        });
+
+        if (res.status === 204 || res.status === 404) {
+          isPlaying = false;
+          manualClockOverride = false;
+          switchView("clock");
+          updateSpotifyButtons();
+          return;
+        }
+
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || !data.item) return;
+
+        isPlaying = !!data.is_playing;
+        trackDurationMs = data.item.duration_ms || 0;
+        trackProgressMs = data.progress_ms || 0;
+        lastProgressSync = Date.now();
+
+        if (!isPlaying) {
+          switchView("clock");
+          updateSpotifyButtons();
+          return;
+        }
+
+        if (data.item.id !== currentTrackId) {
+          currentTrackId = data.item.id;
+          manualClockOverride = false;
+
+          const title = data.item.name;
+          const artist = data.item.artists.map(function (a) { return a.name; }).join(", ");
+          const album = data.item.album ? data.item.album.name : "";
+          const artUrl = (data.item.album && data.item.album.images && data.item.album.images.length)
+            ? data.item.album.images[0].url
+            : "";
+
+          document.getElementById("track-title").textContent = title;
+          document.getElementById("track-artist").textContent = artist;
+          document.getElementById("time-total").textContent = formatMs(trackDurationMs);
+
+          const img = document.getElementById("album-art");
+          img.onload = function () { applyAmbientFromImage(img); };
+          img.src = artUrl;
+
+          fetchLyrics(data.item.artists[0].name, title, album, trackDurationMs / 1000);
+        }
+
+        updateSpotifyButtons();
+        if (!manualClockOverride) {
+          switchView("music");
+        }
+      } catch (e) {}
+    }
+
+    function tickProgress() {
+      if (!isPlaying || trackDurationMs <= 0) return;
+      const estimated = Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync));
+      const pct = (estimated / trackDurationMs) * 100;
+      document.getElementById("progress-fill").style.width = pct.toFixed(2) + "%";
+      document.getElementById("time-elapsed").textContent = formatMs(estimated);
+      updateLyricHighlight(estimated);
+    }
+
+    // ================= EVENTOS DE BOTONES =================
+    document.getElementById("btn-spotify-login").addEventListener("click", startSpotifyLogin);
+
+    document.getElementById("btn-go-clock").addEventListener("click", function () {
+      manualClockOverride = true;
+      switchView("clock");
+    });
+
+    document.getElementById("btn-go-music").addEventListener("click", function () {
+      manualClockOverride = false;
+      switchView("music");
+    });
+
+    document.getElementById("btn-toggle-lyrics").addEventListener("click", function () {
+      coverOnlyMode = !coverOnlyMode;
+      document.getElementById("music-view").classList.toggle("cover-only", coverOnlyMode);
+      this.textContent = coverOnlyMode ? "Ver letra" : "Solo carátula";
+    });
+
+    document.getElementById("btn-night").addEventListener("click", function () {
+      if (manualNightOverride === null) {
+        manualNightOverride = !document.body.classList.contains("night-mode");
+      } else {
+        manualNightOverride = !manualNightOverride;
+      }
+      this.textContent = manualNightOverride ? "☀️ Día" : "🌙 Noche";
+      updateClockAndNight();
+    });
+
+    // ================= INICIO =================
+    (async function init() {
+      updateClockAndNight();
+      fetchWeather();
+      await handleSpotifyCallback();
+      updateSpotifyButtons();
+      await pollSpotify();
+
+      setInterval(updateClockAndNight, 1000);
+      setInterval(tickProgress, 250);
+      setInterval(pollSpotify, 3500);
+      setInterval(fetchWeather, 15 * 60 * 1000);
+    })();
+  </script>
+</body>
+</html>
