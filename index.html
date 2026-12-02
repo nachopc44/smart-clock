@@ -8,7 +8,7 @@
     :root {
       --bg-base: #0a0b0f;
       --surface: rgba(255, 255, 255, 0.06);
-      --surface-border: rgba(255, 255, 255, 0.1);
+      --surface-border: rgba(255, 255, 255, 0.11);
       --text-main: #f5f5f7;
       --text-muted: rgba(245, 245, 247, 0.62);
       --accent: #f59e0b;
@@ -50,7 +50,7 @@
         radial-gradient(circle at 22% 28%, rgba(var(--c1), 0.72) 0%, rgba(var(--c1), 0) 62%),
         radial-gradient(circle at 82% 78%, rgba(var(--c2), 0.78) 0%, rgba(var(--c2), 0) 65%),
         linear-gradient(135deg, #0b0c10 0%, #11131a 100%);
-      transition: background 1.2s ease, opacity 0.8s ease;
+      transition: background 1s ease, opacity 0.8s ease;
     }
 
     /* Capa de atenuación para modo noche */
@@ -58,7 +58,7 @@
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
       z-index: 50;
-      background: rgba(0, 0, 0, 0.55);
+      background: rgba(0, 0, 0, 0.58);
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.8s ease;
@@ -66,7 +66,7 @@
     body.night-mode #night-veil {
       opacity: 1;
     }
-    body.night-mode #clock-view .time-digit {
+    body.night-mode .clock-hero-time {
       color: #f6b26b;
     }
 
@@ -77,201 +77,85 @@
       left: 50%;
       width: 800px;
       height: 480px;
+      overflow: hidden;
       transform-origin: center center;
       z-index: 10;
     }
 
-    .view {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: none;
-      padding: 24px 32px;
-    }
-    .view.active {
+    /* Carrusel horizontal de 3 pantallas (0: Música, 1: Reloj, 2: Info) */
+    #carousel {
       display: flex;
+      width: 2400px;
+      height: 480px;
+      transform: translateX(-800px);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
-    /* ================= VISTA RELOJ + CLIMA + CALENDARIO ================= */
-    #clock-view {
-      flex-direction: row;
-      align-items: stretch;
-      justify-content: space-between;
-    }
-
-    /* Izquierda: solo reloj apilado a todo el alto */
-    .clock-left {
-      width: 310px;
+    .screen {
+      width: 800px;
+      height: 480px;
       flex-shrink: 0;
+      position: relative;
+      padding: 24px 34px 36px 34px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding-right: 16px;
     }
 
-    .time-digit {
+    /* Indicador inferior de pantallas */
+    .pager-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      z-index: 30;
+    }
+
+    .pager-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      margin: 0 5px;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .pager-dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    /* ================= PANTALLA 1 (CENTRO): RELOJ MINIMALISTA ================= */
+    #clock-view {
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clock-hero-time {
       font-size: 210px;
       font-weight: 800;
-      line-height: 0.9;
-      letter-spacing: -10px;
+      line-height: 0.92;
+      letter-spacing: -8px;
       font-variant-numeric: tabular-nums;
       color: var(--text-main);
     }
 
-    .time-digit.minutes {
-      color: rgba(245, 245, 247, 0.84);
-      margin-top: 6px;
-    }
-
-    /* Derecha: Clima -> Calendario semanal -> Botones */
-    .clock-right {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding-left: 14px;
-    }
-
-    .weather-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 22px;
-      padding: 20px 24px;
-    }
-
-    .weather-left {
-      display: flex;
-      align-items: center;
-    }
-
-    .weather-icon {
-      font-size: 46px;
-      margin-right: 16px;
-      line-height: 1;
-    }
-
-    .weather-temp {
-      font-size: 42px;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .weather-desc {
-      font-size: 16px;
-      color: var(--text-muted);
-      margin-top: 5px;
-    }
-
-    .weather-right {
-      text-align: right;
-      font-size: 15px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Cápsula de calendario semanal */
-    .cal-card {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 22px;
-      padding: 18px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 14px;
-    }
-
-    .cal-date-label {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .cal-year {
-      font-size: 15px;
-      color: var(--text-muted);
+    .clock-hero-temp {
+      margin-top: 16px;
+      font-size: 44px;
       font-weight: 600;
-    }
-
-    .cal-week-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      column-gap: 4px;
-      text-align: center;
-    }
-
-    .cal-week-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .cal-dow {
-      font-size: 13px;
-      font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .cal-day {
-      font-size: 18px;
-      font-weight: 600;
-      height: 38px;
-      width: 38px;
-      line-height: 38px;
-      border-radius: 50%;
-      color: rgba(255, 255, 255, 0.86);
-    }
-
-    .cal-day.today {
-      background: var(--accent);
-      color: #111;
-      font-weight: 800;
-    }
-
-    .clock-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .pill-btn {
-      flex: 1;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-main);
-      padding: 14px 16px;
-      border-radius: 18px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-right: 12px;
-      text-align: center;
-    }
-    .pill-btn:last-child {
-      margin-right: 0;
-    }
-    .pill-btn.spotify-btn {
-      background: rgba(29, 185, 84, 0.22);
-      border-color: rgba(29, 185, 84, 0.55);
-      color: #86efac;
-    }
-
-    /* ================= VISTA SPOTIFY ESTILO APPLE MUSIC ================= */
+    /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY ================= */
     #music-view {
-      flex-direction: column;
       justify-content: space-between;
-      padding: 18px 34px 24px 34px;
+      padding: 18px 34px 32px 34px;
     }
 
     .music-topbar {
@@ -315,7 +199,6 @@
       min-height: 0;
     }
 
-    /* ---- MODO CARÁTULA + REPRODUCTOR (CENTRADO) ---- */
     .player-container {
       width: 100%;
       height: 100%;
@@ -326,13 +209,13 @@
     }
 
     .cover-wrap {
-      width: 276px;
-      height: 276px;
+      width: 266px;
+      height: 266px;
       border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.52);
       background: rgba(255, 255, 255, 0.08);
-      margin-right: 36px;
+      margin-right: 34px;
       flex-shrink: 0;
     }
 
@@ -352,7 +235,6 @@
       justify-content: center;
     }
 
-    /* Contenedores de texto deslizante (marquee) */
     .marquee-wrap {
       width: 100%;
       overflow: hidden;
@@ -372,26 +254,20 @@
     }
 
     @keyframes marquee-slide {
-      0%, 16% {
-        transform: translateX(0);
-      }
-      56%, 72% {
-        transform: translateX(var(--marquee-dist, 0px));
-      }
-      100% {
-        transform: translateX(0);
-      }
+      0%, 16% { transform: translateX(0); }
+      56%, 72% { transform: translateX(var(--marquee-dist, 0px)); }
+      100% { transform: translateX(0); }
     }
 
     .track-title {
-      font-size: 32px;
+      font-size: 31px;
       font-weight: 700;
       line-height: 1.2;
       color: #ffffff;
     }
 
     .track-artist {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 500;
       line-height: 1.25;
       color: rgba(255, 255, 255, 0.72);
@@ -400,7 +276,7 @@
 
     .progress-area {
       width: 100%;
-      margin-top: 24px;
+      margin-top: 22px;
     }
 
     .progress-bar {
@@ -428,18 +304,17 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Botones táctiles centrados */
     .playback-controls {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .ctrl-btn {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       border: none;
       background: rgba(255, 255, 255, 0.13);
@@ -458,29 +333,25 @@
     }
 
     .ctrl-btn.play-btn {
-      width: 64px;
-      height: 64px;
+      width: 62px;
+      height: 62px;
       background: #ffffff;
       color: #11131a;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
     }
 
-    .ctrl-btn.play-btn:active {
-      background: rgba(255, 255, 255, 0.82);
-    }
-
     .ctrl-btn svg {
-      width: 26px;
-      height: 26px;
+      width: 25px;
+      height: 25px;
       fill: currentColor;
     }
 
     .ctrl-btn.play-btn svg {
-      width: 30px;
-      height: 30px;
+      width: 29px;
+      height: 29px;
     }
 
-    /* ---- MODO SOLO LETRAS (PANTALLA COMPLETA CENTRADA) ---- */
+    /* Modo Solo Letras */
     .lyrics-panel {
       display: none;
       width: 100%;
@@ -492,17 +363,10 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
-    .lyrics-panel::-webkit-scrollbar {
-      display: none;
-    }
+    .lyrics-panel::-webkit-scrollbar { display: none; }
 
-    #music-view.lyrics-only .player-container {
-      display: none;
-    }
-
-    #music-view.lyrics-only .lyrics-panel {
-      display: block;
-    }
+    #music-view.lyrics-only .player-container { display: none; }
+    #music-view.lyrics-only .lyrics-panel { display: block; }
 
     .lyric-line {
       font-size: 30px;
@@ -529,6 +393,167 @@
       font-weight: 500;
       margin-top: 30px;
     }
+
+    /* ================= PANTALLA 2 (DERECHA): CLIMA + CALENDARIO + LUZ ================= */
+    #info-view {
+      justify-content: space-between;
+    }
+
+    .weather-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 22px;
+      padding: 20px 26px;
+    }
+
+    .weather-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .weather-icon {
+      font-size: 54px;
+      margin-right: 18px;
+      line-height: 1;
+    }
+
+    .weather-temp {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .weather-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .weather-details {
+      display: flex;
+      align-items: center;
+    }
+
+    .w-stat {
+      text-align: right;
+      margin-left: 26px;
+    }
+
+    .w-stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .w-stat-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .cal-card {
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+      border-radius: 22px;
+      padding: 18px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .cal-date-label {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cal-year {
+      font-size: 16px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .cal-week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      column-gap: 6px;
+      text-align: center;
+    }
+
+    .cal-week-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cal-dow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .cal-day {
+      font-size: 19px;
+      font-weight: 600;
+      height: 40px;
+      width: 40px;
+      line-height: 40px;
+      border-radius: 50%;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .cal-day.today {
+      background: var(--accent);
+      color: #111;
+      font-weight: 800;
+    }
+
+    .info-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .action-btn {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+      padding: 16px 18px;
+      border-radius: 18px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 14px;
+      text-align: center;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .action-btn:last-child {
+      margin-right: 0;
+    }
+
+    .action-btn.light-on {
+      background: rgba(245, 158, 11, 0.26);
+      border-color: rgba(245, 158, 11, 0.72);
+      color: #fde68a;
+    }
+
+    .action-btn.spotify-btn {
+      background: rgba(29, 185, 84, 0.22);
+      border-color: rgba(29, 185, 84, 0.55);
+      color: #86efac;
+    }
   </style>
 </head>
 <body>
@@ -536,14 +561,69 @@
   <div id="night-veil"></div>
 
   <div id="app">
-    <!-- VISTA 1: RELOJ APILADO + CLIMA + CALENDARIO SEMANAL -->
-    <section id="clock-view" class="view active">
-      <div class="clock-left">
-        <div id="clock-hours" class="time-digit">00</div>
-        <div id="clock-minutes" class="time-digit minutes">00</div>
-      </div>
+    <div id="carousel">
+      <!-- PANTALLA 0 (IZQUIERDA): SPOTIFY -->
+      <section id="music-view" class="screen">
+        <div class="music-topbar">
+          <div id="music-clock" class="music-clock">00:00</div>
+          <div class="music-controls-top">
+            <button id="btn-toggle-lyrics" class="top-chip">Ver letra</button>
+            <button id="btn-go-clock" class="top-chip">Reloj</button>
+          </div>
+        </div>
 
-      <div class="clock-right">
+        <div class="music-body">
+          <div class="player-container">
+            <div class="cover-wrap">
+              <img id="album-art" src="" alt="Carátula" crossorigin="anonymous" />
+            </div>
+
+            <div class="track-meta">
+              <div id="title-wrap" class="marquee-wrap">
+                <span id="track-title" class="marquee-inner track-title">Sin reproducción</span>
+              </div>
+              <div id="artist-wrap" class="marquee-wrap">
+                <span id="track-artist" class="marquee-inner track-artist">Spotify</span>
+              </div>
+
+              <div class="progress-area">
+                <div class="progress-bar">
+                  <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="progress-times">
+                  <span id="time-elapsed">0:00</span>
+                  <span id="time-total">0:00</span>
+                </div>
+              </div>
+
+              <div class="playback-controls">
+                <button id="btn-prev" class="ctrl-btn" aria-label="Anterior">
+                  <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button id="btn-play-pause" class="ctrl-btn play-btn" aria-label="Play o Pausa">
+                  <svg id="icon-play-pause" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button id="btn-next" class="ctrl-btn" aria-label="Siguiente">
+                  <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="lyrics-panel" class="lyrics-panel">
+            <div class="lyrics-empty">Buscando letra...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 1 (CENTRO): RELOJ + TEMPERATURA -->
+      <section id="clock-view" class="screen">
+        <div id="clock-time" class="clock-hero-time">00:00</div>
+        <div id="clock-temp" class="clock-hero-temp">--°</div>
+      </section>
+
+      <!-- PANTALLA 2 (DERECHA): CLIMA DETALLADO + CALENDARIO + LUZ -->
+      <section id="info-view" class="screen">
         <div class="weather-card">
           <div class="weather-left">
             <div id="weather-icon" class="weather-icon">⛅</div>
@@ -552,8 +632,20 @@
               <div id="weather-desc" class="weather-desc">Corrientes</div>
             </div>
           </div>
-          <div id="weather-extra" class="weather-right">
-            ST --°<br />Corrientes
+
+          <div class="weather-details">
+            <div class="w-stat">
+              <div id="weather-feels" class="w-stat-val">--°</div>
+              <div class="w-stat-lbl">Sensación</div>
+            </div>
+            <div class="w-stat">
+              <div id="weather-hum" class="w-stat-val">--%</div>
+              <div class="w-stat-lbl">Humedad</div>
+            </div>
+            <div class="w-stat">
+              <div id="weather-wind" class="w-stat-val">-- km/h</div>
+              <div class="w-stat-lbl">Viento</div>
+            </div>
           </div>
         </div>
 
@@ -565,69 +657,19 @@
           <div id="cal-week-grid" class="cal-week-grid"></div>
         </div>
 
-        <div class="clock-actions">
-          <button id="btn-spotify-login" class="pill-btn spotify-btn">Conectar Spotify</button>
-          <button id="btn-go-music" class="pill-btn" style="display:none;">Ver reproducción</button>
-          <button id="btn-night" class="pill-btn">🌙 Noche</button>
+        <div class="info-actions">
+          <button id="btn-light" class="action-btn">💡 Luz</button>
+          <button id="btn-night" class="action-btn">🌙 Noche</button>
+          <button id="btn-spotify-login" class="action-btn spotify-btn">Conectar Spotify</button>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- VISTA 2: SPOTIFY ESTILO APPLE MUSIC -->
-    <section id="music-view" class="view">
-      <div class="music-topbar">
-        <div id="music-clock" class="music-clock">00:00</div>
-        <div class="music-controls-top">
-          <button id="btn-toggle-lyrics" class="top-chip">Ver letra</button>
-          <button id="btn-go-clock" class="top-chip">Reloj</button>
-        </div>
-      </div>
-
-      <div class="music-body">
-        <!-- Modo Carátula + Controles -->
-        <div class="player-container">
-          <div class="cover-wrap">
-            <img id="album-art" src="" alt="Carátula" crossorigin="anonymous" />
-          </div>
-
-          <div class="track-meta">
-            <div id="title-wrap" class="marquee-wrap">
-              <span id="track-title" class="marquee-inner track-title">Sin reproducción</span>
-            </div>
-            <div id="artist-wrap" class="marquee-wrap">
-              <span id="track-artist" class="marquee-inner track-artist">Spotify</span>
-            </div>
-
-            <div class="progress-area">
-              <div class="progress-bar">
-                <div id="progress-fill" class="progress-fill"></div>
-              </div>
-              <div class="progress-times">
-                <span id="time-elapsed">0:00</span>
-                <span id="time-total">0:00</span>
-              </div>
-            </div>
-
-            <div class="playback-controls">
-              <button id="btn-prev" class="ctrl-btn" aria-label="Anterior">
-                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-              </button>
-              <button id="btn-play-pause" class="ctrl-btn play-btn" aria-label="Play o Pausa">
-                <svg id="icon-play-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-              </button>
-              <button id="btn-next" class="ctrl-btn" aria-label="Siguiente">
-                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Modo Solo Letras -->
-        <div id="lyrics-panel" class="lyrics-panel">
-          <div class="lyrics-empty">Buscando letra...</div>
-        </div>
-      </div>
-    </section>
+    <div class="pager-dots">
+      <div class="pager-dot" data-screen="0"></div>
+      <div class="pager-dot active" data-screen="1"></div>
+      <div class="pager-dot" data-screen="2"></div>
+    </div>
   </div>
 
   <canvas id="color-canvas" width="24" height="24" style="display:none;"></canvas>
@@ -638,28 +680,108 @@
     const REDIRECT_URI = "https://nachopc44.github.io/smart-clock/";
     const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
 
+    // Pegá acá el webhook para encender/apagar tu luz (ej: MacroDroid)
+    const LIGHT_WEBHOOK_URL = "";
+
     // Corrientes, Argentina
     const LAT = -27.4692;
     const LON = -58.8306;
     const NIGHT_START_HOUR = 23;
     const NIGHT_END_HOUR = 7;
-    const PAUSE_TIMEOUT_MS = 60000;
+    const MUSIC_IDLE_TIMEOUT_MS = 30000; // 30 segundos sin reproducir -> vuelve al reloj
 
     // ================= ESTADO =================
-    let manualClockOverride = false;
+    let currentScreen = 1; // 0 = Música, 1 = Reloj, 2 = Info
     let manualNightOverride = null;
     let lyricsOnlyMode = false;
+    let lightIsOn = false;
 
     let currentTrackId = null;
     let isPlaying = false;
     let hasActiveTrack = false;
-    let pausedSince = null;
+    let musicIdleSince = null;
     let trackDurationMs = 0;
     let trackProgressMs = 0;
     let lastProgressSync = 0;
 
     let syncedLyrics = [];
     let activeLyricIndex = -1;
+
+    // ================= NAVEGACIÓN ENTRE PANTALLAS =================
+    function goToScreen(idx) {
+      const target = Math.max(0, Math.min(2, idx));
+      currentScreen = target;
+      document.getElementById("carousel").style.transform = "translateX(" + (-target * 800) + "px)";
+
+      const dots = document.querySelectorAll(".pager-dot");
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle("active", i === target);
+      });
+
+      if (target === 0) {
+        musicIdleSince = isPlaying ? null : Date.now();
+        const img = document.getElementById("album-art");
+        if (hasActiveTrack && img.complete && img.naturalWidth > 0) {
+          applyAmbientFromImage(img);
+        } else {
+          resetAmbientColor();
+        }
+        refreshMarquees();
+        if (lyricsOnlyMode) {
+          requestAnimationFrame(function () { scrollActiveLyric(false); });
+        }
+      } else {
+        musicIdleSince = null;
+        resetAmbientColor();
+      }
+      updateClockAndNight();
+    }
+
+    // Gestos táctiles (swipe) y arrastre con mouse
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let isDragging = false;
+
+    const appEl = document.getElementById("app");
+
+    appEl.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    appEl.addEventListener("touchend", function (e) {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx > 0) goToScreen(currentScreen - 1);
+        else goToScreen(currentScreen + 1);
+      }
+    }, { passive: true });
+
+    appEl.addEventListener("mousedown", function (e) {
+      isDragging = true;
+      touchStartX = e.clientX;
+      touchStartY = e.clientY;
+    });
+
+    appEl.addEventListener("mouseup", function (e) {
+      if (!isDragging) return;
+      isDragging = false;
+      const dx = e.clientX - touchStartX;
+      const dy = e.clientY - touchStartY;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx > 0) goToScreen(currentScreen - 1);
+        else goToScreen(currentScreen + 1);
+      }
+    });
+
+    document.querySelectorAll(".pager-dot").forEach(function (dot) {
+      dot.addEventListener("click", function () {
+        goToScreen(Number(this.getAttribute("data-screen")));
+      });
+    });
 
     // ================= RELOJ Y CALENDARIO SEMANAL =================
     const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -679,21 +801,34 @@
 
     function updateClockAndNight() {
       const now = getArgentinaNow();
-      const hh = pad2(now.getHours());
-      const mm = pad2(now.getMinutes());
+      const timeStr = pad2(now.getHours()) + ":" + pad2(now.getMinutes());
 
-      document.getElementById("clock-hours").textContent = hh;
-      document.getElementById("clock-minutes").textContent = mm;
-      document.getElementById("music-clock").textContent = hh + ":" + mm;
+      document.getElementById("clock-time").textContent = timeStr;
+      document.getElementById("music-clock").textContent = timeStr;
 
       if (now.getDate() !== lastRenderedDay) {
         lastRenderedDay = now.getDate();
         renderWeekCalendar(now);
       }
 
+      // Volver al reloj tras 30s en pantalla de música sin reproducción activa
+      if (currentScreen === 0) {
+        if (isPlaying) {
+          musicIdleSince = null;
+        } else {
+          if (musicIdleSince === null) musicIdleSince = Date.now();
+          if (Date.now() - musicIdleSince >= MUSIC_IDLE_TIMEOUT_MS) {
+            goToScreen(1);
+            return;
+          }
+        }
+      }
+
       const h = now.getHours();
       const isNightHours = (h >= NIGHT_START_HOUR || h < NIGHT_END_HOUR);
-      const shouldNight = manualNightOverride !== null ? manualNightOverride : (isNightHours && !isPlaying);
+      const shouldNight = manualNightOverride !== null
+        ? manualNightOverride
+        : (isNightHours && !(currentScreen === 0 && isPlaying));
       document.body.classList.toggle("night-mode", shouldNight);
     }
 
@@ -710,7 +845,7 @@
       grid.innerHTML = "";
 
       const dows = ["L", "M", "X", "J", "V", "S", "D"];
-      const dowIndex = date.getDay() === 0 ? 6 : date.getDay() - 1; // 0=Lunes .. 6=Domingo
+      const dowIndex = date.getDay() === 0 ? 6 : date.getDay() - 1;
       const monday = new Date(year, month, today - dowIndex);
 
       for (let i = 0; i < 7; i++) {
@@ -757,7 +892,7 @@
     }
 
     function refreshMarquees() {
-      if (lyricsOnlyMode) return;
+      if (lyricsOnlyMode || currentScreen !== 0) return;
       requestAnimationFrame(function () {
         applyMarquee("title-wrap", "track-title");
         applyMarquee("artist-wrap", "track-artist");
@@ -781,17 +916,21 @@
         const url =
           "https://api.open-meteo.com/v1/forecast?latitude=" + LAT +
           "&longitude=" + LON +
-          "&current=temperature_2m,apparent_temperature,weather_code,is_day&timezone=America%2FArgentina%2FCordoba";
+          "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&timezone=America%2FArgentina%2FCordoba";
         const res = await fetch(url);
         if (!res.ok) return;
         const data = await res.json();
         const cur = data.current;
         const info = weatherInfoFromCode(cur.weather_code, cur.is_day === 1);
+        const tempRounded = Math.round(cur.temperature_2m) + "°";
+
+        document.getElementById("clock-temp").textContent = tempRounded;
         document.getElementById("weather-icon").textContent = info.icon;
-        document.getElementById("weather-temp").textContent = Math.round(cur.temperature_2m) + "°";
-        document.getElementById("weather-desc").textContent = info.text;
-        document.getElementById("weather-extra").innerHTML =
-          "ST " + Math.round(cur.apparent_temperature) + "°<br/>Corrientes";
+        document.getElementById("weather-temp").textContent = tempRounded;
+        document.getElementById("weather-desc").textContent = info.text + " · Corrientes";
+        document.getElementById("weather-feels").textContent = Math.round(cur.apparent_temperature) + "°";
+        document.getElementById("weather-hum").textContent = Math.round(cur.relative_humidity_2m) + "%";
+        document.getElementById("weather-wind").textContent = Math.round(cur.wind_speed_10m) + " km/h";
       } catch (e) {}
     }
 
@@ -922,8 +1061,7 @@
 
     function updateSpotifyButtons() {
       const hasToken = !!localStorage.getItem("sp_refresh_token") || !!localStorage.getItem("sp_access_token");
-      document.getElementById("btn-spotify-login").style.display = hasToken ? "none" : "inline-block";
-      document.getElementById("btn-go-music").style.display = (hasToken && hasActiveTrack) ? "inline-block" : "none";
+      document.getElementById("btn-spotify-login").style.display = hasToken ? "none" : "block";
     }
 
     function updatePlayPauseIcon() {
@@ -948,6 +1086,7 @@
 
     // ================= COLOR DINÁMICO DE CARÁTULA =================
     function applyAmbientFromImage(img) {
+      if (currentScreen !== 0) return;
       try {
         const canvas = document.getElementById("color-canvas");
         const ctx = canvas.getContext("2d");
@@ -1096,33 +1235,12 @@
       }
     }
 
-    // ================= POLLING DE SPOTIFY =================
+    // ================= POLLING DE SPOTIFY (SIN AUTO-APERTURA) =================
     function formatMs(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
       const m = Math.floor(totalSec / 60);
       const s = totalSec % 60;
       return m + ":" + pad2(s);
-    }
-
-    function switchView(name) {
-      const musicView = document.getElementById("music-view");
-      const wasMusic = musicView.classList.contains("active");
-
-      document.getElementById("clock-view").classList.toggle("active", name === "clock");
-      musicView.classList.toggle("active", name === "music");
-
-      if (name === "clock") {
-        resetAmbientColor();
-      } else {
-        const img = document.getElementById("album-art");
-        if (img.complete && img.naturalWidth > 0) applyAmbientFromImage(img);
-        if (!wasMusic) {
-          refreshMarquees();
-          if (lyricsOnlyMode) {
-            requestAnimationFrame(function () { scrollActiveLyric(false); });
-          }
-        }
-      }
     }
 
     async function pollSpotify() {
@@ -1138,11 +1256,10 @@
         if (res.status === 204 || res.status === 404) {
           isPlaying = false;
           hasActiveTrack = false;
-          pausedSince = null;
-          manualClockOverride = false;
           updatePlayPauseIcon();
-          switchView("clock");
-          updateSpotifyButtons();
+          if (currentScreen === 0 && musicIdleSince === null) {
+            musicIdleSince = Date.now();
+          }
           return;
         }
 
@@ -1159,7 +1276,6 @@
 
         if (data.item.id !== currentTrackId) {
           currentTrackId = data.item.id;
-          manualClockOverride = false;
 
           const title = data.item.name;
           const artist = data.item.artists.map(function (a) { return a.name; }).join(", ");
@@ -1180,20 +1296,10 @@
           refreshMarquees();
         }
 
-        updateSpotifyButtons();
-
         if (isPlaying) {
-          pausedSince = null;
-          if (!manualClockOverride) {
-            switchView("music");
-          }
-        } else {
-          if (pausedSince === null) {
-            pausedSince = Date.now();
-          }
-          if (Date.now() - pausedSince >= PAUSE_TIMEOUT_MS) {
-            switchView("clock");
-          }
+          musicIdleSince = null;
+        } else if (currentScreen === 0 && musicIdleSince === null) {
+          musicIdleSince = Date.now();
         }
       } catch (e) {}
     }
@@ -1215,14 +1321,7 @@
     document.getElementById("btn-spotify-login").addEventListener("click", startSpotifyLogin);
 
     document.getElementById("btn-go-clock").addEventListener("click", function () {
-      manualClockOverride = true;
-      switchView("clock");
-    });
-
-    document.getElementById("btn-go-music").addEventListener("click", function () {
-      manualClockOverride = false;
-      pausedSince = isPlaying ? null : Date.now();
-      switchView("music");
+      goToScreen(1);
     });
 
     document.getElementById("btn-toggle-lyrics").addEventListener("click", function () {
@@ -1246,10 +1345,21 @@
       updateClockAndNight();
     });
 
+    document.getElementById("btn-light").addEventListener("click", async function () {
+      lightIsOn = !lightIsOn;
+      this.classList.toggle("light-on", lightIsOn);
+      this.textContent = lightIsOn ? "💡 Luz: ON" : "💡 Luz: OFF";
+      if (LIGHT_WEBHOOK_URL) {
+        try {
+          await fetch(LIGHT_WEBHOOK_URL, { mode: "no-cors" });
+        } catch (e) {}
+      }
+    });
+
     document.getElementById("btn-play-pause").addEventListener("click", async function () {
       const action = isPlaying ? "pause" : "play";
       isPlaying = !isPlaying;
-      pausedSince = isPlaying ? null : Date.now();
+      musicIdleSince = isPlaying ? null : Date.now();
       if (!isPlaying) {
         trackProgressMs = Math.min(trackDurationMs, trackProgressMs + (Date.now() - lastProgressSync));
       } else {
