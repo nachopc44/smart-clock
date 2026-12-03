@@ -1338,25 +1338,17 @@
     });
 
     function initNtfyListener() {
-      if (window.location.hash.indexOf("ntfy_topic=") !== -1) {
-        const t = new URLSearchParams(window.location.hash.slice(1)).get("ntfy_topic");
-        if (t && t.trim()) {
-          localStorage.setItem(NTFY_STORAGE_KEY, t.trim());
-          window.history.replaceState({}, document.title, REDIRECT_URI);
-        }
-      }
-      const topic = localStorage.getItem(NTFY_STORAGE_KEY);
-      if (!topic) return;
+  const topic = "mi_reloj_nacho_9842_xyz";
+  try {
+    const es = new EventSource("https://ntfy.sh/" + encodeURIComponent(topic) + "/sse");
+    es.onmessage = function (e) {
       try {
-        const es = new EventSource("https://ntfy.sh/" + encodeURIComponent(topic) + "/sse");
-        es.onmessage = function (e) {
-          try {
-            const data = JSON.parse(e.data);
-            if (data.event === "message") handleNtfyPayload(data.message || "");
-          } catch (err) {}
-        };
-      } catch (e) {}
-    }
+        const data = JSON.parse(e.data);
+        if (data.event === "message") handleNtfyPayload(data.message || "");
+      } catch (err) {}
+    };
+  } catch (e) {}
+}
 
     // ================= EVENTOS =================
     function setLyricsMode(enable) {
