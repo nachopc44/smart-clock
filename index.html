@@ -351,6 +351,36 @@
     .alarm-val { font-size: 64px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: var(--md-primary); }
     .alarm-colon { font-size: 56px; font-weight: 700; color: var(--md-on-surface-variant); padding-bottom: 6px; }
 
+    /* Banner flotante de WhatsApp (Material 3) */
+    #wa-toast {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      width: 600px;
+      background: var(--md-surface-container-high);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      transform: translate(-50%, -140%);
+      transition: transform 0.34s cubic-bezier(0.2, 0, 0, 1);
+      z-index: 85;
+      cursor: pointer;
+    }
+    #wa-toast.show { transform: translate(-50%, 0); }
+    .wa-icon {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: #14532d; color: #4ade80;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wa-icon svg { width: 24px; height: 24px; fill: currentColor; }
+    .wa-text { min-width: 0; flex: 1; }
+    .wa-sender { font-size: 20px; font-weight: 700; color: var(--md-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wa-msg { font-size: 18px; color: var(--md-on-surface-variant); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     /* Overlay de alarma sonando */
     #alarm-ringing {
       position: absolute; inset: 0; z-index: 90; background: var(--md-bg);
@@ -600,6 +630,17 @@
       </div>
     </div>
 
+    <!-- BANNER WHATSAPP -->
+    <div id="wa-toast">
+      <div class="wa-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      </div>
+      <div class="wa-text">
+        <div id="wa-sender" class="wa-sender">WhatsApp</div>
+        <div id="wa-msg" class="wa-msg">Nuevo mensaje</div>
+      </div>
+    </div>
+
     <!-- OVERLAY ALARMA SONANDO -->
     <div id="alarm-ringing">
       <div id="ring-time" class="ring-time">07:00</div>
@@ -617,6 +658,7 @@
     const REDIRECT_URI = "https://nachopc44.github.io/smart-clock/";
     const SCOPES = "user-read-currently-playing user-read-playback-state user-modify-playback-state";
     const LIGHT_WEBHOOK_STORAGE_KEY = "ifttt_light_webhook";
+    const NTFY_STORAGE_KEY = "sc_ntfy_topic";
 
     const LAT = -27.4692, LON = -58.8306;
     const NIGHT_START_HOUR = 23, NIGHT_END_HOUR = 7, MUSIC_IDLE_TIMEOUT_MS = 30000;
@@ -642,6 +684,7 @@
     let alarmMin = Number(localStorage.getItem("sc_alarm_m") || 0);
     let alarmEnabled = localStorage.getItem("sc_alarm_on") === "1";
     let lastAlarmTriggeredKey = "", alarmAudioTimer = null, alarmAudioCtx = null;
+    let waToastTimer = null;
 
     let currentTrackId = null, isPlaying = false, isShuffle = false, hasActiveTrack = false;
     let musicIdleSince = null, trackDurationMs = 0, trackProgressMs = 0, lastProgressSync = 0;
@@ -680,7 +723,6 @@
       r.setProperty("--md-on-secondary-container", t.onSc);
     }
 
-    // Botón de tema: toque normal cambia color fijo; mantener apretado 800ms activa modo dinámico
     const themeBtn = document.getElementById("btn-theme");
     let themeHoldTimer = null, themeHoldTriggered = false;
     function startThemeHold() {
@@ -943,7 +985,6 @@
       document.getElementById("analog-hour").setAttribute("transform", "rotate(" + (((hNum % 12) + mNum / 60) * 30) + " 100 100)");
       document.getElementById("analog-min").setAttribute("transform", "rotate(" + (mNum * 6) + " 100 100)");
 
-      // Chequeo de alarma
       if (alarmEnabled && hNum === alarmHour && mNum === alarmMin) {
         const key = now.getDate() + "-" + hStr + ":" + mStr;
         if (lastAlarmTriggeredKey !== key) {
@@ -1232,7 +1273,6 @@
         hasActiveTrack = true; isPlaying = !!data.is_playing; isShuffle = !!data.shuffle_state;
         trackDurationMs = data.item.duration_ms || 0;
 
-        // Solo resincronizar si cambió de tema, cambió play/pausa o el desfase supera 1.5s
         const currentEst = prevPlaying ? trackProgressMs + (Date.now() - lastProgressSync) : trackProgressMs;
         if (isNewTrack || prevPlaying !== isPlaying || Math.abs((data.progress_ms || 0) - currentEst) > 1500) {
           trackProgressMs = data.progress_ms || 0;
@@ -1269,6 +1309,53 @@
         if (isPlaying) updateLyricHighlight(estimated);
       }
       requestAnimationFrame(animateProgress);
+    }
+
+    // ================= NOTIFICACIONES WHATSAPP (NTFY) =================
+    function showWaToast(sender, msg) {
+      document.getElementById("wa-sender").textContent = sender || "WhatsApp";
+      document.getElementById("wa-msg").textContent = msg || "";
+      const toast = document.getElementById("wa-toast");
+      toast.classList.add("show");
+      clearTimeout(waToastTimer);
+      waToastTimer = setTimeout(function () { toast.classList.remove("show"); }, 7000);
+    }
+
+    function handleNtfyPayload(rawMessage) {
+      const text = (rawMessage || "").trim();
+      if (!text) return;
+      const sepIdx = text.indexOf(": ");
+      if (sepIdx > 0 && sepIdx < 60) {
+        showWaToast(text.slice(0, sepIdx), text.slice(sepIdx + 2));
+      } else {
+        showWaToast("WhatsApp", text);
+      }
+    }
+
+    document.getElementById("wa-toast").addEventListener("click", function () {
+      this.classList.remove("show");
+      clearTimeout(waToastTimer);
+    });
+
+    function initNtfyListener() {
+      if (window.location.hash.indexOf("ntfy_topic=") !== -1) {
+        const t = new URLSearchParams(window.location.hash.slice(1)).get("ntfy_topic");
+        if (t && t.trim()) {
+          localStorage.setItem(NTFY_STORAGE_KEY, t.trim());
+          window.history.replaceState({}, document.title, REDIRECT_URI);
+        }
+      }
+      const topic = localStorage.getItem(NTFY_STORAGE_KEY);
+      if (!topic) return;
+      try {
+        const es = new EventSource("https://ntfy.sh/" + encodeURIComponent(topic) + "/sse");
+        es.onmessage = function (e) {
+          try {
+            const data = JSON.parse(e.data);
+            if (data.event === "message") handleNtfyPayload(data.message || "");
+          } catch (err) {}
+        };
+      } catch (e) {}
     }
 
     // ================= EVENTOS =================
@@ -1333,6 +1420,7 @@
       checkScopeUpgrade();
       updateClockAndNight();
       fetchWeather();
+      initNtfyListener();
       await handleSpotifyCallback();
       updateSpotifyButtons();
       await pollSpotify();
