@@ -28,10 +28,6 @@
 
     /* Modo noche: paleta ámbar apagada en TODA la UI (no solo el reloj) */
     body.night-mode {
-      --md-primary: #e6c47e;
-      --md-on-primary: #3a2a00;
-      --md-secondary-container: #3b3322;
-      --md-on-secondary-container: #f0dcae;
       --md-on-surface: #d8c9a6;
       --md-on-surface-variant: #a99c7e;
       --md-surface-container: #1c1a16;
@@ -773,6 +769,11 @@
     const TZ = "America/Argentina/Cordoba";
     const NIGHT_START_HOUR = 23, NIGHT_END_HOUR = 7, MUSIC_IDLE_TIMEOUT_MS = 30000;
     const ALARM_MAX_RING_MS = 5 * 60 * 1000, SNOOZE_MS = 5 * 60 * 1000;
+    const INFO_IDLE_TIMEOUT_MS = 30000; // segundos sin tocar en la pantalla de info antes de volver al reloj (30000 = 30 s, 60000 = 1 min)
+    let lastActivity = Date.now();
+    ["pointerdown", "touchstart", "mousedown", "keydown"].forEach(function (evt) {
+      document.addEventListener(evt, function () { lastActivity = Date.now(); }, { passive: true });
+    });
     const FACE_COUNT = 8;
     const FACE_NAMES = ["Pixel", "Bloques", "Analógico", "Contraste", "Editorial", "Palabras", "Anillo", "Fecha"];
 
@@ -1228,6 +1229,12 @@
           if (musicIdleSince === null) musicIdleSince = Date.now();
           if (Date.now() - musicIdleSince >= MUSIC_IDLE_TIMEOUT_MS) { goToScreen(1); return; }
         }
+      }
+
+      // Pantalla de info: vuelve sola al reloj tras un rato sin tocar
+      if (currentScreen === 2) {
+        if (drawerOpen || alarmDrawerOpen) lastActivity = Date.now();
+        else if (Date.now() - lastActivity >= INFO_IDLE_TIMEOUT_MS) { goToScreen(1); return; }
       }
 
       const night = (hNum >= NIGHT_START_HOUR || hNum < NIGHT_END_HOUR) && !(currentScreen === 0 && isPlaying);
