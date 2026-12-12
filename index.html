@@ -266,7 +266,10 @@
     .track-artist { font-size: 24px; font-weight: 500; line-height: 1.25; color: var(--md-on-surface-variant); margin-top: 6px; }
 
     .progress-area { width: 100%; margin-top: 20px; }
-    .progress-bar { width: 100%; height: 18px; display: flex; align-items: center; }
+    .progress-bar {
+      width: 100%; height: 34px; margin: -8px 0; padding: 8px 0;
+      display: flex; align-items: center; cursor: pointer; touch-action: none;
+    }
     .progress-fill {
       height: 18px; width: 0%; flex-shrink: 0; overflow: hidden;
       color: var(--md-primary); display: flex; align-items: center; will-change: width;
@@ -499,6 +502,70 @@
     .cover-wrap img.loading { opacity: 0; }
     .track-meta.swap { animation: meta-swap 0.5s cubic-bezier(0.2, 0, 0, 1); }
     @keyframes meta-swap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ===== POMODORO (M3) ===== */
+    .action-btn.pomo-active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .action-btn.pomo-active.pomo-break { background: var(--md-green-container); color: var(--md-on-green-container); }
+
+    #pomo-pill {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 35;
+      display: none; align-items: center; gap: 10px; padding: 6px 18px; border-radius: 999px;
+      background: var(--md-surface-container-high); border: 1px solid rgba(255,255,255,0.08);
+      color: var(--md-on-surface); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4); cursor: pointer;
+    }
+    #pomo-pill.show { display: flex; }
+    .pomo-pill-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--md-primary); }
+    #pomo-pill.is-break .pomo-pill-dot { background: #a6d3a0; }
+
+    #pomo-overlay {
+      --pa: var(--md-primary); --on-pa: var(--md-on-primary); --pc: var(--md-secondary-container);
+      position: absolute; inset: 0; z-index: 80; background: var(--md-bg);
+      display: none; flex-direction: column; justify-content: space-between; padding: 20px 34px 26px 34px;
+    }
+    #pomo-overlay.open { display: flex; }
+    #pomo-overlay.is-break { --pa: #a6d3a0; --on-pa: #0f3811; --pc: #223d24; }
+    .pomo-top { display: flex; align-items: center; justify-content: space-between; }
+    .pomo-close {
+      width: 48px; height: 48px; border-radius: 50%; border: none; cursor: pointer;
+      background: var(--md-surface-container-high); color: var(--md-on-surface);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pomo-close svg { width: 26px; height: 26px; fill: currentColor; }
+    .pomo-body { flex: 1; display: flex; align-items: center; justify-content: center; gap: 52px; }
+    .pomo-ring-wrap { position: relative; width: 310px; height: 310px; flex-shrink: 0; }
+    .pomo-ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .pomo-ring-track { fill: none; stroke: var(--md-surface-container-high); stroke-width: 12; }
+    .pomo-ring-prog {
+      fill: none; stroke: var(--pa); stroke-width: 12; stroke-linecap: round;
+      stroke-dasharray: 791.68; stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s linear, stroke 0.35s ease;
+    }
+    .pomo-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .pomo-phase-tag {
+      font-size: 15px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--pa); margin-bottom: 6px;
+    }
+    .pomo-time { font-size: 80px; font-weight: 800; line-height: 1; letter-spacing: -3px; color: var(--md-on-surface); font-variant-numeric: tabular-nums; }
+    .pomo-dots { display: flex; gap: 10px; margin-top: 16px; }
+    .pomo-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--md-surface-container-high); transition: background 0.25s ease; }
+    .pomo-dot.done { background: var(--pa); }
+
+    .pomo-side { display: flex; flex-direction: column; align-items: stretch; width: 300px; gap: 16px; }
+    .pomo-status { font-size: 20px; font-weight: 600; color: var(--md-on-surface-variant); text-align: center; }
+    .pomo-main-btn {
+      height: 76px; border: none; border-radius: 38px; background: var(--pa); color: var(--on-pa);
+      font-size: 24px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: border-radius 0.25s ease, transform 0.12s ease, background 0.3s ease;
+    }
+    .pomo-main-btn.running { border-radius: 22px; }
+    .pomo-main-btn:active { transform: scale(0.96); }
+    .pomo-sub-row { display: flex; gap: 12px; }
+    .pomo-sub-btn {
+      flex: 1; height: 56px; border: none; border-radius: 20px;
+      background: var(--md-surface-container-high); color: var(--md-on-surface);
+      font-size: 17px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .pomo-sub-btn:active { transform: scale(0.96); }
     </style>
 </head>
 <body>
@@ -737,6 +804,10 @@
             <svg viewBox="0 0 24 24"><path d="M22 5.72l-4.6-3.86-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39L6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
             <span id="alarm-btn-label" style="display:none; font-size:19px;">07:00</span>
           </button>
+          <button id="btn-pomo" class="action-btn" aria-label="Pomodoro" title="Pomodoro">
+            <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            <span id="pomo-btn-label" style="display:none; font-size:19px;">25:00</span>
+          </button>
           <button id="btn-theme" class="action-btn theme-btn" aria-label="Cambiar color de acento" title="Color (mantener: dinámico)">
             <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
           </button>
@@ -814,6 +885,48 @@
     </div>
 
     <div id="health"></div>
+
+    <!-- PÍLDORA FLOTANTE POMODORO -->
+    <div id="pomo-pill" role="button" aria-label="Abrir Pomodoro">
+      <span class="pomo-pill-dot"></span>
+      <span id="pomo-pill-time">25:00</span>
+    </div>
+
+    <!-- OVERLAY POMODORO -->
+    <div id="pomo-overlay">
+      <div class="pomo-top">
+        <div class="mode-switch">
+          <button id="btn-pomo-25" class="mode-btn active">25 / 5</button>
+          <button id="btn-pomo-50" class="mode-btn">50 / 10</button>
+        </div>
+        <button id="btn-pomo-close" class="pomo-close" aria-label="Minimizar Pomodoro">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+      <div class="pomo-body">
+        <div class="pomo-ring-wrap">
+          <svg viewBox="0 0 280 280">
+            <circle class="pomo-ring-track" cx="140" cy="140" r="126"/>
+            <circle id="pomo-ring-prog" class="pomo-ring-prog" cx="140" cy="140" r="126"/>
+          </svg>
+          <div class="pomo-ring-center">
+            <div id="pomo-phase-tag" class="pomo-phase-tag">Enfoque</div>
+            <div id="pomo-time" class="pomo-time">25:00</div>
+            <div id="pomo-dots" class="pomo-dots">
+              <span class="pomo-dot"></span><span class="pomo-dot"></span><span class="pomo-dot"></span><span class="pomo-dot"></span>
+            </div>
+          </div>
+        </div>
+        <div class="pomo-side">
+          <div id="pomo-status" class="pomo-status">Sesión 1 de 4</div>
+          <button id="btn-pomo-toggle" class="pomo-main-btn">Iniciar</button>
+          <div class="pomo-sub-row">
+            <button id="btn-pomo-reset" class="pomo-sub-btn">Reiniciar</button>
+            <button id="btn-pomo-skip" class="pomo-sub-btn">Saltar</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- BANNER WHATSAPP -->
     <div id="wa-toast">
@@ -1406,7 +1519,8 @@
     const appEl = $("app");
 
     function handleGestureEnd(endX, endY) {
-      if (touchTarget && touchTarget.id === "brightness-slider") return;
+      if (pomoOpen) return;
+      if (touchTarget && (touchTarget.id === "brightness-slider" || touchTarget.closest("#progress-bar"))) return;
       const dx = endX - touchStartX, dy = endY - touchStartY;
       if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.25) {
         if (dy < 0 && !drawerOpen && !alarmDrawerOpen) {
@@ -1481,8 +1595,9 @@
         updateBurnInShift(now); updateAlarmButton(now);
       }
 
-      // Alarmas
+      // Alarmas y Pomodoro
       checkAlarms(now, timeStr);
+      tickPomodoro();
       el.btnAlarm.classList.toggle("audio-locked", anyAlarmOn() && (!alarmAudioCtx || alarmAudioCtx.state !== "running"));
       if (sNum % 10 === 0) renderHealth();
 
@@ -1499,7 +1614,7 @@
 
       // Pantalla de info: vuelve sola al reloj tras un rato sin tocar
       if (currentScreen === 2) {
-        if (drawerOpen || alarmDrawerOpen) lastActivity = Date.now();
+        if (drawerOpen || alarmDrawerOpen || pomoOpen) lastActivity = Date.now();
         else if (Date.now() - lastActivity >= INFO_IDLE_TIMEOUT_MS) { goToScreen(1); return; }
       }
 
@@ -1511,7 +1626,7 @@
 
     // Recarga diaria 4:00 AM (libera memoria). No interrumpe música ni alarma.
     function maybeDailyReload(now) {
-      if (now.getHours() !== 4 || now.getMinutes() > 5 || isPlaying || alarmRinging) return;
+      if (now.getHours() !== 4 || now.getMinutes() > 5 || isPlaying || alarmRinging || pomoRunning) return;
       const k = dayKey(now);
       if (localStorage.getItem("sc_reload_day") === k) return;
       localStorage.setItem("sc_reload_day", k);
@@ -2002,6 +2117,158 @@
     });
     $("btn-next").addEventListener("click", async function () { await spotifyControl("POST", "next"); setTimeout(pollSpotify, 500); });
     $("btn-prev").addEventListener("click", async function () { await spotifyControl("POST", "previous"); setTimeout(pollSpotify, 500); });
+
+    // Seek táctil en la barra de progreso de Spotify
+    (function initProgressSeek() {
+      const bar = $("progress-bar");
+      let seeking = false;
+      function updateFromEvent(e) {
+        if (!hasActiveTrack || trackDurationMs <= 0) return;
+        const rect = bar.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        trackProgressMs = Math.round(ratio * trackDurationMs);
+        lastProgressSync = Date.now();
+        const pct = (ratio * 100).toFixed(2) + "%";
+        lastProgressPct = pct; el.progressFill.style.width = pct;
+        const txt = formatMs(trackProgressMs);
+        lastElapsedText = txt; el.timeElapsed.textContent = txt;
+      }
+      bar.addEventListener("pointerdown", function (e) {
+        if (!hasActiveTrack || trackDurationMs <= 0) return;
+        seeking = true;
+        try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+        updateFromEvent(e);
+      });
+      bar.addEventListener("pointermove", function (e) { if (seeking) updateFromEvent(e); });
+      function finishSeek(e) {
+        if (!seeking) return;
+        seeking = false;
+        updateFromEvent(e);
+        spotifyControl("PUT", "seek?position_ms=" + Math.round(trackProgressMs)).then(function () {
+          setTimeout(pollSpotify, 600);
+        });
+      }
+      bar.addEventListener("pointerup", finishSeek);
+      bar.addEventListener("pointercancel", finishSeek);
+    })();
+
+    // ================= POMODORO TIMER =================
+    const POMO_RING_C = 791.68;
+    const POMO_PRESETS = {
+      "25": { focus: 25 * 60, short: 5 * 60, long: 15 * 60 },
+      "50": { focus: 50 * 60, short: 10 * 60, long: 20 * 60 }
+    };
+    let pomoPreset = localStorage.getItem("sc_pomo_preset") === "50" ? "50" : "25";
+    let pomoPhase = "focus"; // "focus" | "short" | "long"
+    let pomoDone = 0; // ciclos de enfoque completados (0..4)
+    let pomoRemaining = POMO_PRESETS[pomoPreset].focus;
+    let pomoRunning = false, pomoEndAt = 0, pomoOpen = false;
+
+    function pomoTotalSec() { return POMO_PRESETS[pomoPreset][pomoPhase]; }
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      return pad2(Math.floor(s / 60)) + ":" + pad2(s % 60);
+    }
+    function playPomoChime() {
+      try {
+        ensureAudio();
+        if (!alarmAudioCtx) return;
+        const now = alarmAudioCtx.currentTime;
+        [440, 554.37, 659.25].forEach(function (freq, idx) {
+          const osc = alarmAudioCtx.createOscillator(), gain = alarmAudioCtx.createGain();
+          osc.type = "triangle"; osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + idx * 0.22 + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 0.55);
+          osc.connect(gain); gain.connect(alarmAudioCtx.destination);
+          osc.start(now + idx * 0.22); osc.stop(now + idx * 0.22 + 0.58);
+        });
+      } catch (e) {}
+    }
+    function renderPomodoro() {
+      const isBreak = pomoPhase !== "focus";
+      const total = pomoTotalSec(), txt = formatMMSS(pomoRemaining);
+      const ov = $("pomo-overlay");
+      ov.classList.toggle("open", pomoOpen);
+      ov.classList.toggle("is-break", isBreak);
+      setText($("pomo-time"), txt);
+      setText($("pomo-phase-tag"), pomoPhase === "focus" ? "Enfoque" : (pomoPhase === "long" ? "Descanso largo" : "Descanso"));
+      setText($("pomo-status"), pomoPhase === "focus"
+        ? "Sesión " + ((pomoDone % 4) + 1) + " de 4"
+        : (pomoPhase === "long" ? "¡4 ciclos completos! Descansá" : "Pausa corta antes del próximo bloque"));
+      const prog = total > 0 ? Math.max(0, Math.min(1, pomoRemaining / total)) : 0;
+      $("pomo-ring-prog").style.strokeDashoffset = (POMO_RING_C * (1 - prog)).toFixed(1);
+
+      const toggleBtn = $("btn-pomo-toggle");
+      setText(toggleBtn, pomoRunning ? "Pausar" : (pomoRemaining < total ? "Continuar" : "Iniciar"));
+      toggleBtn.classList.toggle("running", pomoRunning);
+
+      $("btn-pomo-25").classList.toggle("active", pomoPreset === "25");
+      $("btn-pomo-50").classList.toggle("active", pomoPreset === "50");
+
+      const dots = $("pomo-dots").children;
+      for (let i = 0; i < dots.length; i++) dots[i].classList.toggle("done", i < pomoDone);
+
+      // Píldora flotante + botón en Info
+      const active = pomoRunning || pomoRemaining < total;
+      const pill = $("pomo-pill");
+      pill.classList.toggle("show", active && !pomoOpen);
+      pill.classList.toggle("is-break", isBreak);
+      setText($("pomo-pill-time"), txt);
+
+      const infoBtn = $("btn-pomo"), infoLbl = $("pomo-btn-label");
+      infoBtn.classList.toggle("pomo-active", active);
+      infoBtn.classList.toggle("pomo-break", active && isBreak);
+      setText(infoLbl, txt);
+      infoLbl.style.display = active ? "inline" : "none";
+    }
+    function advancePomoPhase(notify) {
+      pomoRunning = false;
+      if (pomoPhase === "focus") {
+        pomoDone = Math.min(4, pomoDone + 1);
+        pomoPhase = pomoDone >= 4 ? "long" : "short";
+      } else {
+        if (pomoPhase === "long") pomoDone = 0;
+        pomoPhase = "focus";
+      }
+      pomoRemaining = pomoTotalSec();
+      if (notify) { pomoOpen = true; playPomoChime(); }
+      renderPomodoro();
+    }
+    function tickPomodoro() {
+      if (!pomoRunning) return;
+      pomoRemaining = Math.max(0, (pomoEndAt - Date.now()) / 1000);
+      if (pomoRemaining <= 0) { advancePomoPhase(true); return; }
+      renderPomodoro();
+    }
+    function setPomoPreset(key) {
+      pomoPreset = key; localStorage.setItem("sc_pomo_preset", key);
+      pomoRunning = false; pomoPhase = "focus"; pomoDone = 0;
+      pomoRemaining = pomoTotalSec();
+      renderPomodoro();
+    }
+    $("btn-pomo").addEventListener("click", function () { pomoOpen = true; renderPomodoro(); });
+    $("pomo-pill").addEventListener("click", function () { pomoOpen = true; renderPomodoro(); });
+    $("btn-pomo-close").addEventListener("click", function () { pomoOpen = false; renderPomodoro(); });
+    $("btn-pomo-25").addEventListener("click", function () { setPomoPreset("25"); });
+    $("btn-pomo-50").addEventListener("click", function () { setPomoPreset("50"); });
+    $("btn-pomo-toggle").addEventListener("click", function () {
+      if (pomoRunning) {
+        pomoRemaining = Math.max(0, (pomoEndAt - Date.now()) / 1000);
+        pomoRunning = false;
+      } else {
+        if (pomoRemaining <= 0) pomoRemaining = pomoTotalSec();
+        pomoEndAt = Date.now() + pomoRemaining * 1000;
+        pomoRunning = true;
+      }
+      renderPomodoro();
+    });
+    $("btn-pomo-reset").addEventListener("click", function () {
+      pomoRunning = false; pomoRemaining = pomoTotalSec(); renderPomodoro();
+    });
+    $("btn-pomo-skip").addEventListener("click", function () { advancePomoPhase(false); });
+    renderPomodoro();
+
     document.addEventListener("click", function (e) { const btn = e.target.closest("button"); if (btn) btn.blur(); });
 
     // ================= WAKE LOCK =================
