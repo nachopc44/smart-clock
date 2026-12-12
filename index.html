@@ -318,37 +318,47 @@
     .lyrics-empty { font-size: 24px; color: var(--md-on-surface-variant); font-weight: 500; margin-top: 30px; }
 
     /* ================= PANTALLA 2 (DERECHA): INFO ================= */
-    #info-view { padding: 16px 20px 30px 20px; justify-content: space-between; }
+    #info-view { padding: 14px 20px 28px 20px; justify-content: space-between; }
     .weather-card {
-      flex: 1.05; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between;
-      background: var(--md-surface-container); border-radius: 28px; padding: 18px 26px;
+      flex: 1.35; margin-bottom: 10px; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--md-surface-container); border-radius: 28px; padding: 14px 22px; gap: 10px;
     }
+    .weather-top { display: flex; align-items: center; justify-content: space-between; }
     .weather-left { display: flex; align-items: center; }
-    .weather-icon { font-size: 66px; margin-right: 20px; line-height: 1; }
-    .weather-temp { font-size: 62px; font-weight: 700; line-height: 1; color: var(--md-on-surface); }
-    .weather-desc { font-size: 21px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 6px; }
-    .weather-details { display: flex; align-items: center; }
+    .weather-icon { font-size: 56px; margin-right: 16px; line-height: 1; }
+    .weather-temp { font-size: 54px; font-weight: 700; line-height: 1; color: var(--md-on-surface); }
+    .weather-desc { font-size: 18px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 4px; }
+    .weather-details { display: flex; align-items: center; gap: 8px; }
     .w-stat {
-      text-align: center; background: var(--md-surface-container-high); border-radius: 20px;
-      padding: 12px 16px; margin-left: 10px; min-width: 96px;
+      text-align: center; background: var(--md-surface-container-high); border-radius: 18px;
+      padding: 8px 12px; min-width: 84px;
     }
-    .w-stat-val { font-size: 25px; font-weight: 700; color: var(--md-primary); font-variant-numeric: tabular-nums; }
-    .w-stat-lbl { font-size: 15px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 4px; }
+    .w-stat-val { font-size: 21px; font-weight: 700; color: var(--md-primary); font-variant-numeric: tabular-nums; }
+    .w-stat-lbl { font-size: 13px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 2px; }
+    .weather-forecast { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .wf-item {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--md-surface-container-high); border-radius: 18px; padding: 8px 14px;
+    }
+    .wf-time { font-size: 15px; font-weight: 600; color: var(--md-on-surface-variant); font-variant-numeric: tabular-nums; }
+    .wf-icon { width: 34px; height: 34px; flex-shrink: 0; }
+    .wf-icon svg { display: block; width: 100%; height: 100%; }
+    .wf-temp { font-size: 22px; font-weight: 700; color: var(--md-on-surface); font-variant-numeric: tabular-nums; }
 
     .cal-card {
-      flex: 1.25; margin-bottom: 12px; background: var(--md-surface-container); border-radius: 28px;
-      padding: 18px 26px; display: flex; flex-direction: column; justify-content: center;
+      flex: 1; margin-bottom: 10px; background: var(--md-surface-container); border-radius: 28px;
+      padding: 14px 24px; display: flex; flex-direction: column; justify-content: center;
     }
-    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .cal-date-label { font-size: 27px; font-weight: 600; color: var(--md-on-surface); }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .cal-date-label { font-size: 24px; font-weight: 600; color: var(--md-on-surface); }
     .cal-year {
-      font-size: 17px; color: var(--md-on-secondary-container); background: var(--md-secondary-container);
-      padding: 5px 15px; border-radius: 999px; font-weight: 600;
+      font-size: 16px; color: var(--md-on-secondary-container); background: var(--md-secondary-container);
+      padding: 4px 14px; border-radius: 999px; font-weight: 600;
     }
     .cal-week-grid { display: grid; grid-template-columns: repeat(7, 1fr); column-gap: 6px; text-align: center; }
     .cal-week-col { display: flex; flex-direction: column; align-items: center; }
-    .cal-dow { font-size: 15px; font-weight: 600; color: var(--md-on-surface-variant); margin-bottom: 10px; }
-    .cal-day { font-size: 24px; font-weight: 500; height: 48px; width: 48px; line-height: 48px; border-radius: 50%; color: var(--md-on-surface); }
+    .cal-dow { font-size: 14px; font-weight: 600; color: var(--md-on-surface-variant); margin-bottom: 6px; }
+    .cal-day { font-size: 22px; font-weight: 500; height: 42px; width: 42px; line-height: 42px; border-radius: 50%; color: var(--md-on-surface); }
     .cal-day.today { background: var(--md-primary); color: var(--md-on-primary); font-weight: 700; }
 
     .info-actions { width: 100%; height: 76px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; }
@@ -445,7 +455,51 @@
     .ring-btn { height: 68px; padding: 0 36px; border-radius: 999px; border: none; font-size: 20px; font-weight: 700; cursor: pointer; }
     .ring-btn.snooze { background: var(--md-surface-container-high); color: var(--md-on-surface); }
     .ring-btn.stop { background: var(--md-primary); color: var(--md-on-primary); }
-  </style>
+
+    /* ===== v3: alarmas múltiples, salud, música, clima ===== */
+    .weather-icon { width: 64px; height: 64px; flex-shrink: 0; font-size: 0; }
+    .weather-icon svg { display: block; }
+
+    .pill-btn { position: relative; overflow: hidden; border: none; border-radius: 999px; padding: 11px 24px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .pill-btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: currentColor; opacity: 0; transition: opacity 0.15s ease; pointer-events: none; }
+    .pill-btn:active::after { opacity: 0.14; }
+    .pill-btn.filled { background: var(--md-primary); color: var(--md-on-primary); }
+    .pill-btn.danger { background: var(--md-surface-container-high); color: var(--md-warn); margin-right: 10px; }
+    .edit-actions { display: flex; align-items: center; }
+
+    .alarm-list { display: flex; flex-direction: column; gap: 8px; }
+    .alarm-empty { font-size: 18px; color: var(--md-on-surface-variant); text-align: center; padding: 28px 0; }
+    .alarm-row { display: flex; align-items: center; justify-content: space-between; background: var(--md-surface-container-high); border-radius: 22px; padding: 10px 22px; height: 64px; cursor: pointer; }
+    .alarm-row-time { font-size: 30px; font-weight: 700; line-height: 1.05; color: var(--md-on-surface-variant); font-variant-numeric: tabular-nums; }
+    .alarm-row.on .alarm-row-time { color: var(--md-on-surface); }
+    .alarm-row-days { font-size: 14px; font-weight: 500; color: var(--md-on-surface-variant); margin-top: 2px; }
+    .switch { position: relative; width: 56px; height: 32px; border-radius: 999px; border: 2px solid var(--md-outline); background: var(--md-surface-container); flex-shrink: 0; transition: background 0.2s ease, border-color 0.2s ease; }
+    .switch::before { content: ""; position: absolute; inset: -14px; } /* área táctil */
+    .switch-thumb { position: absolute; top: 6px; left: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--md-outline); transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), width 0.2s, height 0.2s, background 0.2s; }
+    .switch.on { background: var(--md-primary); border-color: var(--md-primary); }
+    .switch.on .switch-thumb { width: 22px; height: 22px; top: 3px; left: 3px; transform: translateX(24px); background: var(--md-on-primary); }
+
+    .alarm-days { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+    .day-chip { width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--md-outline); background: transparent; color: var(--md-on-surface-variant); font-size: 18px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.2s ease, color 0.2s ease; }
+    .day-chip.sel { background: var(--md-primary); border-color: var(--md-primary); color: var(--md-on-primary); }
+    .day-chip:active { transform: scale(0.92); }
+
+    #health { position: absolute; top: 10px; right: 14px; z-index: 30; display: none; padding: 4px 12px; border-radius: 999px; background: rgba(18, 19, 22, 0.6); color: var(--md-warn); font-size: 13px; font-weight: 600; opacity: 0.85; pointer-events: none; }
+
+    .music-left { display: flex; align-items: center; gap: 10px; }
+    .eq { display: none; align-items: flex-end; gap: 3px; height: 18px; padding: 6px 12px; box-sizing: content-box; border-radius: 999px; background: rgba(18, 19, 22, 0.55); }
+    #music-view.playing .eq { display: flex; }
+    .eq i { display: block; width: 3px; height: 100%; border-radius: 2px; background: var(--md-primary); transform-origin: bottom; animation: eq-bounce 0.9s ease-in-out infinite alternate; }
+    .eq i:nth-child(2) { animation-duration: 0.7s; animation-delay: -0.3s; }
+    .eq i:nth-child(3) { animation-duration: 1.1s; animation-delay: -0.6s; }
+    .eq i:nth-child(4) { animation-duration: 0.8s; animation-delay: -0.1s; }
+    body:not(.music-tint) .eq i { animation-play-state: paused; }
+    @keyframes eq-bounce { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+    .cover-wrap img { transition: opacity 0.45s ease; }
+    .cover-wrap img.loading { opacity: 0; }
+    .track-meta.swap { animation: meta-swap 0.5s cubic-bezier(0.2, 0, 0, 1); }
+    @keyframes meta-swap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
 </head>
 <body>
   <div id="ambient-bg"></div>
@@ -456,7 +510,10 @@
       <!-- PANTALLA 0 (IZQUIERDA): SPOTIFY -->
       <section id="music-view" class="screen">
         <div class="music-topbar">
-          <div id="music-clock" class="music-clock">00:00</div>
+          <div class="music-left">
+            <div id="music-clock" class="music-clock">00:00</div>
+            <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
           <button id="btn-exit-lyrics" class="lyrics-back-btn" aria-label="Volver a carátula">
             <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
           </button>
@@ -631,27 +688,36 @@
       <!-- PANTALLA 2 (DERECHA): CLIMA + CALENDARIO + ICONOS -->
       <section id="info-view" class="screen">
         <div class="weather-card">
-          <div class="weather-left">
-            <div id="weather-icon" class="weather-icon">⛅</div>
-            <div>
-              <div id="weather-temp" class="weather-temp">--°</div>
-              <div id="weather-desc" class="weather-desc">Corrientes</div>
+          <div class="weather-top">
+            <div class="weather-left">
+              <div id="weather-icon" class="weather-icon"></div>
+              <div>
+                <div id="weather-temp" class="weather-temp">--°</div>
+                <div id="weather-desc" class="weather-desc">Corrientes</div>
+              </div>
+            </div>
+
+            <div class="weather-details">
+              <div class="w-stat">
+                <div id="weather-feels" class="w-stat-val opt-temp">--°</div>
+                <div class="w-stat-lbl">Sensación</div>
+              </div>
+              <div class="w-stat">
+                <div id="weather-hum" class="w-stat-val">--%</div>
+                <div class="w-stat-lbl">Humedad</div>
+              </div>
+              <div class="w-stat">
+                <div id="weather-rain" class="w-stat-val">--%</div>
+                <div class="w-stat-lbl">Lluvia</div>
+              </div>
             </div>
           </div>
 
-          <div class="weather-details">
-            <div class="w-stat">
-              <div id="weather-feels" class="w-stat-val opt-temp">--°</div>
-              <div class="w-stat-lbl">Sensación</div>
-            </div>
-            <div class="w-stat">
-              <div id="weather-hum" class="w-stat-val">--%</div>
-              <div class="w-stat-lbl">Humedad</div>
-            </div>
-            <div class="w-stat">
-              <div id="weather-rain" class="w-stat-val">--%</div>
-              <div class="w-stat-lbl">Lluvia</div>
-            </div>
+          <div id="weather-forecast" class="weather-forecast">
+            <div class="wf-item"><span class="wf-time">+3h</span><span class="wf-icon"></span><span class="wf-temp opt-temp">--°</span></div>
+            <div class="wf-item"><span class="wf-time">+6h</span><span class="wf-icon"></span><span class="wf-temp opt-temp">--°</span></div>
+            <div class="wf-item"><span class="wf-time">+9h</span><span class="wf-icon"></span><span class="wf-temp opt-temp">--°</span></div>
+            <div class="wf-item"><span class="wf-time">+12h</span><span class="wf-icon"></span><span class="wf-temp opt-temp">--°</span></div>
           </div>
         </div>
 
@@ -710,29 +776,44 @@
     <div id="alarm-backdrop" class="sheet-backdrop"></div>
     <div id="alarm-drawer" class="sheet-drawer">
       <div class="drawer-handle"></div>
-      <div class="drawer-header">
-        <div class="drawer-title-group">
-          <span class="drawer-title">Alarma</span>
+
+      <div id="alarm-list-view">
+        <div class="drawer-header">
+          <div class="drawer-title-group"><span class="drawer-title">Alarmas</span></div>
+          <button id="btn-alarm-add" class="pill-btn filled">+ Nueva</button>
         </div>
-        <div class="mode-switch">
-          <button id="btn-alarm-off" class="mode-btn active">Apagada</button>
-          <button id="btn-alarm-on" class="mode-btn">Activada</button>
-        </div>
+        <div id="alarm-list" class="alarm-list"></div>
       </div>
-      <div class="alarm-picker">
-        <div class="alarm-col">
-          <button id="btn-ah-up" class="alarm-step-btn" aria-label="Hora más">+</button>
-          <div id="alarm-h-val" class="alarm-val">07</div>
-          <button id="btn-ah-down" class="alarm-step-btn" aria-label="Hora menos">−</button>
+
+      <div id="alarm-edit-view" style="display:none">
+        <div class="drawer-header">
+          <div class="drawer-title-group">
+            <span class="drawer-title">Editar alarma</span>
+            <span id="alarm-days-hint" class="drawer-pct">Todos los días</span>
+          </div>
+          <div class="edit-actions">
+            <button id="btn-alarm-delete" class="pill-btn danger">Eliminar</button>
+            <button id="btn-alarm-done" class="pill-btn filled">Listo</button>
+          </div>
         </div>
-        <div class="alarm-colon">:</div>
-        <div class="alarm-col">
-          <button id="btn-am-up" class="alarm-step-btn" aria-label="Minuto más">+</button>
-          <div id="alarm-m-val" class="alarm-val">00</div>
-          <button id="btn-am-down" class="alarm-step-btn" aria-label="Minuto menos">−</button>
+        <div class="alarm-picker">
+          <div class="alarm-col">
+            <button id="btn-ah-up" class="alarm-step-btn" aria-label="Hora más">+</button>
+            <div id="alarm-h-val" class="alarm-val">07</div>
+            <button id="btn-ah-down" class="alarm-step-btn" aria-label="Hora menos">−</button>
+          </div>
+          <div class="alarm-colon">:</div>
+          <div class="alarm-col">
+            <button id="btn-am-up" class="alarm-step-btn" aria-label="Minuto más">+</button>
+            <div id="alarm-m-val" class="alarm-val">00</div>
+            <button id="btn-am-down" class="alarm-step-btn" aria-label="Minuto menos">−</button>
+          </div>
         </div>
+        <div id="alarm-days" class="alarm-days"></div>
       </div>
     </div>
+
+    <div id="health"></div>
 
     <!-- BANNER WHATSAPP -->
     <div id="wa-toast">
@@ -817,9 +898,11 @@
     let manualBrightness = Number(localStorage.getItem("sc_bright_level") || 80);
     let drawerOpen = false, alarmDrawerOpen = false, lastHwBrightSent = -1, hwBrightTimer = null, lastBrightLevel = -1;
 
-    let alarmHour = Number(localStorage.getItem("sc_alarm_h") || 7);
-    let alarmMin = Number(localStorage.getItem("sc_alarm_m") || 0);
-    let alarmEnabled = localStorage.getItem("sc_alarm_on") === "1";
+    const health = { weatherOk: Date.now(), spotifyOk: Date.now(), ntfyOk: Date.now(), wpFail: false };
+    const WP_RETRY_MS = 30000;
+    let wpRetryTimer = null, lastHealthText = "";
+    let sunTimes = null;
+    try { sunTimes = JSON.parse(localStorage.getItem("sc_sun") || "null"); } catch (e) {}
     let lastAlarmTriggeredKey = "", alarmAudioTimer = null, alarmStopTimer = null, alarmAudioCtx = null, snoozeAt = 0, alarmRinging = false;
     let waToastTimer = null, faceLabelTimer = null;
 
@@ -931,33 +1014,177 @@
       return { pre: h12 === 1 ? "Es la" : "Son las", hour: HOUR_WORDS[h12], suf: suf };
     }
 
-    // ================= ALARMAS =================
-    function renderAlarmUI() {
-      setText($("alarm-h-val"), pad2(alarmHour));
-      setText($("alarm-m-val"), pad2(alarmMin));
-      $("btn-alarm-on").classList.toggle("active", alarmEnabled);
-      $("btn-alarm-off").classList.toggle("active", !alarmEnabled);
-      el.btnAlarm.classList.toggle("alarm-active", alarmEnabled);
-      setText(el.alarmLbl, pad2(alarmHour) + ":" + pad2(alarmMin));
-      el.alarmLbl.style.display = alarmEnabled ? "inline" : "none";
-      localStorage.setItem("sc_alarm_h", String(alarmHour));
-      localStorage.setItem("sc_alarm_m", String(alarmMin));
-      localStorage.setItem("sc_alarm_on", alarmEnabled ? "1" : "0");
+    // ================= ALARMAS (múltiples, con días) =================
+    const ALARM_MAX = 4, ALARM_RAMP_MS = 30000;
+    const DOW_SHORT = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+    const DOW_ORDER = [1, 2, 3, 4, 5, 6, 0];
+    const DOW_LETTERS = { 1: "L", 2: "M", 3: "X", 4: "J", 5: "V", 6: "S", 0: "D" };
+    let alarmRingStart = 0, triggeredToday = {}, triggeredDay = "", editingAlarmId = null;
+    let alarms = loadAlarms();
+
+    function loadAlarms() {
+      try {
+        const raw = localStorage.getItem("sc_alarms");
+        if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) return a; }
+      } catch (e) {}
+      // Migra la alarma única de versiones anteriores
+      const h = localStorage.getItem("sc_alarm_h");
+      if (h !== null) {
+        return [{ id: Date.now(), h: Number(h), m: Number(localStorage.getItem("sc_alarm_m") || 0),
+                  on: localStorage.getItem("sc_alarm_on") === "1", days: [0, 1, 2, 3, 4, 5, 6] }];
+      }
+      return [];
     }
-    function onAlarmEdited() {
-      snoozeAt = 0;
-      // Evita que dispare al instante si se ajusta a una hora que ya pasó hace <2 min
-      const n = getArgentinaNow(), diff = (n.getHours() * 60 + n.getMinutes()) - (alarmHour * 60 + alarmMin);
-      if (diff >= 0 && diff < 2) lastAlarmTriggeredKey = dayKey(n) + "@" + alarmHour + ":" + alarmMin;
-      renderAlarmUI();
+    function saveAlarms() { localStorage.setItem("sc_alarms", JSON.stringify(alarms)); }
+    function getAlarm(id) { for (let i = 0; i < alarms.length; i++) if (alarms[i].id === id) return alarms[i]; return null; }
+    function anyAlarmOn() { return alarms.some(function (a) { return a.on; }); }
+
+    function daysSummary(days) {
+      if (!days.length) return "Una vez";
+      const key = days.slice().sort(function (a, b) { return a - b; }).join(",");
+      if (key === "0,1,2,3,4,5,6") return "Todos los días";
+      if (key === "1,2,3,4,5") return "Lun a vie";
+      if (key === "0,6") return "Fines de semana";
+      return DOW_ORDER.filter(function (d) { return days.indexOf(d) >= 0; }).map(function (d) { return DOW_SHORT[d]; }).join(" ");
+    }
+    function minutesUntilNext(a, now) {
+      const nowMin = now.getHours() * 60 + now.getMinutes(), dow = now.getDay();
+      for (let d = 0; d < 8; d++) {
+        const day = (dow + d) % 7;
+        if (a.days.length && a.days.indexOf(day) < 0) continue;
+        const t = d * 1440 + a.h * 60 + a.m - nowMin;
+        if (t >= 0) return t;
+      }
+      return Infinity;
+    }
+    function updateAlarmButton(now) {
+      now = now || getArgentinaNow();
+      let best = null, bestT = Infinity;
+      alarms.forEach(function (a) {
+        if (!a.on) return;
+        const t = minutesUntilNext(a, now);
+        if (t < bestT) { bestT = t; best = a; }
+      });
+      el.btnAlarm.classList.toggle("alarm-active", !!best);
+      if (best) setText(el.alarmLbl, pad2(best.h) + ":" + pad2(best.m));
+      el.alarmLbl.style.display = best ? "inline" : "none";
+    }
+
+    function renderAlarmList() {
+      const list = $("alarm-list");
+      list.innerHTML = "";
+      if (!alarms.length) {
+        list.innerHTML = '<div class="alarm-empty">No hay alarmas. Tocá "+ Nueva".</div>';
+      }
+      alarms.slice().sort(function (a, b) { return (a.h * 60 + a.m) - (b.h * 60 + b.m); }).forEach(function (a) {
+        const row = document.createElement("div");
+        row.className = "alarm-row" + (a.on ? " on" : "");
+        row.setAttribute("data-id", String(a.id));
+        row.innerHTML =
+          '<div class="alarm-row-main"><div class="alarm-row-time">' + pad2(a.h) + ":" + pad2(a.m) + '</div>' +
+          '<div class="alarm-row-days">' + daysSummary(a.days) + '</div></div>' +
+          '<div class="switch' + (a.on ? " on" : "") + '" role="switch" aria-checked="' + a.on + '"><div class="switch-thumb"></div></div>';
+        list.appendChild(row);
+      });
+      $("btn-alarm-add").style.display = alarms.length >= ALARM_MAX ? "none" : "";
+    }
+    function renderAlarmUI() { renderAlarmList(); updateAlarmButton(); }
+
+    // Evita que suene al instante si se ajusta a una hora que pasó hace <2 min
+    function ensureTriggerDay(n) {
+      const dk = dayKey(n);
+      if (triggeredDay !== dk) { triggeredDay = dk; triggeredToday = {}; }
+    }
+    function triggerKey(a) { return a.id + "@" + a.h + ":" + a.m; }
+    function guardJustPassed(a) {
+      const n = getArgentinaNow(), diff = n.getHours() * 60 + n.getMinutes() - (a.h * 60 + a.m);
+      if (diff >= 0 && diff < 2) { ensureTriggerDay(n); triggeredToday[triggerKey(a)] = true; }
+    }
+
+    function checkAlarms(now, timeStr) {
+      if (alarmRinging) return;
+      ensureTriggerDay(now);
+      const nowMin = now.getHours() * 60 + now.getMinutes(), dow = now.getDay();
+      for (let i = 0; i < alarms.length; i++) {
+        const a = alarms[i];
+        if (!a.on) continue;
+        const diff = nowMin - (a.h * 60 + a.m);
+        if (diff < 0 || diff >= 2) continue;
+        if (a.days.length && a.days.indexOf(dow) < 0) continue;
+        const key = triggerKey(a);
+        if (triggeredToday[key]) continue;
+        triggeredToday[key] = true;
+        if (!a.days.length) { a.on = false; saveAlarms(); renderAlarmUI(); } // "una vez": se apaga sola
+        triggerAlarm(pad2(a.h) + ":" + pad2(a.m));
+        return;
+      }
+      if (snoozeAt && Date.now() >= snoozeAt) { snoozeAt = 0; triggerAlarm(timeStr); }
+    }
+
+    // ----- Editor -----
+    function showAlarmView(editing) {
+      $("alarm-list-view").style.display = editing ? "none" : "block";
+      $("alarm-edit-view").style.display = editing ? "block" : "none";
+    }
+    function renderAlarmEditor() {
+      const a = getAlarm(editingAlarmId); if (!a) return;
+      setText($("alarm-h-val"), pad2(a.h));
+      setText($("alarm-m-val"), pad2(a.m));
+      document.querySelectorAll(".day-chip").forEach(function (chip) {
+        chip.classList.toggle("sel", a.days.indexOf(Number(chip.getAttribute("data-dow"))) >= 0);
+      });
+      setText($("alarm-days-hint"), daysSummary(a.days));
+    }
+    function openAlarmEditor(id) { editingAlarmId = id; showAlarmView(true); renderAlarmEditor(); }
+    function closeAlarmEditor() { editingAlarmId = null; showAlarmView(false); renderAlarmUI(); }
+    function editAlarm(fn) {
+      const a = getAlarm(editingAlarmId); if (!a) return;
+      fn(a); a.on = true; snoozeAt = 0; guardJustPassed(a);
+      saveAlarms(); renderAlarmEditor(); updateAlarmButton();
     }
     function setAlarmDrawerOpen(open) {
       alarmDrawerOpen = open;
+      if (open) { editingAlarmId = null; showAlarmView(false); renderAlarmList(); }
       $("alarm-drawer").classList.toggle("open", open);
       $("alarm-backdrop").classList.toggle("open", open);
     }
 
-    // Audio: se crea y desbloquea con el primer gesto del usuario
+    (function buildDayChips() {
+      const wrap = $("alarm-days");
+      DOW_ORDER.forEach(function (d) {
+        const b = document.createElement("button");
+        b.className = "day-chip"; b.setAttribute("data-dow", String(d)); b.textContent = DOW_LETTERS[d];
+        b.setAttribute("aria-label", DOW_SHORT[d]);
+        b.addEventListener("click", function () {
+          editAlarm(function (a) {
+            const i = a.days.indexOf(d);
+            if (i >= 0) a.days.splice(i, 1); else a.days.push(d);
+          });
+        });
+        wrap.appendChild(b);
+      });
+    })();
+
+    $("alarm-list").addEventListener("click", function (e) {
+      const row = e.target.closest(".alarm-row"); if (!row) return;
+      const a = getAlarm(Number(row.getAttribute("data-id"))); if (!a) return;
+      if (e.target.closest(".switch")) {
+        a.on = !a.on; if (a.on) guardJustPassed(a);
+        saveAlarms(); renderAlarmUI();
+      } else openAlarmEditor(a.id);
+    });
+    $("btn-alarm-add").addEventListener("click", function () {
+      if (alarms.length >= ALARM_MAX) return;
+      const a = { id: Date.now(), h: 7, m: 0, on: true, days: [0, 1, 2, 3, 4, 5, 6] };
+      alarms.push(a); saveAlarms(); openAlarmEditor(a.id); updateAlarmButton();
+    });
+    $("btn-alarm-done").addEventListener("click", closeAlarmEditor);
+    $("btn-alarm-delete").addEventListener("click", function () {
+      alarms = alarms.filter(function (x) { return x.id !== editingAlarmId; });
+      saveAlarms(); closeAlarmEditor();
+    });
+
+    // ----- Audio con volumen creciente -----
     function ensureAudio() {
       try {
         if (!alarmAudioCtx) alarmAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -972,12 +1199,14 @@
       try {
         ensureAudio();
         if (!alarmAudioCtx) return;
+        const vol = Math.min(1, 0.12 + 0.88 * ((Date.now() - alarmRingStart) / ALARM_RAMP_MS));
+        const peak = Math.max(0.004, 0.32 * vol * vol);
         const now = alarmAudioCtx.currentTime;
         [523.25, 659.25, 783.99].forEach(function (freq, idx) {
           const osc = alarmAudioCtx.createOscillator(), gain = alarmAudioCtx.createGain();
           osc.type = "sine"; osc.frequency.value = freq;
           gain.gain.setValueAtTime(0.001, now + idx * 0.18);
-          gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(peak, now + idx * 0.18 + 0.04);
           gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.35);
           osc.connect(gain); gain.connect(alarmAudioCtx.destination);
           osc.start(now + idx * 0.18); osc.stop(now + idx * 0.18 + 0.36);
@@ -986,14 +1215,14 @@
     }
     function triggerAlarm(timeStr) {
       if (alarmRinging) return;
-      alarmRinging = true;
+      alarmRinging = true; alarmRingStart = Date.now();
       setText($("ring-time"), timeStr);
       $("alarm-ringing").classList.add("active");
       playAlarmChime();
       clearInterval(alarmAudioTimer);
       alarmAudioTimer = setInterval(playAlarmChime, 1600);
       clearTimeout(alarmStopTimer);
-      alarmStopTimer = setTimeout(stopAlarmSound, ALARM_MAX_RING_MS); // auto-stop
+      alarmStopTimer = setTimeout(stopAlarmSound, ALARM_MAX_RING_MS);
     }
     function stopAlarmSound() {
       alarmRinging = false;
@@ -1001,7 +1230,6 @@
       $("alarm-ringing").classList.remove("active");
     }
 
-    // Botones +/- con repetición al mantener
     function attachRepeat(id, fn) {
       const btn = $(id); let t1 = null, t2 = null;
       function stop() { clearTimeout(t1); clearInterval(t2); }
@@ -1012,27 +1240,65 @@
       });
       ["pointerup", "pointerleave", "pointercancel"].forEach(function (evt) { btn.addEventListener(evt, stop); });
     }
-    attachRepeat("btn-ah-up", function () { alarmHour = (alarmHour + 1) % 24; alarmEnabled = true; onAlarmEdited(); });
-    attachRepeat("btn-ah-down", function () { alarmHour = (alarmHour + 23) % 24; alarmEnabled = true; onAlarmEdited(); });
-    attachRepeat("btn-am-up", function () { alarmMin = (alarmMin + 1) % 60; alarmEnabled = true; onAlarmEdited(); });
-    attachRepeat("btn-am-down", function () { alarmMin = (alarmMin + 59) % 60; alarmEnabled = true; onAlarmEdited(); });
+    attachRepeat("btn-ah-up", function () { editAlarm(function (a) { a.h = (a.h + 1) % 24; }); });
+    attachRepeat("btn-ah-down", function () { editAlarm(function (a) { a.h = (a.h + 23) % 24; }); });
+    attachRepeat("btn-am-up", function () { editAlarm(function (a) { a.m = (a.m + 1) % 60; }); });
+    attachRepeat("btn-am-down", function () { editAlarm(function (a) { a.m = (a.m + 59) % 60; }); });
 
     el.btnAlarm.addEventListener("click", function () { setAlarmDrawerOpen(true); });
     $("alarm-backdrop").addEventListener("click", function () { setAlarmDrawerOpen(false); });
-    $("btn-alarm-on").addEventListener("click", function () { alarmEnabled = true; onAlarmEdited(); });
-    $("btn-alarm-off").addEventListener("click", function () { alarmEnabled = false; snoozeAt = 0; renderAlarmUI(); });
     $("btn-alarm-stop").addEventListener("click", stopAlarmSound);
     $("btn-alarm-snooze").addEventListener("click", function () { stopAlarmSound(); snoozeAt = Date.now() + SNOOZE_MS; });
 
-    // ================= BRILLO + WALLPANEL =================
-    function getScheduledAutoBrightness(now) {
-      const m = now.getHours() * 60 + now.getMinutes();
-      if (m >= 540 && m < 1080) return 80;
-      if (m >= 1080 && m < 1230) return 50;
-      if (m >= 1230 && m < 1380) return 30;
-      if (m >= 420 && m < 540) return 65;
-      return 15;
+    // // ================= BRILLO + WALLPANEL =================
+    // Brillo automático según amanecer/atardecer reales con rampas suaves de 30 min
+    function interpBrightness(m, stops) {
+      if (m <= stops[0][0]) return stops[0][1];
+      for (let i = 1; i < stops.length; i++) {
+        const t0 = stops[i - 1][0], v0 = stops[i - 1][1], t1 = stops[i][0], v1 = stops[i][1];
+        if (m <= t1) return t1 === t0 ? v1 : v0 + (v1 - v0) * ((m - t0) / (t1 - t0));
+      }
+      return stops[stops.length - 1][1];
     }
+    function getScheduledAutoBrightness(now) {
+      const m = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+      if (sunTimes && isFinite(sunTimes.sr) && isFinite(sunTimes.ss)) {
+        const sr = sunTimes.sr, ss = sunTimes.ss;
+        return interpBrightness(m, [
+          [sr - 30, 15], [sr, 65],
+          [sr + 60, 65], [sr + 90, 80],
+          [ss - 30, 80], [ss, 50],
+          [ss + 60, 50], [ss + 90, 30],
+          [ss + 180, 30], [ss + 210, 15]
+        ]);
+      }
+      return interpBrightness(m, [
+        [420, 15], [450, 65],
+        [510, 65], [540, 80],
+        [1080, 80], [1110, 50],
+        [1200, 50], [1230, 30],
+        [1350, 30], [1380, 15]
+      ]);
+    }
+
+    // ================= SALUD (avisos discretos si algo falla) =================
+    function hasSpotifyToken() { return !!localStorage.getItem("sp_refresh_token") || !!localStorage.getItem("sp_access_token"); }
+    function renderHealth() {
+      const bad = [], t = Date.now();
+      if (!navigator.onLine) bad.push("Internet");
+      else {
+        if (t - health.weatherOk > 35 * 60000) bad.push("Clima");
+        if (hasSpotifyToken() && t - health.spotifyOk > 2 * 60000) bad.push("Spotify");
+        if (t - health.ntfyOk > 3 * 60000) bad.push("Avisos");
+      }
+      if (health.wpFail) bad.push("Brillo");
+      const txt = bad.length ? "⚠ Sin datos: " + bad.join(" · ") : "";
+      if (txt === lastHealthText) return;
+      lastHealthText = txt;
+      const h = $("health");
+      h.textContent = txt; h.style.display = txt ? "block" : "none";
+    }
+    function markNtfy() { health.ntfyOk = Date.now(); }
     function setDrawerOpen(open) {
       drawerOpen = open;
       $("brightness-drawer").classList.toggle("open", open);
@@ -1050,9 +1316,16 @@
             method: "POST", mode: "no-cors", body: JSON.stringify({ brightness: hwVal }), signal: ctrl.signal
           });
           el.dimmer.style.opacity = "0";
+          health.wpFail = false; clearTimeout(wpRetryTimer);
         } catch (e) {
-          // WallPanel no responde: respaldo por software
+          // WallPanel no responde: velo por software y reintento periódico
           el.dimmer.style.opacity = (((100 - levelPct) / 100) * 0.88).toFixed(3);
+          health.wpFail = true;
+          clearTimeout(wpRetryTimer);
+          wpRetryTimer = setTimeout(function () {
+            lastHwBrightSent = -1;
+            sendWallPanelBrightness(lastBrightLevel > 0 ? lastBrightLevel : levelPct);
+          }, WP_RETRY_MS);
         }
         clearTimeout(to);
       }, 100);
@@ -1205,20 +1478,13 @@
         el.analogMin.setAttribute("transform", "rotate(" + (mNum * 6) + " 100 100)");
         const w = computeWords(hNum, mNum);
         setText(el.wordsPre, w.pre); setText(el.wordsHour, w.hour); setText(el.wordsSuf, w.suf);
-        updateBurnInShift(now);
+        updateBurnInShift(now); updateAlarmButton(now);
       }
 
-      // Alarma (tolerante: dispara si pasaron <2 min y no se disparó hoy)
-      if (!alarmRinging) {
-        const diff = (hNum * 60 + mNum) - (alarmHour * 60 + alarmMin);
-        const key = dayKey(now) + "@" + alarmHour + ":" + alarmMin;
-        if (alarmEnabled && diff >= 0 && diff < 2 && lastAlarmTriggeredKey !== key) {
-          lastAlarmTriggeredKey = key; triggerAlarm(pad2(alarmHour) + ":" + pad2(alarmMin));
-        } else if (snoozeAt && Date.now() >= snoozeAt) {
-          snoozeAt = 0; triggerAlarm(timeStr);
-        }
-      }
-      el.btnAlarm.classList.toggle("audio-locked", alarmEnabled && (!alarmAudioCtx || alarmAudioCtx.state !== "running"));
+      // Alarmas
+      checkAlarms(now, timeStr);
+      el.btnAlarm.classList.toggle("audio-locked", anyAlarmOn() && (!alarmAudioCtx || alarmAudioCtx.state !== "running"));
+      if (sNum % 10 === 0) renderHealth();
 
       const dk = dayKey(now);
       if (dk !== lastRenderedDay) { lastRenderedDay = dk; renderWeekCalendar(now); }
@@ -1301,39 +1567,103 @@
       requestAnimationFrame(function () { applyMarquee("title-wrap", "track-title"); applyMarquee("artist-wrap", "track-artist"); });
     }
 
-    // ================= CLIMA =================
+    // ================= CLIMA (iconos SVG + sol) =================
+    function wxCloud(fill) {
+      return '<g fill="' + fill + '"><circle cx="22" cy="36" r="9"/><circle cx="33" cy="28" r="13"/><circle cx="45" cy="37" r="9"/><rect x="22" y="36" width="23" height="10"/></g>';
+    }
+    function wxSun(cx, cy, r, r0, r1) {
+      let s = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#ffcf5c"/><g stroke="#ffcf5c" stroke-width="3" stroke-linecap="round">';
+      for (let i = 0; i < 8; i++) {
+        const a = i * Math.PI / 4, c = Math.cos(a), sn = Math.sin(a);
+        s += '<line x1="' + (cx + c * r0).toFixed(1) + '" y1="' + (cy + sn * r0).toFixed(1) + '" x2="' + (cx + c * r1).toFixed(1) + '" y2="' + (cy + sn * r1).toFixed(1) + '"/>';
+      }
+      return s + "</g>";
+    }
+    const WX_CLOUD = wxCloud("#cfd9ea"), WX_CLOUD_DARK = wxCloud("#8e9bb3");
+    const WX_MOON = '<defs><mask id="wxm"><rect width="64" height="64" fill="#fff"/><circle cx="42" cy="26" r="17" fill="#000"/></mask></defs><circle cx="30" cy="34" r="20" fill="#e8dfb8" mask="url(#wxm)"/>';
+    const WX_RAIN = '<g stroke="#6fa8ff" stroke-width="3.5" stroke-linecap="round"><line x1="22" y1="50" x2="19" y2="58"/><line x1="33" y1="50" x2="30" y2="58"/><line x1="44" y1="50" x2="41" y2="58"/></g>';
+    const WX_ICONS = {
+      "clear-day": wxSun(32, 32, 12, 18, 25),
+      "clear-night": WX_MOON,
+      "partly-day": wxSun(24, 22, 8, 12, 17) + '<g transform="translate(6,8)">' + WX_CLOUD + "</g>",
+      "partly-night": '<g transform="translate(-6,-10) scale(.7)">' + WX_MOON + '</g><g transform="translate(6,8)">' + WX_CLOUD + "</g>",
+      "cloud": '<g transform="translate(0,4)">' + WX_CLOUD + "</g>",
+      "fog": '<g transform="translate(0,-4)">' + WX_CLOUD + '</g><g stroke="#9fb0c9" stroke-width="3" stroke-linecap="round"><line x1="14" y1="49" x2="50" y2="49"/><line x1="18" y1="54" x2="54" y2="54"/><line x1="14" y1="59" x2="46" y2="59"/></g>',
+      "drizzle": '<g transform="translate(0,-4)">' + WX_CLOUD + '</g><g stroke="#6fa8ff" stroke-width="3" stroke-linecap="round"><line x1="22" y1="51" x2="21" y2="54"/><line x1="33" y1="53" x2="32" y2="56"/><line x1="44" y1="51" x2="43" y2="54"/></g>',
+      "rain": '<g transform="translate(0,-4)">' + WX_CLOUD + "</g>" + WX_RAIN,
+      "shower": wxSun(22, 20, 7, 10, 15) + '<g transform="translate(6,0)">' + WX_CLOUD + '</g><g transform="translate(6,0)">' + WX_RAIN + "</g>",
+      "snow": '<g transform="translate(0,-4)">' + WX_CLOUD + '</g><g fill="#ffffff"><circle cx="22" cy="52" r="3"/><circle cx="33" cy="58" r="3"/><circle cx="44" cy="52" r="3"/></g>',
+      "thunder": '<g transform="translate(0,-4)">' + WX_CLOUD_DARK + '</g><polygon points="35,40 26,54 33,54 29,64 42,48 34,48 38,40" fill="#ffcf5c"/>'
+    };
+    let wxMaskSeq = 0;
+    function wxSvgHtml(key) {
+      const body = WX_ICONS[key] || WX_ICONS["partly-day"];
+      const uid = "wxm" + (++wxMaskSeq);
+      return '<svg viewBox="0 0 64 64" width="100%" height="100%">' + body.replace(/wxm/g, uid) + "</svg>";
+    }
+    function setWeatherIcon(key) {
+      const box = $("weather-icon");
+      if (!WX_ICONS[key] || box._key === key) return;
+      box._key = key;
+      box.innerHTML = wxSvgHtml(key);
+    }
     function weatherInfoFromCode(code, isDay) {
-      if (code === 0) return { icon: isDay ? "☀️" : "🌙", text: "Despejado" };
-      if (code <= 2) return { icon: isDay ? "⛅" : "☁️", text: "Parcialmente nublado" };
-      if (code === 3) return { icon: "☁️", text: "Nublado" };
-      if (code === 45 || code === 48) return { icon: "🌫️", text: "Neblina" };
-      if (code >= 51 && code <= 57) return { icon: "🌦️", text: "Llovizna" };
-      if (code >= 61 && code <= 67) return { icon: "🌧️", text: "Lluvia" };
-      if (code >= 71 && code <= 77) return { icon: "🌨️", text: "Nieve" };
-      if (code >= 80 && code <= 82) return { icon: "🌦️", text: "Chaparrones" };
-      if (code === 85 || code === 86) return { icon: "🌨️", text: "Nevadas" };
-      if (code >= 95) return { icon: "⛈️", text: "Tormenta" };
-      return { icon: "🌤️", text: "Clima actual" };
+      if (code === 0) return { icon: isDay ? "clear-day" : "clear-night", text: "Despejado" };
+      if (code <= 2) return { icon: isDay ? "partly-day" : "partly-night", text: "Parcialmente nublado" };
+      if (code === 3) return { icon: "cloud", text: "Nublado" };
+      if (code === 45 || code === 48) return { icon: "fog", text: "Neblina" };
+      if (code >= 51 && code <= 57) return { icon: "drizzle", text: "Llovizna" };
+      if (code >= 61 && code <= 67) return { icon: "rain", text: "Lluvia" };
+      if (code >= 71 && code <= 77) return { icon: "snow", text: "Nieve" };
+      if (code >= 80 && code <= 82) return { icon: "shower", text: "Chaparrones" };
+      if (code === 85 || code === 86) return { icon: "snow", text: "Nevadas" };
+      if (code >= 95) return { icon: "thunder", text: "Tormenta" };
+      return { icon: "partly-day", text: "Clima actual" };
+    }
+    function isoToMin(s) {
+      const p = String(s).split("T")[1].split(":");
+      return Number(p[0]) * 60 + Number(p[1]);
     }
     async function fetchWeather() {
       try {
         const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
           "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day" +
-          "&hourly=precipitation_probability&forecast_days=1&timezone=America%2FArgentina%2FCordoba");
+          "&hourly=temperature_2m,weather_code,is_day,precipitation_probability&daily=sunrise,sunset&forecast_days=2&timezone=America%2FArgentina%2FCordoba");
         if (!res.ok) return;
         const data = await res.json(), cur = data.current;
+        health.weatherOk = Date.now();
         const info = weatherInfoFromCode(cur.weather_code, cur.is_day === 1);
         const tempRounded = Math.round(cur.temperature_2m) + "°";
         const nowHour = getArgentinaNow().getHours();
         const rainProb = (data.hourly && data.hourly.precipitation_probability && data.hourly.precipitation_probability[nowHour] != null)
           ? data.hourly.precipitation_probability[nowHour] : 0;
+        if (data.daily && data.daily.sunrise && data.daily.sunset) {
+          sunTimes = { sr: isoToMin(data.daily.sunrise[0]), ss: isoToMin(data.daily.sunset[0]) };
+          localStorage.setItem("sc_sun", JSON.stringify(sunTimes));
+        }
         setAll(clkTemp, tempRounded);
-        setText($("weather-icon"), info.icon);
+        setWeatherIcon(info.icon);
         setText($("weather-temp"), tempRounded);
         setText($("weather-desc"), info.text + " · Corrientes");
         setText($("weather-feels"), Math.round(cur.apparent_temperature) + "°");
         setText($("weather-hum"), Math.round(cur.relative_humidity_2m) + "%");
         setText($("weather-rain"), Math.round(rainProb) + "%");
+
+        // Pronóstico próximas horas (+3h, +6h, +9h, +12h)
+        const h = data.hourly, box = $("weather-forecast");
+        if (h && h.time && h.temperature_2m && h.weather_code && box) {
+          let html = "";
+          [3, 6, 9, 12].forEach(function (offset) {
+            const idx = nowHour + offset;
+            if (idx >= h.time.length) return;
+            const hh = String(h.time[idx]).split("T")[1].slice(0, 5);
+            const isD = h.is_day ? h.is_day[idx] === 1 : true;
+            const fi = weatherInfoFromCode(h.weather_code[idx], isD);
+            const ft = Math.round(h.temperature_2m[idx]) + "°";
+            html += '<div class="wf-item"><span class="wf-time">' + hh + '</span><span class="wf-icon">' + wxSvgHtml(fi.icon) + '</span><span class="wf-temp opt-temp">' + ft + '</span></div>';
+          });
+          if (html) box.innerHTML = html;
+        }
       } catch (e) {}
     }
 
@@ -1407,6 +1737,7 @@
     }
     function updatePlayPauseIcon() {
       $("btn-play-pause").classList.toggle("is-playing", isPlaying);
+      $("music-view").classList.toggle("playing", isPlaying);
       $("progress-bar").classList.toggle("is-playing", isPlaying);
       $("icon-play-pause").innerHTML = isPlaying
         ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
@@ -1527,6 +1858,7 @@
         const token = await getValidAccessToken(); updateSpotifyButtons();
         if (!token) { pollDelay = 20000; return; }
         const res = await fetch("https://api.spotify.com/v1/me/player", { headers: { Authorization: "Bearer " + token } });
+        if (res.status !== 429 && res.status < 500) health.spotifyOk = Date.now();
         if (res.status === 429) { pollDelay = Math.max(5, Number(res.headers.get("Retry-After") || 10)) * 1000 + 500; return; }
         if (res.status === 401) { localStorage.setItem("sp_expires_at", "0"); return; }
         if (res.status === 204 || res.status === 404) {
@@ -1558,7 +1890,13 @@
           setText($("track-title"), title);
           setText($("track-artist"), artist);
           setText($("time-total"), formatMs(trackDurationMs));
-          const img = $("album-art"); img.onload = function () { applyAmbientFromImage(img); }; img.src = artUrl;
+          const meta = document.querySelector(".track-meta");
+          meta.classList.remove("swap"); void meta.offsetWidth; meta.classList.add("swap");
+          const img = $("album-art");
+          if (artUrl) img.classList.add("loading");
+          img.onload = function () { img.classList.remove("loading"); applyAmbientFromImage(img); };
+          img.onerror = function () { img.classList.remove("loading"); };
+          img.src = artUrl;
           fetchLyrics(data.item.artists[0].name, title, album, trackDurationMs / 1000); refreshMarquees();
         }
         if (isPlaying) musicIdleSince = null;
@@ -1613,7 +1951,11 @@
       try {
         if (ntfySource) ntfySource.close();
         ntfySource = new EventSource("https://ntfy.sh/" + encodeURIComponent(topic) + "/sse");
+        ntfySource.onopen = markNtfy;
+        ntfySource.addEventListener("keepalive", markNtfy);
+        ntfySource.addEventListener("open", markNtfy);
         ntfySource.onmessage = function (e) {
+          markNtfy();
           try {
             const data = JSON.parse(e.data);
             if (data.event !== "message" || data.id === lastNtfyId) return;
@@ -1685,7 +2027,9 @@
       checkScopeUpgrade();
       applyClockFace(clockFaceIndex, false);
       fetchWeather();
+      setWeatherIcon("partly-day");
       initNtfyListener();
+      if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
       requestWakeLock();
       scheduleTick();
       setInterval(fetchWeather, 15 * 60 * 1000);
