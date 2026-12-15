@@ -6,7 +6,7 @@
   <title>Smart Clock</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,100..900,0..100&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:ROND,wdth,wght@0..100,25..151,100..900&display=swap" media="print" onload="this.media='all'" />
   <style>
     /* ============================================================
        Smart Clock · Material 3 Expressive
@@ -74,16 +74,24 @@
       }
     }
 
-    /* Modo noche: superficies cálidas sin pisar tu color de acento */
+    /* Modo noche: paleta ámbar apagada en TODA la UI (los bloques de color se oscurecen) */
     body.night-mode {
-      --md-bg: #110f0c;
       --md-on-surface: #d8c9a6;
       --md-on-surface-variant: #a99c7e;
-      --md-surface-container-lowest: #0d0b09;
       --md-surface-container-low: #17150f;
       --md-surface-container: #1c1a16;
       --md-surface-container-high: #26231d;
       --md-surface-container-highest: #302c24;
+      --md-primary: #c4ab74;
+      --md-on-primary: #2b2210;
+      --md-primary-container: #3d3320;
+      --md-on-primary-container: #ead9b0;
+      --md-secondary-container: #2c2719;
+      --md-on-secondary-container: #d8c9a6;
+      --md-tertiary: #b3a07c;
+      --md-on-tertiary: #2b2210;
+      --md-tertiary-container: #332b1c;
+      --md-on-tertiary-container: #dccba3;
     }
 
     * {
@@ -239,9 +247,9 @@
     body.night-mode .cf-contrast-glow { display: none; }
     @keyframes glow-breathe { from { opacity: 0.08; } to { opacity: 0.2; } }
     .cf-contrast-time { position: relative; display: flex; align-items: center; font-size: 224px; line-height: 0.92; font-variant-numeric: tabular-nums; }
-    .cf-contrast-h { --wdth: 135; font-weight: 900; color: var(--md-primary); letter-spacing: -6px; padding-right: 6px; }
-    .cf-contrast-c { font-weight: 200; color: var(--md-tertiary); margin: 0 6px; padding-bottom: 20px; animation: colon-pulse 2s ease-in-out infinite; }
-    .cf-contrast-m { --wdth: 62; font-weight: 200; color: var(--md-on-surface); letter-spacing: -6px; padding-right: 6px; }
+    .cf-contrast-h { --wdth: 135; font-weight: 900; color: var(--md-primary); letter-spacing: -8px; padding-right: 4px; }
+    .cf-contrast-c { font-weight: 200; color: var(--md-tertiary); margin: 0 4px; padding-bottom: 20px; animation: colon-pulse 2s ease-in-out infinite; }
+    .cf-contrast-m { --wdth: 62; font-weight: 200; color: var(--md-on-surface); letter-spacing: -4px; padding-right: 6px; }
     @keyframes colon-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .cf-contrast-temp {
       position: absolute; top: calc(50% + 114px); left: 50%; transform: translateX(-50%);
@@ -252,7 +260,7 @@
     /* 4. Editorial: bloque "hoja" (dos esquinas opuestas redondeadas) */
     .cf-editorial { justify-content: space-between; padding: 0 10px; gap: 28px; }
     .cf-editorial-time {
-      font-size: 192px; font-weight: 800; letter-spacing: -9px; line-height: 0.92;
+      font-size: 182px; font-weight: 800; letter-spacing: -8px; line-height: 0.92;
       color: var(--md-on-surface); font-variant-numeric: tabular-nums;
     }
     .cf-editorial-block {
@@ -263,9 +271,9 @@
 
     /* 5. Palabras (hora en español) */
     .cf-words { justify-content: space-between; padding: 0 12px; gap: 24px; }
-    .cf-words-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+    .cf-words-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 1; }
     .cf-words-pre { font-size: 54px; font-weight: 300; color: var(--md-on-surface-variant); line-height: 1.1; }
-    .cf-words-hour { font-size: 150px; font-weight: 850; color: var(--md-primary); line-height: 1.02; letter-spacing: -4px; }
+    .cf-words-hour { font-size: 140px; font-weight: 850; color: var(--md-primary); line-height: 1.02; letter-spacing: -4px; }
     .cf-words-suf { font-size: 62px; font-weight: 600; color: var(--md-tertiary); line-height: 1.1; }
     .cf-words-card {
       width: 204px; height: 230px; border-radius: 102px 30px 102px 30px; background: var(--md-tertiary-container);
@@ -279,8 +287,8 @@
     .cf-ring { flex-direction: column; }
     .cf-ring-wrap { position: relative; width: 372px; height: 372px; }
     .cf-ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-    .cf-ring-track { fill: none; stroke: var(--md-surface-container-high); stroke-width: 8; }
-    .cf-ring-prog { fill: none; stroke: var(--md-primary); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 565.49; stroke-dashoffset: 565.49; transition: stroke-dashoffset 1s linear; }
+    .cf-ring-track { fill: none; stroke: var(--md-surface-container-high); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 565.49 565.49; transition: stroke-dashoffset 1s linear, stroke-dasharray 1s linear, opacity 0.25s ease; }
+    .cf-ring-prog { fill: none; stroke: var(--md-primary); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 565.49; stroke-dashoffset: 565.49; transition: stroke-dashoffset 1s linear, opacity 0.25s ease; }
     .cf-ring-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .cf-ring-time { font-size: 98px; font-weight: 800; color: var(--md-on-surface); font-variant-numeric: tabular-nums; letter-spacing: -3px; line-height: 1; }
     .cf-ring-temp { margin-top: 12px; padding: 4px 24px; border-radius: 999px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -388,7 +396,6 @@
     .progress-wave-svg { display: none; width: 528px; height: 20px; flex-shrink: 0; }
     .progress-bar.is-playing .progress-flat { display: none; }
     .progress-bar.is-playing .progress-wave-svg { display: block; animation: wave-flow 1.1s linear infinite; }
-    body:not(.music-tint) .progress-wave-svg { animation-play-state: paused; }
     @keyframes wave-flow { to { transform: translateX(-24px); } }
     .progress-thumb { width: 6px; height: 28px; border-radius: 999px; background: var(--md-primary); flex-shrink: 0; margin: 0 5px; }
     .progress-track-rem { flex: 1; height: 6px; background: var(--md-surface-container-highest); border-radius: 999px; min-width: 0; }
@@ -687,10 +694,10 @@
     .pomo-body { flex: 1; display: flex; align-items: center; justify-content: center; gap: 48px; }
     .pomo-ring-wrap { position: relative; width: 318px; height: 318px; flex-shrink: 0; }
     .pomo-ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-    .pomo-ring-track { fill: none; stroke: var(--md-surface-container-high); stroke-width: 9; }
+    .pomo-ring-track { fill: none; stroke: var(--md-surface-container-high); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 791.68 791.68; transition: stroke-dashoffset 0.5s linear, stroke-dasharray 0.5s linear, opacity 0.25s ease; }
     .pomo-ring-prog {
       fill: none; stroke: var(--pa); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round;
-      stroke-dasharray: 791.68; stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s linear, stroke 0.35s ease;
+      stroke-dasharray: 791.68; stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s linear, stroke 0.35s ease, opacity 0.25s ease;
     }
     .pomo-ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .pomo-phase-tag {
@@ -886,7 +893,7 @@
         <div class="clock-face cf-ring">
           <div class="cf-ring-wrap">
             <svg viewBox="0 0 200 200">
-              <circle class="cf-ring-track" cx="100" cy="100" r="90"/>
+              <circle id="ring-track" class="cf-ring-track" cx="100" cy="100" r="90" pathLength="565.49"/>
               <path id="ring-prog" class="cf-ring-prog" pathLength="565.49" d="M190 100L190.92 101.3L191.73 102.62L192.34 103.96L192.7 105.3L192.76 106.63L192.51 107.95L191.97 109.22L191.17 110.46L190.18 111.65L189.08 112.81L187.98 113.93L186.94 115.05L186.07 116.16L185.41 117.31L185.01 118.49L184.88 119.74L185.01 121.05L185.34 122.43L185.81 123.87L186.35 125.36L186.87 126.86L187.27 128.36L187.49 129.81L187.45 131.2L187.14 132.5L186.53 133.69L185.64 134.76L184.53 135.72L183.24 136.59L181.87 137.39L180.49 138.16L179.18 138.93L178.03 139.76L177.08 140.67L176.36 141.69L175.88 142.85L175.63 144.15L175.56 145.57L175.61 147.08L175.71 148.66L175.78 150.25L175.75 151.8L175.54 153.25L175.12 154.58L174.45 155.73L173.53 156.7L172.38 157.48L171.04 158.09L169.56 158.56L168.02 158.94L166.48 159.29L165.01 159.66L163.67 160.13L162.5 160.74L161.52 161.52L160.74 162.5L160.13 163.67L159.66 165.01L159.29 166.48L158.94 168.02L158.56 169.56L158.09 171.04L157.48 172.38L156.7 173.53L155.73 174.45L154.58 175.12L153.25 175.54L151.8 175.75L150.25 175.78L148.66 175.71L147.08 175.61L145.57 175.56L144.15 175.63L142.85 175.88L141.69 176.36L140.67 177.08L139.76 178.03L138.93 179.18L138.16 180.49L137.39 181.87L136.59 183.24L135.72 184.53L134.76 185.64L133.69 186.53L132.5 187.14L131.2 187.45L129.81 187.49L128.36 187.27L126.86 186.87L125.36 186.35L123.87 185.81L122.43 185.34L121.05 185.01L119.74 184.88L118.49 185.01L117.31 185.41L116.16 186.07L115.05 186.94L113.93 187.98L112.81 189.08L111.65 190.18L110.46 191.17L109.22 191.97L107.95 192.51L106.63 192.76L105.3 192.7L103.96 192.34L102.62 191.73L101.3 190.92L100 190L98.73 189.06L97.48 188.2L96.25 187.49L95.02 187L93.79 186.78L92.54 186.83L91.26 187.14L89.94 187.66L88.58 188.34L87.19 189.08L85.78 189.81L84.35 190.42L82.94 190.84L81.56 191L80.23 190.87L78.97 190.44L77.78 189.72L76.67 188.75L75.63 187.6L74.64 186.35L73.69 185.1L72.73 183.92L71.75 182.89L70.71 182.08L69.6 181.51L68.38 181.21L67.07 181.14L65.65 181.28L64.16 181.54L62.61 181.87L61.05 182.16L59.51 182.35L58.04 182.35L56.67 182.12L55.43 181.62L54.34 180.85L53.41 179.82L52.61 178.58L51.94 177.19L51.34 175.71L50.78 174.24L50.2 172.84L49.54 171.58L48.78 170.5L47.86 169.65L46.78 169.01L45.54 168.58L44.15 168.31L42.64 168.14L41.06 168.02L39.48 167.86L37.95 167.61L36.54 167.2L35.29 166.59L34.24 165.76L33.41 164.71L32.8 163.46L32.39 162.05L32.14 160.52L31.98 158.94L31.86 157.36L31.69 155.85L31.42 154.46L30.99 153.22L30.35 152.14L29.5 151.22L28.42 150.46L27.16 149.8L25.76 149.22L24.29 148.66L22.81 148.06L21.42 147.39L20.18 146.59L19.15 145.66L18.38 144.57L17.88 143.33L17.65 141.96L17.65 140.49L17.84 138.95L18.13 137.39L18.46 135.84L18.72 134.35L18.86 132.93L18.79 131.62L18.49 130.4L17.92 129.29L17.11 128.25L16.08 127.27L14.9 126.31L13.65 125.36L12.4 124.37L11.25 123.33L10.28 122.22L9.56 121.03L9.13 119.77L9 118.44L9.16 117.06L9.58 115.65L10.19 114.22L10.92 112.81L11.66 111.42L12.34 110.06L12.86 108.74L13.17 107.46L13.22 106.21L13 104.98L12.51 103.75L11.8 102.52L10.94 101.27L10 100L9.08 98.7L8.27 97.38L7.66 96.04L7.3 94.7L7.24 93.37L7.49 92.05L8.03 90.78L8.83 89.54L9.82 88.35L10.92 87.19L12.02 86.07L13.06 84.95L13.93 83.84L14.59 82.69L14.99 81.51L15.12 80.26L14.99 78.95L14.66 77.57L14.19 76.13L13.65 74.64L13.13 73.14L12.73 71.64L12.51 70.19L12.55 68.8L12.86 67.5L13.47 66.31L14.36 65.24L15.47 64.28L16.76 63.41L18.13 62.61L19.51 61.84L20.82 61.07L21.97 60.24L22.92 59.33L23.64 58.31L24.12 57.15L24.37 55.85L24.44 54.43L24.39 52.92L24.29 51.34L24.22 49.75L24.25 48.2L24.46 46.75L24.88 45.42L25.55 44.27L26.47 43.3L27.62 42.52L28.96 41.91L30.44 41.44L31.98 41.06L33.52 40.71L34.99 40.34L36.33 39.87L37.5 39.26L38.48 38.48L39.26 37.5L39.87 36.33L40.34 34.99L40.71 33.52L41.06 31.98L41.44 30.44L41.91 28.96L42.52 27.62L43.3 26.47L44.27 25.55L45.42 24.88L46.75 24.46L48.2 24.25L49.75 24.22L51.34 24.29L52.92 24.39L54.43 24.44L55.85 24.37L57.15 24.12L58.31 23.64L59.33 22.92L60.24 21.97L61.07 20.82L61.84 19.51L62.61 18.13L63.41 16.76L64.28 15.47L65.24 14.36L66.31 13.47L67.5 12.86L68.8 12.55L70.19 12.51L71.64 12.73L73.14 13.13L74.64 13.65L76.13 14.19L77.57 14.66L78.95 14.99L80.26 15.12L81.51 14.99L82.69 14.59L83.84 13.93L84.95 13.06L86.07 12.02L87.19 10.92L88.35 9.82L89.54 8.83L90.78 8.03L92.05 7.49L93.37 7.24L94.7 7.3L96.04 7.66L97.38 8.27L98.7 9.08L100 10L101.27 10.94L102.52 11.8L103.75 12.51L104.98 13L106.21 13.22L107.46 13.17L108.74 12.86L110.06 12.34L111.42 11.66L112.81 10.92L114.22 10.19L115.65 9.58L117.06 9.16L118.44 9L119.77 9.13L121.03 9.56L122.22 10.28L123.33 11.25L124.37 12.4L125.36 13.65L126.31 14.9L127.27 16.08L128.25 17.11L129.29 17.92L130.4 18.49L131.62 18.79L132.93 18.86L134.35 18.72L135.84 18.46L137.39 18.13L138.95 17.84L140.49 17.65L141.96 17.65L143.33 17.88L144.57 18.38L145.66 19.15L146.59 20.18L147.39 21.42L148.06 22.81L148.66 24.29L149.22 25.76L149.8 27.16L150.46 28.42L151.22 29.5L152.14 30.35L153.22 30.99L154.46 31.42L155.85 31.69L157.36 31.86L158.94 31.98L160.52 32.14L162.05 32.39L163.46 32.8L164.71 33.41L165.76 34.24L166.59 35.29L167.2 36.54L167.61 37.95L167.86 39.48L168.02 41.06L168.14 42.64L168.31 44.15L168.58 45.54L169.01 46.78L169.65 47.86L170.5 48.78L171.58 49.54L172.84 50.2L174.24 50.78L175.71 51.34L177.19 51.94L178.58 52.61L179.82 53.41L180.85 54.34L181.62 55.43L182.12 56.67L182.35 58.04L182.35 59.51L182.16 61.05L181.87 62.61L181.54 64.16L181.28 65.65L181.14 67.07L181.21 68.38L181.51 69.6L182.08 70.71L182.89 71.75L183.92 72.73L185.1 73.69L186.35 74.64L187.6 75.63L188.75 76.67L189.72 77.78L190.44 78.97L190.87 80.23L191 81.56L190.84 82.94L190.42 84.35L189.81 85.78L189.08 87.19L188.34 88.58L187.66 89.94L187.14 91.26L186.83 92.54L186.78 93.79L187 95.02L187.49 96.25L188.2 97.48L189.06 98.73Z"/>
             </svg>
             <div class="cf-ring-inner">
@@ -1071,7 +1078,7 @@
       <div class="pomo-body">
         <div class="pomo-ring-wrap">
           <svg viewBox="0 0 280 280">
-            <circle class="pomo-ring-track" cx="140" cy="140" r="126"/>
+            <circle id="pomo-ring-track" class="pomo-ring-track" cx="140" cy="140" r="126" pathLength="791.68"/>
             <path id="pomo-ring-prog" class="pomo-ring-prog" pathLength="791.68" d="M266 140L267.16 141.54L268.2 143.1L268.99 144.68L269.46 146.26L269.56 147.84L269.27 149.39L268.61 150.9L267.63 152.38L266.42 153.8L265.08 155.19L263.72 156.54L262.47 157.88L261.41 159.23L260.64 160.6L260.2 162.03L260.11 163.51L260.34 165.07L260.85 166.71L261.55 168.41L262.34 170.15L263.1 171.92L263.73 173.69L264.12 175.41L264.2 177.06L263.92 178.62L263.27 180.05L262.27 181.37L260.96 182.56L259.45 183.66L257.81 184.68L256.17 185.67L254.63 186.67L253.28 187.73L252.2 188.88L251.43 190.15L250.99 191.57L250.84 193.14L250.95 194.85L251.22 196.67L251.57 198.56L251.88 200.46L252.07 202.32L252.04 204.09L251.72 205.71L251.08 207.15L250.1 208.39L248.81 209.42L247.26 210.27L245.53 210.97L243.7 211.58L241.87 212.15L240.13 212.75L238.57 213.45L237.25 214.31L236.19 215.36L235.42 216.64L234.9 218.13L234.6 219.81L234.43 221.64L234.31 223.55L234.17 225.48L233.9 227.33L233.45 229.04L232.75 230.54L231.78 231.78L230.54 232.75L229.04 233.45L227.33 233.9L225.48 234.17L223.55 234.31L221.64 234.43L219.81 234.6L218.13 234.9L216.64 235.42L215.36 236.19L214.31 237.25L213.45 238.57L212.75 240.13L212.15 241.87L211.58 243.7L210.97 245.53L210.27 247.26L209.42 248.81L208.39 250.1L207.15 251.08L205.71 251.72L204.09 252.04L202.32 252.07L200.46 251.88L198.56 251.57L196.67 251.22L194.85 250.95L193.14 250.84L191.57 250.99L190.15 251.43L188.88 252.2L187.73 253.28L186.67 254.63L185.67 256.17L184.68 257.81L183.66 259.45L182.56 260.96L181.37 262.27L180.05 263.27L178.62 263.92L177.06 264.2L175.41 264.12L173.69 263.73L171.92 263.1L170.15 262.34L168.41 261.55L166.71 260.85L165.07 260.34L163.51 260.11L162.03 260.2L160.6 260.64L159.23 261.41L157.88 262.47L156.54 263.72L155.19 265.08L153.8 266.42L152.38 267.63L150.9 268.61L149.39 269.27L147.84 269.56L146.26 269.46L144.68 268.99L143.1 268.2L141.54 267.16L140 266L138.49 264.82L137.01 263.73L135.55 262.84L134.09 262.24L132.62 261.98L131.13 262.06L129.62 262.49L128.05 263.19L126.45 264.09L124.81 265.08L123.15 266.05L121.47 266.89L119.81 267.49L118.18 267.76L116.6 267.67L115.1 267.2L113.67 266.36L112.33 265.21L111.06 263.84L109.85 262.34L108.67 260.83L107.49 259.42L106.28 258.21L105 257.28L103.65 256.67L102.18 256.4L100.6 256.44L98.92 256.75L97.15 257.24L95.32 257.81L93.47 258.36L91.64 258.77L89.89 258.95L88.24 258.83L86.73 258.36L85.38 257.54L84.2 256.39L83.17 254.95L82.26 253.31L81.44 251.57L80.66 249.82L79.85 248.17L78.97 246.7L77.96 245.49L76.78 244.58L75.42 243.96L73.88 243.63L72.17 243.53L70.34 243.58L68.42 243.7L66.5 243.78L64.63 243.74L62.88 243.5L61.3 242.99L59.95 242.18L58.84 241.06L57.97 239.65L57.31 238.01L56.82 236.2L56.45 234.31L56.1 232.43L55.71 230.63L55.2 229L54.51 227.58L53.59 226.41L52.42 225.49L51 224.8L49.37 224.29L47.57 223.9L45.69 223.55L43.8 223.18L41.99 222.69L40.35 222.03L38.94 221.16L37.82 220.05L37.01 218.7L36.5 217.12L36.26 215.37L36.22 213.5L36.3 211.58L36.42 209.66L36.47 207.83L36.37 206.12L36.04 204.58L35.42 203.22L34.51 202.04L33.3 201.03L31.83 200.15L30.18 199.34L28.43 198.56L26.69 197.74L25.05 196.83L23.61 195.8L22.46 194.62L21.64 193.27L21.17 191.76L21.05 190.11L21.23 188.36L21.64 186.53L22.19 184.68L22.76 182.85L23.25 181.08L23.56 179.4L23.6 177.82L23.33 176.35L22.72 175L21.79 173.72L20.58 172.51L19.17 171.33L17.66 170.15L16.16 168.94L14.79 167.67L13.64 166.33L12.8 164.9L12.33 163.4L12.24 161.82L12.51 160.19L13.11 158.53L13.95 156.85L14.92 155.19L15.91 153.55L16.81 151.95L17.51 150.38L17.94 148.87L18.02 147.38L17.76 145.91L17.16 144.45L16.27 142.99L15.18 141.51L14 140L12.84 138.46L11.8 136.9L11.01 135.32L10.54 133.74L10.44 132.16L10.73 130.61L11.39 129.1L12.37 127.62L13.58 126.2L14.92 124.81L16.28 123.46L17.53 122.12L18.59 120.77L19.36 119.4L19.8 117.97L19.89 116.49L19.66 114.93L19.15 113.29L18.45 111.59L17.66 109.85L16.9 108.08L16.27 106.31L15.88 104.59L15.8 102.94L16.08 101.38L16.73 99.95L17.73 98.63L19.04 97.44L20.55 96.34L22.19 95.32L23.83 94.33L25.37 93.33L26.72 92.27L27.8 91.12L28.57 89.85L29.01 88.43L29.16 86.86L29.05 85.15L28.78 83.33L28.43 81.44L28.12 79.54L27.93 77.68L27.96 75.91L28.28 74.29L28.92 72.85L29.9 71.61L31.19 70.58L32.74 69.73L34.47 69.03L36.3 68.42L38.13 67.85L39.87 67.25L41.43 66.55L42.75 65.69L43.81 64.64L44.58 63.36L45.1 61.87L45.4 60.19L45.57 58.36L45.69 56.45L45.83 54.52L46.1 52.67L46.55 50.96L47.25 49.46L48.22 48.22L49.46 47.25L50.96 46.55L52.67 46.1L54.52 45.83L56.45 45.69L58.36 45.57L60.19 45.4L61.87 45.1L63.36 44.58L64.64 43.81L65.69 42.75L66.55 41.43L67.25 39.87L67.85 38.13L68.42 36.3L69.03 34.47L69.73 32.74L70.58 31.19L71.61 29.9L72.85 28.92L74.29 28.28L75.91 27.96L77.68 27.93L79.54 28.12L81.44 28.43L83.33 28.78L85.15 29.05L86.86 29.16L88.43 29.01L89.85 28.57L91.12 27.8L92.27 26.72L93.33 25.37L94.33 23.83L95.32 22.19L96.34 20.55L97.44 19.04L98.63 17.73L99.95 16.73L101.38 16.08L102.94 15.8L104.59 15.88L106.31 16.27L108.08 16.9L109.85 17.66L111.59 18.45L113.29 19.15L114.93 19.66L116.49 19.89L117.97 19.8L119.4 19.36L120.77 18.59L122.12 17.53L123.46 16.28L124.81 14.92L126.2 13.58L127.62 12.37L129.1 11.39L130.61 10.73L132.16 10.44L133.74 10.54L135.32 11.01L136.9 11.8L138.46 12.84L140 14L141.51 15.18L142.99 16.27L144.45 17.16L145.91 17.76L147.38 18.02L148.87 17.94L150.38 17.51L151.95 16.81L153.55 15.91L155.19 14.92L156.85 13.95L158.53 13.11L160.19 12.51L161.82 12.24L163.4 12.33L164.9 12.8L166.33 13.64L167.67 14.79L168.94 16.16L170.15 17.66L171.33 19.17L172.51 20.58L173.72 21.79L175 22.72L176.35 23.33L177.82 23.6L179.4 23.56L181.08 23.25L182.85 22.76L184.68 22.19L186.53 21.64L188.36 21.23L190.11 21.05L191.76 21.17L193.27 21.64L194.62 22.46L195.8 23.61L196.83 25.05L197.74 26.69L198.56 28.43L199.34 30.18L200.15 31.83L201.03 33.3L202.04 34.51L203.22 35.42L204.58 36.04L206.12 36.37L207.83 36.47L209.66 36.42L211.58 36.3L213.5 36.22L215.37 36.26L217.12 36.5L218.7 37.01L220.05 37.82L221.16 38.94L222.03 40.35L222.69 41.99L223.18 43.8L223.55 45.69L223.9 47.57L224.29 49.37L224.8 51L225.49 52.42L226.41 53.59L227.58 54.51L229 55.2L230.63 55.71L232.43 56.1L234.31 56.45L236.2 56.82L238.01 57.31L239.65 57.97L241.06 58.84L242.18 59.95L242.99 61.3L243.5 62.88L243.74 64.63L243.78 66.5L243.7 68.42L243.58 70.34L243.53 72.17L243.63 73.88L243.96 75.42L244.58 76.78L245.49 77.96L246.7 78.97L248.17 79.85L249.82 80.66L251.57 81.44L253.31 82.26L254.95 83.17L256.39 84.2L257.54 85.38L258.36 86.73L258.83 88.24L258.95 89.89L258.77 91.64L258.36 93.47L257.81 95.32L257.24 97.15L256.75 98.92L256.44 100.6L256.4 102.18L256.67 103.65L257.28 105L258.21 106.28L259.42 107.49L260.83 108.67L262.34 109.85L263.84 111.06L265.21 112.33L266.36 113.67L267.2 115.1L267.67 116.6L267.76 118.18L267.49 119.81L266.89 121.47L266.05 123.15L265.08 124.81L264.09 126.45L263.19 128.05L262.49 129.62L262.06 131.13L261.98 132.62L262.24 134.09L262.84 135.55L263.73 137.01L264.82 138.49Z"/>
           </svg>
           <div class="pomo-ring-center">
@@ -1150,7 +1157,7 @@
     const el = {
       carousel: $("carousel"), clockView: $("clock-view"), faceLabel: $("face-label"),
       musicClock: $("music-clock"), analogHour: $("analog-hour"), analogMin: $("analog-min"),
-      ringProg: $("ring-prog"), wordsPre: $("words-pre"), wordsHour: $("words-hour"), wordsSuf: $("words-suf"),
+      ringProg: $("ring-prog"), ringTrack: $("ring-track"), wordsPre: $("words-pre"), wordsHour: $("words-hour"), wordsSuf: $("words-suf"),
       dimmer: $("dimmer-veil"), brightPct: $("brightness-pct"), brightSlider: $("brightness-slider"),
       brightAuto: $("btn-bright-auto"), brightManual: $("btn-bright-manual"),
       btnAlarm: $("btn-alarm"), alarmLbl: $("alarm-btn-label"),
@@ -1214,25 +1221,16 @@
       }
       return "#" + f(0) + f(8) + f(4);
     }
-    // Paleta M3 Expressive: superficies teñidas con el tono + primario + secundario + terciario (+60°)
+    // Paleta M3 Expressive: primario + secundario neutro + terciario (+60° de tono) con sus contenedores
     function applyPalette(h, s) {
       const r = document.documentElement.style, t = h + 60;
       s = Math.max(40, Math.min(92, s));
-      const ns = Math.min(18, Math.max(10, s * 0.2));
       const P = {
-        "bg": hslHex(h, ns, 7),
-        "surface": hslHex(h, ns, 10),
-        "surface-container-lowest": hslHex(h, ns, 5),
-        "surface-container-low": hslHex(h, ns, 10),
-        "surface-container": hslHex(h, ns, 13),
-        "surface-container-high": hslHex(h, ns + 2, 18),
-        "surface-container-highest": hslHex(h, ns + 3, 23),
-        "outline-variant": hslHex(h, ns, 29),
         "primary": hslHex(h, s, 81), "on-primary": hslHex(h, Math.min(s, 90), 20),
         "primary-container": hslHex(h, s * 0.85, 31), "on-primary-container": hslHex(h, 90, 91),
-        "secondary-container": hslHex(h, 24, 26), "on-secondary-container": hslHex(h, 72, 91),
-        "tertiary": hslHex(t, Math.max(48, s * 0.72), 80), "on-tertiary": hslHex(t, 52, 20),
-        "tertiary-container": hslHex(t, Math.max(32, s * 0.52), 29), "on-tertiary-container": hslHex(t, 78, 91)
+        "secondary-container": hslHex(h, 20, 26), "on-secondary-container": hslHex(h, 70, 91),
+        "tertiary": hslHex(t, Math.max(45, s * 0.7), 80), "on-tertiary": hslHex(t, 50, 20),
+        "tertiary-container": hslHex(t, Math.max(30, s * 0.5), 29), "on-tertiary-container": hslHex(t, 75, 91)
       };
       for (const k in P) r.setProperty("--md-" + k, P[k]);
     }
@@ -1758,6 +1756,35 @@
       el.clockView.style.setProperty("--sy", SHIFTS[step][1] + "px");
     }
 
+    // Dibuja el arco ondulado activo y el riel gris SOLO en la parte restante (con separación M3E, sin superponerse)
+    function setWavyRing(progEl, trackEl, C, frac, gap, snap) {
+      frac = Math.max(0, Math.min(1, frac));
+      if (snap) { progEl.style.transition = "none"; trackEl.style.transition = "none"; }
+      if (frac <= 0.001) {
+        progEl.style.opacity = "0";
+        progEl.style.strokeDashoffset = C.toFixed(1);
+        trackEl.style.opacity = "1";
+        trackEl.style.strokeDasharray = C.toFixed(1) + " " + C.toFixed(1);
+        trackEl.style.strokeDashoffset = "0";
+      } else if (frac >= 0.999) {
+        progEl.style.opacity = "1";
+        progEl.style.strokeDashoffset = "0";
+        trackEl.style.opacity = "0";
+      } else {
+        const L = frac * C, rem = C - L - gap * 2;
+        progEl.style.opacity = "1";
+        progEl.style.strokeDashoffset = (C - L).toFixed(1);
+        if (rem > 2) {
+          trackEl.style.opacity = "1";
+          trackEl.style.strokeDasharray = rem.toFixed(1) + " " + C.toFixed(1);
+          trackEl.style.strokeDashoffset = (-(L + gap)).toFixed(1);
+        } else {
+          trackEl.style.opacity = "0";
+        }
+      }
+      if (snap) { void progEl.getBoundingClientRect(); progEl.style.transition = ""; trackEl.style.transition = ""; }
+    }
+
     function updateClockAndNight() {
       const now = getArgentinaNow();
       const hNum = now.getHours(), mNum = now.getMinutes(), sNum = now.getSeconds();
@@ -1765,15 +1792,9 @@
 
       // Ring de segundos (barato, solo si esa carátula está visible)
       if (clockFaceIndex === 6 && sNum !== lastRingSec) {
+        const snap = lastRingSec === -1 || sNum === 0;
         lastRingSec = sNum;
-        if (sNum === 0) {
-          el.ringProg.style.transition = "none";
-          el.ringProg.style.strokeDashoffset = RING_C.toFixed(1);
-          void el.ringProg.getBoundingClientRect();
-          el.ringProg.style.transition = "";
-        } else {
-          el.ringProg.style.strokeDashoffset = (RING_C * (1 - sNum / 60)).toFixed(1);
-        }
+        setWavyRing(el.ringProg, el.ringTrack, RING_C, sNum / 60, 16, snap);
       }
 
       if (timeStr !== lastMinuteKey) {
@@ -2435,7 +2456,7 @@
         ? "Sesión " + ((pomoDone % 4) + 1) + " de 4"
         : (pomoPhase === "long" ? "¡4 ciclos completos! Descansá" : "Pausa corta antes del próximo bloque"));
       const prog = total > 0 ? Math.max(0, Math.min(1, pomoRemaining / total)) : 0;
-      $("pomo-ring-prog").style.strokeDashoffset = (POMO_RING_C * (1 - prog)).toFixed(1);
+      setWavyRing($("pomo-ring-prog"), $("pomo-ring-track"), POMO_RING_C, prog, 20, false);
 
       const toggleBtn = $("btn-pomo-toggle");
       setText(toggleBtn, pomoRunning ? "Pausar" : (pomoRemaining < total ? "Continuar" : "Iniciar"));
