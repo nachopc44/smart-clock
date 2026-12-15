@@ -535,28 +535,14 @@
     .action-btn.pomo-active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
     .action-btn.pomo-active.pomo-break { background: var(--md-green-container); color: var(--md-on-green-container); }
 
-    #top-pills {
+    #pomo-pill {
       position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 35;
-      display: flex; align-items: center; gap: 10px; pointer-events: none;
-    }
-    #pomo-pill, #wa-pill {
-      display: none; align-items: center; gap: 9px; padding: 6px 16px; border-radius: 999px;
+      display: none; align-items: center; gap: 10px; padding: 6px 18px; border-radius: 999px;
       background: var(--md-surface-container-high); border: 1px solid rgba(255,255,255,0.08);
       color: var(--md-on-surface); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.4); cursor: pointer; pointer-events: auto;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4); cursor: pointer;
     }
-    #pomo-pill.show, #wa-pill.show { display: flex; }
-    #wa-pill { border-color: rgba(74, 222, 128, 0.35); }
-    #wa-pill.unread { background: #14532d; color: #dcfce7; border-color: rgba(74, 222, 128, 0.7); }
-    #wa-pill svg { width: 20px; height: 20px; fill: #4ade80; flex-shrink: 0; }
-    .wa-list { display: flex; flex-direction: column; gap: 8px; max-height: 270px; overflow-y: auto; scrollbar-width: none; }
-    .wa-list::-webkit-scrollbar { display: none; }
-    .wa-item { background: var(--md-surface-container-high); border-radius: 20px; padding: 12px 18px; }
-    .wa-item.unread { border-left: 4px solid #4ade80; }
-    .wa-item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .wa-item-sender { font-size: 18px; font-weight: 700; color: var(--md-on-surface); }
-    .wa-item-time { font-size: 14px; font-weight: 600; color: var(--md-on-surface-variant); font-variant-numeric: tabular-nums; flex-shrink: 0; }
-    .wa-item-msg { font-size: 16px; color: var(--md-on-surface-variant); margin-top: 4px; line-height: 1.3; word-break: break-word; }
+    #pomo-pill.show { display: flex; }
     .pomo-pill-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--md-primary); }
     #pomo-pill.is-break .pomo-pill-dot { background: #a6d3a0; }
 
@@ -936,27 +922,10 @@
 
     <div id="health"></div>
 
-    <!-- PÍLDORAS FLOTANTES (POMODORO + WHATSAPP) -->
-    <div id="top-pills">
-      <div id="pomo-pill" role="button" aria-label="Abrir Pomodoro">
-        <span class="pomo-pill-dot"></span>
-        <span id="pomo-pill-time">25:00</span>
-      </div>
-      <div id="wa-pill" role="button" aria-label="Ver mensajes de WhatsApp">
-        <svg viewBox="0 0 24 24"><path d="M16.75 13.96c.27.13.44.2.5.32.06.11.06.67-.16 1.32-.22.65-1.27 1.24-1.77 1.32-.45.07-1.02.1-1.64-.1-.38-.12-.86-.28-1.48-.55-2.61-1.13-4.31-3.75-4.44-3.92-.13-.17-1.06-1.41-1.06-2.69 0-1.28.67-1.91.91-2.17.24-.26.52-.32.69-.32.17 0 .35 0 .5.01.16.01.38-.06.59.45.22.52.74 1.81.81 1.94.06.13.1.29.02.46-.08.17-.12.28-.24.43-.12.15-.25.33-.36.44-.12.12-.24.25-.1.49.13.24.6.99 1.29 1.6.89.79 1.63 1.04 1.86 1.15.23.11.37.09.5-.06.13-.15.58-.67.73-.9.16-.23.31-.19.52-.11.21.08 1.34.63 1.57.75.23.11.38.17.44.27zM12 2a10 10 0 0 0-8.66 15L2 22l5.14-1.35A10 10 0 1 0 12 2zm0 18.18a8.15 8.15 0 0 1-4.15-1.13l-.3-.18-3.05.8.81-2.97-.19-.31A8.18 8.18 0 1 1 12 20.18z"/></svg>
-        <span id="wa-pill-count">0</span>
-      </div>
-    </div>
-
-    <!-- BOTTOM SHEET HISTORIAL WHATSAPP -->
-    <div id="wa-backdrop" class="sheet-backdrop"></div>
-    <div id="wa-drawer" class="sheet-drawer">
-      <div class="drawer-handle"></div>
-      <div class="drawer-header">
-        <div class="drawer-title-group"><span class="drawer-title">Mensajes</span></div>
-        <button id="btn-wa-clear" class="pill-btn danger" style="margin-right:0">Limpiar todo</button>
-      </div>
-      <div id="wa-list" class="wa-list"></div>
+    <!-- PÍLDORA FLOTANTE POMODORO -->
+    <div id="pomo-pill" role="button" aria-label="Abrir Pomodoro">
+      <span class="pomo-pill-dot"></span>
+      <span id="pomo-pill-time">25:00</span>
     </div>
 
     <!-- OVERLAY POMODORO -->
@@ -1587,18 +1556,17 @@
 
     function handleGestureEnd(endX, endY) {
       if (pomoOpen) return;
-      if (touchTarget && (touchTarget.id === "brightness-slider" || touchTarget.closest("#progress-bar") || touchTarget.closest("#vol-hud") || touchTarget.closest("#wa-list"))) return;
+      if (touchTarget && (touchTarget.id === "brightness-slider" || touchTarget.closest("#progress-bar") || touchTarget.closest("#vol-hud"))) return;
       const dx = endX - touchStartX, dy = endY - touchStartY;
       if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.25) {
-        if (dy < 0 && !drawerOpen && !alarmDrawerOpen && !waDrawerOpen) {
+        if (dy < 0 && !drawerOpen && !alarmDrawerOpen) {
           if (currentScreen === 0 && lyricsOnlyMode && touchStartY < window.innerHeight * 0.72) return;
           setDrawerOpen(true); return;
         }
         if (dy > 0 && drawerOpen) { setDrawerOpen(false); return; }
         if (dy > 0 && alarmDrawerOpen) { setAlarmDrawerOpen(false); return; }
-        if (dy > 0 && waDrawerOpen) { setWaDrawerOpen(false); return; }
       }
-      if (!drawerOpen && !alarmDrawerOpen && !waDrawerOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (!drawerOpen && !alarmDrawerOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (dx > 0) goToScreen(currentScreen - 1); else goToScreen(currentScreen + 1);
       }
     }
@@ -1682,7 +1650,7 @@
 
       // Pantalla de info: vuelve sola al reloj tras un rato sin tocar
       if (currentScreen === 2) {
-        if (drawerOpen || alarmDrawerOpen || waDrawerOpen || pomoOpen) lastActivity = Date.now();
+        if (drawerOpen || alarmDrawerOpen || pomoOpen) lastActivity = Date.now();
         else if (Date.now() - lastActivity >= INFO_IDLE_TIMEOUT_MS) { goToScreen(1); return; }
       }
 
@@ -2109,63 +2077,11 @@
       })();
     }
 
-    // ================= NOTIFICACIONES WHATSAPP (NTFY + HISTORIAL) =================
-    const WA_MAX_HISTORY = 20;
-    let waDrawerOpen = false;
-    let waHistory = [];
-    try {
-      const savedWa = JSON.parse(localStorage.getItem("sc_wa_history") || "[]");
-      if (Array.isArray(savedWa)) waHistory = savedWa.slice(0, WA_MAX_HISTORY);
-    } catch (e) {}
-
-    function saveWaHistory() {
-      try { localStorage.setItem("sc_wa_history", JSON.stringify(waHistory)); } catch (e) {}
-    }
-    function renderWaUI() {
-      const pill = $("wa-pill"), unreadCount = waHistory.filter(function (x) { return x.unread; }).length;
-      pill.classList.toggle("show", waHistory.length > 0);
-      pill.classList.toggle("unread", unreadCount > 0);
-      setText($("wa-pill-count"), String(unreadCount > 0 ? unreadCount : waHistory.length));
-
-      const list = $("wa-list");
-      list.innerHTML = "";
-      if (!waHistory.length) {
-        list.innerHTML = '<div class="alarm-empty">No hay mensajes guardados.</div>';
-        return;
-      }
-      waHistory.forEach(function (item) {
-        const row = document.createElement("div");
-        row.className = "wa-item" + (item.unread ? " unread" : "");
-        const top = document.createElement("div"); top.className = "wa-item-top";
-        const s = document.createElement("div"); s.className = "wa-item-sender"; s.textContent = item.sender;
-        const t = document.createElement("div"); t.className = "wa-item-time"; t.textContent = item.time;
-        const m = document.createElement("div"); m.className = "wa-item-msg"; m.textContent = item.msg;
-        top.appendChild(s); top.appendChild(t);
-        row.appendChild(top); row.appendChild(m);
-        list.appendChild(row);
-      });
-    }
-    function setWaDrawerOpen(open) {
-      waDrawerOpen = open;
-      $("wa-drawer").classList.toggle("open", open);
-      $("wa-backdrop").classList.toggle("open", open);
-      if (open) {
-        renderWaUI();
-        let changed = false;
-        waHistory.forEach(function (x) { if (x.unread) { x.unread = false; changed = true; } });
-        if (changed) { saveWaHistory(); setTimeout(renderWaUI, 400); }
-      }
-    }
+    // ================= NOTIFICACIONES WHATSAPP (NTFY) =================
+    localStorage.removeItem("sc_wa_history");
     function showWaToast(sender, msg) {
-      const s = sender || "WhatsApp", m = msg || "";
-      const now = getArgentinaNow();
-      waHistory.unshift({ sender: s, msg: m, time: pad2(now.getHours()) + ":" + pad2(now.getMinutes()), unread: !waDrawerOpen });
-      if (waHistory.length > WA_MAX_HISTORY) waHistory.length = WA_MAX_HISTORY;
-      saveWaHistory();
-      renderWaUI();
-
-      setText($("wa-sender"), s);
-      setText($("wa-msg"), m);
+      setText($("wa-sender"), sender || "WhatsApp");
+      setText($("wa-msg"), msg || "");
       const toast = $("wa-toast");
       toast.classList.remove("show"); void toast.offsetWidth;
       toast.classList.add("show");
@@ -2181,14 +2097,7 @@
     }
     $("wa-toast").addEventListener("click", function () {
       this.classList.remove("show"); clearTimeout(waToastTimer);
-      if (waHistory.length && waHistory[0].unread) { waHistory[0].unread = false; saveWaHistory(); renderWaUI(); }
     });
-    $("wa-pill").addEventListener("click", function () { setWaDrawerOpen(true); });
-    $("wa-backdrop").addEventListener("click", function () { setWaDrawerOpen(false); });
-    $("btn-wa-clear").addEventListener("click", function () {
-      waHistory = []; saveWaHistory(); renderWaUI(); setWaDrawerOpen(false);
-    });
-    renderWaUI();
 
     let ntfySource = null, lastNtfyId = "";
     function initNtfyListener() {
