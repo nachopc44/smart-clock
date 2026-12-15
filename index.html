@@ -189,6 +189,10 @@
     #clock-view[data-face="5"] .cf-words { display: flex; }
     #clock-view[data-face="6"] .cf-ring { display: flex; }
     #clock-view[data-face="7"] .cf-date { display: flex; }
+    #clock-view[data-face="8"] .cf-weather { display: flex; }
+    #clock-view[data-face="9"] .cf-split { display: flex; }
+    #clock-view[data-face="10"] .cf-dayprog { display: flex; }
+    #clock-view[data-face="11"] .cf-pills { display: grid; }
 
     #face-label {
       position: absolute; top: 16px; left: 50%; transform: translate(-50%, -24px) scale(0.9);
@@ -202,12 +206,12 @@
 
     /* 0. Pixel Apilado: numerales gigantes + cookie de 9 lóbulos */
     .cf-pixel { gap: 60px; }
-    .cf-pixel-time { display: flex; flex-direction: column; align-items: center; line-height: 0.84; font-variant-numeric: tabular-nums; }
-    .cf-pixel-h { font-size: 204px; font-weight: 900; color: var(--md-primary); letter-spacing: -8px; }
-    .cf-pixel-m { font-size: 204px; font-weight: 900; color: var(--md-on-surface); letter-spacing: -8px; }
+    .cf-pixel-time { display: flex; flex-direction: column; align-items: center; line-height: 0.84; font-variant-numeric: tabular-nums; --wdth: 112; --rond: 100; }
+    .cf-pixel-h { font-size: 204px; font-weight: 900; color: var(--md-primary); letter-spacing: -8px; padding-right: 8px; }
+    .cf-pixel-m { font-size: 204px; font-weight: 900; color: var(--md-on-surface); letter-spacing: -8px; padding-right: 8px; }
     .cf-pixel-badge { position: relative; width: 224px; height: 224px; display: flex; align-items: center; justify-content: center; }
     .cf-pixel-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--md-tertiary-container); }
-    .cf-pixel-temp { position: relative; font-size: 68px; font-weight: 800; color: var(--md-on-tertiary-container); font-variant-numeric: tabular-nums; }
+    .cf-pixel-temp { position: relative; font-size: 68px; font-weight: 800; color: var(--md-on-tertiary-container); font-variant-numeric: tabular-nums; --rond: 100; }
 
     /* 1. Bloques: dos contenedores conectados (radio exterior grande, interior chico) */
     .cf-flip { flex-direction: column; }
@@ -215,8 +219,8 @@
     .cf-flip-card {
       width: 300px; height: 262px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 200px; font-weight: 800; letter-spacing: -8px;
-      font-variant-numeric: tabular-nums;
+      font-size: 200px; font-weight: 850; letter-spacing: -8px; padding-right: 8px;
+      font-variant-numeric: tabular-nums; --wdth: 108; --rond: 95;
     }
     .cf-flip-h { background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 110px 28px 28px 110px; }
     .cf-flip-m { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border-radius: 28px 110px 110px 28px; }
@@ -247,9 +251,9 @@
     body.night-mode .cf-contrast-glow { display: none; }
     @keyframes glow-breathe { from { opacity: 0.08; } to { opacity: 0.2; } }
     .cf-contrast-time { position: relative; display: flex; align-items: center; font-size: 224px; line-height: 0.92; font-variant-numeric: tabular-nums; }
-    .cf-contrast-h { --wdth: 135; font-weight: 900; color: var(--md-primary); letter-spacing: -8px; padding-right: 4px; }
-    .cf-contrast-c { font-weight: 200; color: var(--md-tertiary); margin: 0 4px; padding-bottom: 20px; animation: colon-pulse 2s ease-in-out infinite; }
-    .cf-contrast-m { --wdth: 62; font-weight: 200; color: var(--md-on-surface); letter-spacing: -4px; padding-right: 6px; }
+    .cf-contrast-h { --wdth: 135; font-weight: 900; color: var(--md-primary); letter-spacing: -6px; padding-right: 6px; }
+    .cf-contrast-c { font-weight: 200; color: var(--md-tertiary); margin: 0 6px; padding-bottom: 20px; animation: colon-pulse 2s ease-in-out infinite; }
+    .cf-contrast-m { --wdth: 62; font-weight: 200; color: var(--md-on-surface); letter-spacing: -6px; padding-right: 6px; }
     @keyframes colon-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .cf-contrast-temp {
       position: absolute; top: calc(50% + 114px); left: 50%; transform: translateX(-50%);
@@ -257,23 +261,23 @@
       color: var(--md-on-tertiary-container); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums;
     }
 
-    /* 4. Editorial: bloque "hoja" (dos esquinas opuestas redondeadas) */
+    /* 4. Editorial: display condensado + bloque "hoja" */
     .cf-editorial { justify-content: space-between; padding: 0 10px; gap: 28px; }
     .cf-editorial-time {
-      font-size: 182px; font-weight: 800; letter-spacing: -8px; line-height: 0.92;
-      color: var(--md-on-surface); font-variant-numeric: tabular-nums;
+      font-size: 202px; font-weight: 900; letter-spacing: -6px; line-height: 0.9;
+      color: var(--md-on-surface); font-variant-numeric: tabular-nums; --wdth: 78; --rond: 35;
     }
     .cf-editorial-block {
       width: 214px; height: 300px; border-radius: 112px 32px 112px 32px; background: var(--md-primary);
       color: var(--md-on-primary); display: flex; align-items: center; justify-content: center;
-      font-size: 88px; font-weight: 900; font-variant-numeric: tabular-nums; flex-shrink: 0;
+      font-size: 88px; font-weight: 900; font-variant-numeric: tabular-nums; flex-shrink: 0; --rond: 100;
     }
 
     /* 5. Palabras (hora en español) */
     .cf-words { justify-content: space-between; padding: 0 12px; gap: 24px; }
     .cf-words-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 1; }
     .cf-words-pre { font-size: 54px; font-weight: 300; color: var(--md-on-surface-variant); line-height: 1.1; }
-    .cf-words-hour { font-size: 140px; font-weight: 850; color: var(--md-primary); line-height: 1.02; letter-spacing: -4px; }
+    .cf-words-hour { font-size: 140px; font-weight: 900; color: var(--md-primary); line-height: 1.02; letter-spacing: -4px; --wdth: 108; --rond: 100; }
     .cf-words-suf { font-size: 62px; font-weight: 600; color: var(--md-tertiary); line-height: 1.1; }
     .cf-words-card {
       width: 204px; height: 230px; border-radius: 102px 30px 102px 30px; background: var(--md-tertiary-container);
@@ -307,6 +311,66 @@
     .cf-date-pills { display: flex; gap: 8px; margin-top: 22px; }
     .cf-date-pill { padding: 10px 28px; border-radius: 28px 10px 10px 28px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .cf-date-pill.alt { border-radius: 10px 28px 28px 10px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+
+    /* 8. Clima Vivo: hora grande + tarjeta arco invertido con SVG del clima */
+    .cf-weather { justify-content: space-between; gap: 28px; padding: 0 6px; }
+    .cf-wx-left { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 1; }
+    .cf-wx-time { font-size: 162px; font-weight: 900; line-height: 0.92; letter-spacing: -6px; color: var(--md-on-surface); font-variant-numeric: tabular-nums; --wdth: 88; --rond: 100; }
+    .cf-wx-date { margin-top: 18px; padding: 8px 22px; border-radius: 999px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-size: 22px; font-weight: 700; --rond: 90; }
+    .cf-wx-card {
+      width: 244px; height: 336px; flex-shrink: 0; border-radius: 56px 56px 122px 122px;
+      background: var(--md-primary-container); color: var(--md-on-primary-container);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px 16px 26px 16px;
+    }
+    .cf-wx-icon { width: 114px; height: 114px; flex-shrink: 0; }
+    .cf-wx-icon svg { display: block; width: 100%; height: 100%; }
+    .cf-wx-temp { font-size: 74px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; --rond: 100; }
+    .cf-wx-cond { font-size: 18px; font-weight: 700; opacity: 0.85; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 9. Bicolor: poster partido asimétrico estilo M3 Expressive */
+    .cf-split { width: 100%; height: 382px; gap: 10px; align-items: stretch; }
+    .cf-split-h {
+      flex: 1.15; border-radius: 54px 18px 18px 54px; background: var(--md-primary); color: var(--md-on-primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 220px; font-weight: 900; letter-spacing: -8px; padding-right: 8px; font-variant-numeric: tabular-nums; --wdth: 112; --rond: 100;
+    }
+    .cf-split-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .cf-split-m {
+      flex: 1.65; border-radius: 18px 54px 18px 18px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 162px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; font-variant-numeric: tabular-nums; --wdth: 108; --rond: 100;
+    }
+    .cf-split-bar {
+      flex: 0.72; border-radius: 18px 18px 54px 18px; background: var(--md-secondary-container); color: var(--md-on-secondary-container);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
+      font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; --rond: 100;
+    }
+    .cf-split-date { display: flex; gap: 8px; text-transform: uppercase; }
+
+    /* 10. Jornada: hora gigante + progreso del día M3 Expressive */
+    .cf-dayprog { flex-direction: column; gap: 22px; width: 100%; }
+    .cf-dayprog-time { display: flex; align-items: center; font-size: 204px; font-weight: 900; line-height: 0.9; font-variant-numeric: tabular-nums; --wdth: 96; --rond: 100; }
+    .cf-dayprog-h { color: var(--md-primary); letter-spacing: -6px; padding-right: 6px; }
+    .cf-dayprog-c { color: var(--md-tertiary); margin: 0 6px; padding-bottom: 18px; font-weight: 400; }
+    .cf-dayprog-m { color: var(--md-on-surface); letter-spacing: -6px; padding-right: 6px; }
+    .cf-dayprog-bar { width: 620px; height: 32px; display: flex; align-items: center; }
+    .cf-dayprog-fill { height: 22px; width: 50%; min-width: 14px; border-radius: 999px; background: var(--md-primary); transition: width 0.6s var(--ease-ds); }
+    .cf-dayprog-thumb { width: 6px; height: 32px; border-radius: 999px; background: var(--md-tertiary); margin: 0 7px; flex-shrink: 0; }
+    .cf-dayprog-rem { flex: 1; height: 22px; border-radius: 999px; background: var(--md-surface-container-highest); min-width: 10px; }
+    .cf-dayprog-meta { width: 620px; display: flex; justify-content: space-between; align-items: center; }
+    .cf-dayprog-info { font-size: 22px; font-weight: 700; color: var(--md-on-surface-variant); display: flex; align-items: center; gap: 10px; }
+    .cf-dayprog-pct { padding: 6px 20px; border-radius: 999px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; --rond: 100; }
+
+    /* 11. Píldoras: bento 2x2 de cápsulas M3 Expressive */
+    .cf-pills { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; width: 100%; height: 376px; }
+    .cf-pill-cell { display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+    .cf-pill-h { border-radius: 96px 26px 26px 96px; background: var(--md-primary); color: var(--md-on-primary); font-size: 148px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; --wdth: 118; --rond: 100; }
+    .cf-pill-wx { border-radius: 26px 96px 96px 26px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); gap: 14px; }
+    .cf-pill-wx-icon { width: 78px; height: 78px; flex-shrink: 0; }
+    .cf-pill-wx-icon svg { display: block; width: 100%; height: 100%; }
+    .cf-pill-wx-temp { font-size: 74px; font-weight: 900; --rond: 100; }
+    .cf-pill-dt { border-radius: 96px 26px 26px 96px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); gap: 14px; font-size: 56px; font-weight: 900; text-transform: uppercase; --rond: 100; }
+    .cf-pill-m { border-radius: 26px 96px 96px 26px; background: var(--md-surface-container-highest); color: var(--md-primary); font-size: 148px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; --wdth: 118; --rond: 100; }
 
     /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY ================= */
     #music-view { justify-content: center; padding: 18px 24px 30px 24px; }
@@ -851,7 +915,8 @@
               <g fill="var(--md-on-secondary-container)" opacity="0.8"><circle cx="100" cy="29" r="4.4"/><circle cx="135.5" cy="38.51" r="2.4"/><circle cx="161.49" cy="64.5" r="2.4"/><circle cx="171" cy="100" r="4.4"/><circle cx="161.49" cy="135.5" r="2.4"/><circle cx="135.5" cy="161.49" r="2.4"/><circle cx="100" cy="171" r="4.4"/><circle cx="64.5" cy="161.49" r="2.4"/><circle cx="38.51" cy="135.5" r="2.4"/><circle cx="29" cy="100" r="4.4"/><circle cx="38.51" cy="64.5" r="2.4"/><circle cx="64.5" cy="38.51" r="2.4"/></g>
               <line id="analog-hour" x1="100" y1="100" x2="100" y2="52" stroke="var(--md-primary)" stroke-width="13" stroke-linecap="round"/>
               <line id="analog-min" x1="100" y1="100" x2="100" y2="30" stroke="var(--md-on-surface)" stroke-width="8" stroke-linecap="round"/>
-              <circle cx="100" cy="100" r="10" fill="var(--md-tertiary)"/>
+              <line id="analog-sec" x1="100" y1="114" x2="100" y2="26" stroke="var(--md-tertiary)" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="9" fill="var(--md-tertiary)"/>
             </svg>
           </div>
           <div class="cf-analog-temp-card">
@@ -917,6 +982,63 @@
               <div class="cf-date-pill alt js-date-year">----</div>
             </div>
           </div>
+        </div>
+
+        <!-- 8 Clima Vivo -->
+        <div class="clock-face cf-weather">
+          <div class="cf-wx-left">
+            <div class="cf-wx-time js-clock-full">00:00</div>
+            <div class="cf-wx-date js-date-long">Cargando fecha...</div>
+          </div>
+          <div class="cf-wx-card">
+            <div class="cf-wx-icon js-wx-icon"></div>
+            <div class="cf-wx-temp opt-temp js-clock-temp">--</div>
+            <div class="cf-wx-cond js-wx-text">Corrientes</div>
+          </div>
+        </div>
+
+        <!-- 9 Bicolor -->
+        <div class="clock-face cf-split">
+          <div class="cf-split-h js-clock-h">00</div>
+          <div class="cf-split-col">
+            <div class="cf-split-m js-clock-m">00</div>
+            <div class="cf-split-bar">
+              <div class="cf-split-date"><span class="js-date-wd">---</span><span class="js-date-day">--</span></div>
+              <div class="opt-temp js-clock-temp">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10 Jornada -->
+        <div class="clock-face cf-dayprog">
+          <div class="cf-dayprog-time">
+            <span class="cf-dayprog-h js-clock-h">00</span>
+            <span class="cf-dayprog-c">:</span>
+            <span class="cf-dayprog-m js-clock-m">00</span>
+          </div>
+          <div class="cf-dayprog-bar">
+            <div id="dayprog-fill" class="cf-dayprog-fill"></div>
+            <div class="cf-dayprog-thumb"></div>
+            <div class="cf-dayprog-rem"></div>
+          </div>
+          <div class="cf-dayprog-meta">
+            <div class="cf-dayprog-info"><span class="js-date-long">Cargando...</span><span>·</span><span class="opt-temp js-clock-temp">--</span></div>
+            <div id="dayprog-pct" class="cf-dayprog-pct">0% del día</div>
+          </div>
+        </div>
+
+        <!-- 11 Píldoras -->
+        <div class="clock-face cf-pills">
+          <div class="cf-pill-cell cf-pill-h js-clock-h">00</div>
+          <div class="cf-pill-cell cf-pill-wx">
+            <div class="cf-pill-wx-icon js-wx-icon"></div>
+            <div class="cf-pill-wx-temp opt-temp js-clock-temp">--</div>
+          </div>
+          <div class="cf-pill-cell cf-pill-dt">
+            <span class="js-date-wd">---</span>
+            <span class="js-date-day">--</span>
+          </div>
+          <div class="cf-pill-cell cf-pill-m js-clock-m">00</div>
         </div>
 
         <div id="face-label"></div>
@@ -1141,8 +1263,8 @@
     ["pointerdown", "touchstart", "mousedown", "keydown"].forEach(function (evt) {
       document.addEventListener(evt, function () { lastActivity = Date.now(); }, { passive: true });
     });
-    const FACE_COUNT = 8;
-    const FACE_NAMES = ["Pixel", "Bloques", "Analógico", "Contraste", "Editorial", "Palabras", "Anillo", "Fecha"];
+    const FACE_COUNT = 12;
+    const FACE_NAMES = ["Pixel", "Bloques", "Analógico", "Contraste", "Editorial", "Palabras", "Anillo", "Fecha", "Clima", "Bicolor", "Jornada", "Píldoras"];
 
     const ACCENT_THEMES = [ // tono (0-360) y saturación base; el resto de la paleta se deriva (applyPalette)
       { h: 217, s: 90 }, { h: 262, s: 90 }, { h: 112, s: 42 }, { h: 24, s: 95 }, { h: 340, s: 90 }
@@ -1156,8 +1278,9 @@
 
     const el = {
       carousel: $("carousel"), clockView: $("clock-view"), faceLabel: $("face-label"),
-      musicClock: $("music-clock"), analogHour: $("analog-hour"), analogMin: $("analog-min"),
-      ringProg: $("ring-prog"), ringTrack: $("ring-track"), wordsPre: $("words-pre"), wordsHour: $("words-hour"), wordsSuf: $("words-suf"),
+      musicClock: $("music-clock"), analogHour: $("analog-hour"), analogMin: $("analog-min"), analogSec: $("analog-sec"),
+      ringProg: $("ring-prog"), ringTrack: $("ring-track"), dayprogFill: $("dayprog-fill"), dayprogPct: $("dayprog-pct"),
+      wordsPre: $("words-pre"), wordsHour: $("words-hour"), wordsSuf: $("words-suf"),
       dimmer: $("dimmer-veil"), brightPct: $("brightness-pct"), brightSlider: $("brightness-slider"),
       brightAuto: $("btn-bright-auto"), brightManual: $("btn-bright-manual"),
       btnAlarm: $("btn-alarm"), alarmLbl: $("alarm-btn-label"),
@@ -1790,7 +1913,10 @@
       const hNum = now.getHours(), mNum = now.getMinutes(), sNum = now.getSeconds();
       const hStr = pad2(hNum), mStr = pad2(mNum), timeStr = hStr + ":" + mStr;
 
-      // Ring de segundos (barato, solo si esa carátula está visible)
+      // Segundero analógico y ring de segundos (solo si la carátula correspondiente está visible)
+      if (clockFaceIndex === 2 && el.analogSec) {
+        el.analogSec.setAttribute("transform", "rotate(" + (sNum * 6) + " 100 100)");
+      }
       if (clockFaceIndex === 6 && sNum !== lastRingSec) {
         const snap = lastRingSec === -1 || sNum === 0;
         lastRingSec = sNum;
@@ -1803,6 +1929,9 @@
         setText(el.musicClock, timeStr);
         el.analogHour.setAttribute("transform", "rotate(" + (((hNum % 12) + mNum / 60) * 30) + " 100 100)");
         el.analogMin.setAttribute("transform", "rotate(" + (mNum * 6) + " 100 100)");
+        const dayPct = Math.round(((hNum * 60 + mNum) / 1440) * 100);
+        if (el.dayprogFill) el.dayprogFill.style.width = dayPct + "%";
+        setText(el.dayprogPct, dayPct + "% del día");
         const w = computeWords(hNum, mNum);
         setText(el.wordsPre, w.pre); setText(el.wordsHour, w.hour); setText(el.wordsSuf, w.suf);
         updateBurnInShift(now); updateAlarmButton(now);
@@ -1848,7 +1977,9 @@
 
     function renderWeekCalendar(date) {
       const year = date.getFullYear(), month = date.getMonth(), today = date.getDate();
-      setText($("cal-date-label"), DAYS[date.getDay()] + ", " + today + " de " + MONTHS[month]);
+      const longDate = DAYS[date.getDay()] + ", " + today + " de " + MONTHS[month];
+      setText($("cal-date-label"), longDate);
+      setAll(document.querySelectorAll(".js-date-long"), longDate);
       setText($("cal-year"), String(year));
       setAll(document.querySelectorAll(".js-date-wd"), DAYS[date.getDay()].slice(0, 3));
       setAll(document.querySelectorAll(".js-date-day"), String(today));
@@ -1935,6 +2066,7 @@
       if (!WX_ICONS[key] || box._key === key) return;
       box._key = key;
       box.innerHTML = wxSvgHtml(key);
+      document.querySelectorAll(".js-wx-icon").forEach(function (el) { el.innerHTML = wxSvgHtml(key); });
     }
     function weatherInfoFromCode(code, isDay) {
       if (code === 0) return { icon: isDay ? "clear-day" : "clear-night", text: "Despejado" };
@@ -1974,6 +2106,7 @@
         setWeatherIcon(info.icon);
         setText($("weather-temp"), tempNum + "°");
         setText($("weather-desc"), info.text + " · Corrientes");
+        setAll(document.querySelectorAll(".js-wx-text"), info.text);
         setText($("weather-feels"), String(Math.round(cur.apparent_temperature)));
         setText($("weather-hum"), Math.round(cur.relative_humidity_2m) + "%");
         setText($("weather-rain"), Math.round(rainProb) + "%");
