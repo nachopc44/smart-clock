@@ -1455,19 +1455,19 @@
     const FACE_COUNT = 13;
     const FACE_NAMES = ["Pixel", "Bloques", "Analógico", "Contraste", "Editorial", "Palabras", "Anillo", "Fecha", "Clima", "Bicolor", "Jornada", "Píldoras", "Dynamic Digits"];
 
-    const ACCENT_THEMES = [ // 12 paletas M3 Expressive curadas (primario + terciario a medida + luminosidad calibrada)
-      { name: "Azul Pixel", h: 217, s: 88, th: 277, ts: 68, pl: 82, tl: 81 },
-      { name: "Lavanda",    h: 262, s: 88, th: 336, ts: 74, pl: 83, tl: 82 },
-      { name: "Salvia",     h: 122, s: 54, th: 44,  ts: 64, pl: 78, tl: 78 },
-      { name: "Durazno",    h: 24,  s: 92, th: 344, ts: 72, pl: 78, tl: 81 },
-      { name: "Rosa",       h: 340, s: 88, th: 28,  ts: 86, pl: 82, tl: 80 },
-      { name: "Cian Wear",  h: 192, s: 88, th: 228, ts: 82, pl: 76, tl: 82 },
-      { name: "Lima Volt",  h: 76,  s: 88, th: 162, ts: 68, pl: 74, tl: 75 },
-      { name: "Miel",       h: 43,  s: 94, th: 16,  ts: 86, pl: 74, tl: 78 },
-      { name: "Atardecer",  h: 8,   s: 90, th: 274, ts: 74, pl: 79, tl: 81 },
-      { name: "Océano",     h: 171, s: 64, th: 40,  ts: 72, pl: 73, tl: 78 },
-      { name: "Monocromo",  h: 220, s: 6,  th: 220, ts: 4,  pl: 90, tl: 74, mono: true },
-      { name: "Cyber",      h: 312, s: 92, th: 190, ts: 90, pl: 80, tl: 76 }
+    const ACCENT_THEMES = [ // 12 paletas M3 Expressive con terciarios análogos (cercanos y vivos, nada opacos)
+      { name: "Azul Pixel", h: 217, s: 90, th: 196, ts: 88, pl: 82, tl: 79 },
+      { name: "Lavanda",    h: 264, s: 90, th: 238, ts: 88, pl: 83, tl: 82 },
+      { name: "Salvia",     h: 132, s: 64, th: 158, ts: 66, pl: 78, tl: 76 },
+      { name: "Durazno",    h: 24,  s: 94, th: 44,  ts: 92, pl: 78, tl: 76 },
+      { name: "Rosa",       h: 342, s: 90, th: 6,   ts: 90, pl: 81, tl: 80 },
+      { name: "Cian Wear",  h: 190, s: 90, th: 212, ts: 90, pl: 76, tl: 80 },
+      { name: "Lima Volt",  h: 78,  s: 90, th: 108, ts: 78, pl: 74, tl: 75 },
+      { name: "Miel",       h: 44,  s: 94, th: 24,  ts: 92, pl: 75, tl: 77 },
+      { name: "Atardecer",  h: 6,   s: 92, th: 340, ts: 90, pl: 79, tl: 80 },
+      { name: "Océano",     h: 172, s: 72, th: 194, ts: 80, pl: 74, tl: 76 },
+      { name: "Monocromo",  h: 220, s: 6,  th: 220, ts: 4,  pl: 92, tl: 80, mono: true },
+      { name: "Cyber",      h: 312, s: 94, th: 280, ts: 90, pl: 80, tl: 81 }
     ];
 
     // ---------- Helpers y caché de DOM ----------
@@ -1549,19 +1549,19 @@
     function applyPalette(h, s, th, ts, pl, tl, mono) {
       const r = document.documentElement.style;
       const night = document.body.classList.contains("night-mode");
-      const t = (th != null) ? th : (h + 60);
+      const t = (th != null) ? th : (h + 26);
       if (mono) {
         const P = {
-          "primary": hslHex(h, s, night ? 70 : (pl || 90)),
+          "primary": hslHex(h, s, night ? 76 : (pl || 92)),
           "on-primary": hslHex(h, s, night ? 12 : 16),
-          "primary-container": hslHex(h, s, night ? 20 : 28),
-          "on-primary-container": hslHex(h, s, night ? 82 : 93),
-          "secondary-container": hslHex(h, s, night ? 17 : 22),
-          "on-secondary-container": hslHex(h, s, night ? 80 : 90),
-          "tertiary": hslHex(t, ts, night ? 56 : (tl || 74)),
+          "primary-container": hslHex(h, s, night ? 23 : 30),
+          "on-primary-container": hslHex(h, s, night ? 86 : 94),
+          "secondary-container": hslHex(h, s, night ? 19 : 23),
+          "on-secondary-container": hslHex(h, s, night ? 84 : 92),
+          "tertiary": hslHex(t, ts, night ? 66 : (tl || 80)),
           "on-tertiary": hslHex(t, ts, night ? 12 : 16),
-          "tertiary-container": hslHex(t, ts, night ? 18 : 25),
-          "on-tertiary-container": hslHex(t, ts, night ? 78 : 88),
+          "tertiary-container": hslHex(t, ts, night ? 22 : 28),
+          "on-tertiary-container": hslHex(t, ts, night ? 84 : 92),
           "bg": "#111214", "surface": "#18191b",
           "surface-container-lowest": "#0c0d0e", "surface-container-low": "#17181a",
           "surface-container": "#1e1f22", "surface-container-high": "#28292d", "surface-container-highest": "#333539",
@@ -1570,21 +1570,21 @@
         for (const k in P) r.setProperty("--md-" + k, P[k]);
         return;
       }
-      s = Math.max(40, Math.min(95, s));
-      const baseTs = (ts != null) ? Math.max(30, Math.min(95, ts)) : Math.max(45, s * 0.7);
-      const sn = night ? s * 0.62 : s;
-      const tsn = night ? baseTs * 0.62 : baseTs;
-      const pLight = night ? Math.round((pl || 81) * 0.78) : (pl || 81);
-      const tLight = night ? Math.round((tl || 80) * 0.77) : (tl || 80);
-      const pcLight = night ? 20 : ((h > 35 && h < 195) ? 25 : 30);
-      const tcLight = night ? 19 : ((t > 35 && t < 195) ? 24 : 28);
+      s = Math.max(45, Math.min(95, s));
+      const baseTs = (ts != null) ? Math.max(45, Math.min(95, ts)) : Math.max(55, s * 0.92);
+      const sn = night ? s * 0.78 : s;
+      const tsn = night ? baseTs * 0.78 : baseTs;
+      const pLight = night ? Math.round((pl || 81) * 0.86) : (pl || 81);
+      const tLight = night ? Math.round((tl || 80) * 0.86) : (tl || 80);
+      const pcLight = night ? ((h > 35 && h < 195) ? 22 : 26) : ((h > 35 && h < 195) ? 26 : 32);
+      const tcLight = night ? ((t > 35 && t < 195) ? 22 : 26) : ((t > 35 && t < 195) ? 26 : 32);
       const ns = Math.round(Math.min(18, Math.max(8, s * 0.17))); // tinte sutil para superficies Material You
       const P = {
         "primary": hslHex(h, sn, pLight), "on-primary": hslHex(h, Math.min(sn, 90), night ? 14 : 18),
-        "primary-container": hslHex(h, sn * 0.82, pcLight), "on-primary-container": hslHex(h, night ? 60 : 90, night ? 82 : 91),
-        "secondary-container": hslHex(h, night ? 16 : 22, night ? 19 : 25), "on-secondary-container": hslHex(h, night ? 48 : 70, night ? 82 : 91),
-        "tertiary": hslHex(t, tsn, tLight), "on-tertiary": hslHex(t, Math.min(tsn, 80), night ? 14 : 18),
-        "tertiary-container": hslHex(t, tsn * 0.68, tcLight), "on-tertiary-container": hslHex(t, night ? 52 : 78, night ? 82 : 91),
+        "primary-container": hslHex(h, sn * 0.86, pcLight), "on-primary-container": hslHex(h, night ? 78 : 92, night ? 88 : 92),
+        "secondary-container": hslHex(h, night ? 22 : 28, night ? 21 : 26), "on-secondary-container": hslHex(h, night ? 62 : 76, night ? 86 : 92),
+        "tertiary": hslHex(t, tsn, tLight), "on-tertiary": hslHex(t, Math.min(tsn, 90), night ? 14 : 18),
+        "tertiary-container": hslHex(t, tsn * 0.86, tcLight), "on-tertiary-container": hslHex(t, night ? 78 : 92, night ? 88 : 92),
         "bg": hslHex(h, ns * 0.85, 7), "surface": hslHex(h, ns, 10),
         "surface-container-lowest": hslHex(h, ns * 0.7, 5), "surface-container-low": hslHex(h, ns, 10),
         "surface-container": hslHex(h, ns, 13), "surface-container-high": hslHex(h, ns * 1.15, 17), "surface-container-highest": hslHex(h, ns * 1.25, 22),
