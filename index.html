@@ -6,7 +6,8 @@
   <title>Smart Clock</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:ROND,wdth,wght@0..100,25..151,100..900&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@6..144,25..151,100..900,0..100&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;800;900&family=Fraunces:ital,wght@0,700;0,900;1,400&family=Rubik:wght@700;800;900&family=Space+Grotesk:wght@300;700&family=Syne:wght@700;800&family=Unbounded:wght@700;800;900&display=swap" />
   <style>
     /* ============================================================
        Smart Clock · Material 3 Expressive
@@ -74,7 +75,7 @@
       }
     }
 
-    /* Modo noche: paleta ámbar apagada en TODA la UI (los bloques de color se oscurecen) */
+    /* Modo noche: superficies cálidas apagadas; los colores de acento se atenúan en applyPalette conservando tu tono */
     body.night-mode {
       --md-on-surface: #d8c9a6;
       --md-on-surface-variant: #a99c7e;
@@ -82,16 +83,6 @@
       --md-surface-container: #1c1a16;
       --md-surface-container-high: #26231d;
       --md-surface-container-highest: #302c24;
-      --md-primary: #c4ab74;
-      --md-on-primary: #2b2210;
-      --md-primary-container: #3d3320;
-      --md-on-primary-container: #ead9b0;
-      --md-secondary-container: #2c2719;
-      --md-on-secondary-container: #d8c9a6;
-      --md-tertiary: #b3a07c;
-      --md-on-tertiary: #2b2210;
-      --md-tertiary-container: #332b1c;
-      --md-on-tertiary-container: #dccba3;
     }
 
     * {
@@ -205,23 +196,30 @@
 
     .opt-temp::after { content: "°"; display: inline-block; width: 0.08em; overflow: visible; }
 
-    /* 0. Pixel Apilado: numerales gigantes + cookie de 9 lóbulos */
+    /* 0. Pixel Apilado: numerales redondeados y gordos (Rubik + ROND 100) + cookie de 9 lóbulos */
     .cf-pixel { gap: 60px; }
-    .cf-pixel-time { display: flex; flex-direction: column; align-items: center; line-height: 0.84; font-variant-numeric: tabular-nums; --wdth: 112; --rond: 100; }
-    .cf-pixel-h { font-size: 204px; font-weight: 900; color: var(--md-primary); letter-spacing: -8px; padding-right: 8px; }
-    .cf-pixel-m { font-size: 204px; font-weight: 900; color: var(--md-on-surface); letter-spacing: -8px; padding-right: 8px; }
+    .cf-pixel-time {
+      display: flex; flex-direction: column; align-items: center; line-height: 0.86; font-variant-numeric: tabular-nums;
+      font-family: "Rubik", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+    }
+    .cf-pixel-h { font-size: 196px; font-weight: 900; color: var(--md-primary); letter-spacing: -6px; padding-right: 6px; }
+    .cf-pixel-m { font-size: 196px; font-weight: 900; color: var(--md-on-surface); letter-spacing: -6px; padding-right: 6px; }
     .cf-pixel-badge { position: relative; width: 224px; height: 224px; display: flex; align-items: center; justify-content: center; }
     .cf-pixel-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--md-tertiary-container); }
-    .cf-pixel-temp { position: relative; font-size: 68px; font-weight: 800; color: var(--md-on-tertiary-container); font-variant-numeric: tabular-nums; --rond: 100; }
+    .cf-pixel-temp {
+      position: relative; font-size: 68px; font-weight: 900; color: var(--md-on-tertiary-container); font-variant-numeric: tabular-nums;
+      font-family: "Rubik", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+    }
 
-    /* 1. Bloques: dos contenedores conectados amplios */
+    /* 1. Bloques: numerales ultra-anchos geométricos (Unbounded) en contenedores conectados */
     .cf-flip { flex-direction: column; }
     .cf-flip-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 34px; }
     .cf-flip-card {
       width: 340px; height: 284px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 174px; font-weight: 850; letter-spacing: -6px; padding-right: 6px;
-      font-variant-numeric: tabular-nums; --wdth: 96; --rond: 95;
+      font-family: "Unbounded", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 132px; font-weight: 800; letter-spacing: -4px; padding-right: 4px;
+      font-variant-numeric: tabular-nums;
     }
     .cf-flip-h { background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 84px 26px 26px 84px; }
     .cf-flip-m { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border-radius: 26px 84px 84px 26px; }
@@ -232,7 +230,7 @@
       color: var(--md-on-secondary-container); font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums;
     }
 
-    /* 2. Analógico: dial cookie de 12 lóbulos */
+    /* 2. Analógico: dial cookie de 12 lóbulos + temperatura soft-serif (Fraunces) */
     .cf-analog { gap: 48px; }
     .cf-analog-dial { width: 340px; height: 340px; flex-shrink: 0; }
     .cf-analog-dial svg { width: 100%; height: 100%; display: block; }
@@ -241,9 +239,12 @@
       background: var(--md-tertiary-container); border-radius: 92px 32px 92px 32px;
       display: flex; align-items: center; justify-content: center;
     }
-    .cf-analog-temp { font-size: 96px; font-weight: 850; color: var(--md-on-tertiary-container); line-height: 1; padding-right: 0.18em; font-variant-numeric: tabular-nums; --rond: 100; }
+    .cf-analog-temp {
+      font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
+      font-size: 94px; font-weight: 900; color: var(--md-on-tertiary-container); line-height: 1; padding-right: 0.18em; font-variant-numeric: tabular-nums;
+    }
 
-    /* 3. Contraste tipográfico: ancho y peso opuestos en el mismo renglón (glow sin blur) */
+    /* 3. Contraste tipográfico: ancho ultra-pesado (Unbounded 900) vs fino geométrico (Space Grotesk 300), espaciado simétrico */
     .cf-contrast { flex-direction: column; }
     .cf-contrast-glow {
       position: absolute; width: 640px; height: 360px; pointer-events: none;
@@ -252,102 +253,138 @@
     }
     body.night-mode .cf-contrast-glow { display: none; }
     @keyframes glow-breathe { from { opacity: 0.08; } to { opacity: 0.2; } }
-    .cf-contrast-time { position: relative; display: flex; align-items: center; font-size: 224px; line-height: 0.92; font-variant-numeric: tabular-nums; }
-    .cf-contrast-h { --wdth: 135; font-weight: 900; color: var(--md-primary); letter-spacing: -6px; padding-right: 6px; }
-    .cf-contrast-c { font-weight: 200; color: var(--md-tertiary); margin: 0 6px; padding-bottom: 20px; animation: colon-pulse 2s ease-in-out infinite; }
-    .cf-contrast-m { --wdth: 62; font-weight: 200; color: var(--md-on-surface); letter-spacing: -6px; padding-right: 6px; }
+    .cf-contrast-time { position: relative; display: flex; align-items: center; font-size: 176px; line-height: 0.94; font-variant-numeric: tabular-nums; }
+    .cf-contrast-h {
+      font-family: "Unbounded", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-weight: 900; color: var(--md-primary); letter-spacing: -4px; padding-right: 4px;
+    }
+    .cf-contrast-c {
+      font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-weight: 300; color: var(--md-tertiary); margin: 0 10px; padding-bottom: 16px; animation: colon-pulse 2s ease-in-out infinite;
+    }
+    .cf-contrast-m {
+      font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-weight: 300; color: var(--md-on-surface); letter-spacing: -4px; padding-right: 4px;
+    }
     @keyframes colon-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .cf-contrast-temp {
-      position: absolute; top: calc(50% + 114px); left: 50%; transform: translateX(-50%);
+      position: absolute; top: calc(50% + 108px); left: 50%; transform: translateX(-50%);
       padding: 6px 28px; border-radius: 999px; background: var(--md-tertiary-container);
       color: var(--md-on-tertiary-container); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums;
     }
 
-    /* 4. Editorial: display ultra-condensado a la misma altura que el bloque "hoja" */
-    .cf-editorial { justify-content: center; padding: 0; gap: 32px; }
+    /* 4. Editorial: display ultra-condensado y altísimo (Big Shoulders Display) a la altura del bloque hoja */
+    .cf-editorial { justify-content: center; align-items: center; padding: 0; gap: 28px; max-width: 100%; overflow: hidden; }
+    .cf-editorial-time-wrap {
+      max-width: 492px; height: 256px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
     .cf-editorial-time {
-      font-size: 310px; font-weight: 900; letter-spacing: -3px; line-height: 0.78;
-      color: var(--md-on-surface); font-variant-numeric: tabular-nums; --wdth: 40; --rond: 25;
+      display: inline-block; flex-shrink: 0; white-space: nowrap; transform-origin: center center;
+      font-family: "Big Shoulders Display", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 298px; font-weight: 900; letter-spacing: -2px; line-height: 0.82;
+      color: var(--md-on-surface); font-variant-numeric: tabular-nums;
     }
     .cf-editorial-block {
-      width: 210px; height: 248px; border-radius: 105px 30px 105px 30px; background: var(--md-primary);
+      width: 206px; height: 256px; border-radius: 103px 30px 103px 30px; background: var(--md-primary);
       color: var(--md-on-primary); display: flex; align-items: center; justify-content: center;
-      font-size: 84px; font-weight: 900; padding-right: 0.14em; font-variant-numeric: tabular-nums; flex-shrink: 0; --rond: 100;
+      font-family: "Big Shoulders Display", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 112px; font-weight: 900; padding-right: 0.14em; font-variant-numeric: tabular-nums; flex-shrink: 0;
     }
 
-    /* 5. Palabras (hora en español) */
+    /* 5. Palabras (hora en español con soft-serif expresiva Fraunces) */
     .cf-words { justify-content: space-between; padding: 0 12px; gap: 24px; }
-    .cf-words-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 1; }
-    .cf-words-pre { font-size: 54px; font-weight: 300; color: var(--md-on-surface-variant); line-height: 1.1; }
-    .cf-words-hour { font-size: 140px; font-weight: 900; color: var(--md-primary); line-height: 1.02; letter-spacing: -4px; --wdth: 108; --rond: 100; }
-    .cf-words-suf { font-size: 62px; font-weight: 600; color: var(--md-tertiary); line-height: 1.1; }
+    .cf-words-text {
+      display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 1;
+      font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
+    }
+    .cf-words-pre { font-size: 50px; font-weight: 400; font-style: italic; color: var(--md-on-surface-variant); line-height: 1.1; }
+    .cf-words-hour { font-size: 130px; font-weight: 900; color: var(--md-primary); line-height: 1.02; letter-spacing: -3px; }
+    .cf-words-suf { font-size: 56px; font-weight: 700; color: var(--md-tertiary); line-height: 1.12; }
     .cf-words-card {
       width: 204px; height: 230px; border-radius: 102px 30px 102px 30px; background: var(--md-tertiary-container);
       color: var(--md-on-tertiary-container); flex-shrink: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
     }
-    .cf-words-card .t { font-size: 68px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .cf-words-card .t { font-family: "Fraunces", Georgia, serif; font-variation-settings: normal; font-size: 68px; font-weight: 900; font-variant-numeric: tabular-nums; }
     .cf-words-card .h { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.85; }
 
-    /* 6. Anillo de segundos: hora/min apilados adentro + temperatura afuera */
+    /* 6. Anillo de segundos: tipografía técnica Space Grotesk apilada adentro + temperatura afuera */
     .cf-ring { flex-direction: row; gap: 46px; }
     .cf-ring-wrap { position: relative; width: 396px; height: 396px; flex-shrink: 0; }
     .cf-ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
     .cf-ring-track { fill: none; stroke: var(--md-surface-container-high); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 565.49 565.49; transition: stroke-dashoffset 1s linear, stroke-dasharray 1s linear, opacity 0.25s ease; }
     .cf-ring-prog { fill: none; stroke: var(--md-primary); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 565.49; stroke-dashoffset: 565.49; transition: stroke-dashoffset 1s linear, opacity 0.25s ease; }
-    .cf-ring-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 0.85; font-variant-numeric: tabular-nums; --wdth: 104; --rond: 100; }
-    .cf-ring-h { font-size: 132px; font-weight: 900; color: var(--md-primary); letter-spacing: -5px; padding-right: 5px; }
-    .cf-ring-m { font-size: 132px; font-weight: 900; color: var(--md-on-surface); letter-spacing: -5px; padding-right: 5px; }
+    .cf-ring-inner {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      line-height: 0.88; font-variant-numeric: tabular-nums;
+      font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+    }
+    .cf-ring-h { font-size: 134px; font-weight: 700; color: var(--md-primary); letter-spacing: -5px; padding-right: 5px; }
+    .cf-ring-m { font-size: 134px; font-weight: 700; color: var(--md-on-surface); letter-spacing: -5px; padding-right: 5px; }
     .cf-ring-side {
       width: 204px; padding: 30px 20px; border-radius: 56px; flex-shrink: 0;
       background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
     }
-    .cf-ring-temp { font-size: 74px; font-weight: 900; line-height: 1; padding-right: 0.14em; font-variant-numeric: tabular-nums; --rond: 100; }
+    .cf-ring-temp { font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal; font-size: 74px; font-weight: 700; line-height: 1; padding-right: 0.14em; font-variant-numeric: tabular-nums; }
     .cf-ring-date { font-size: 24px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.82; display: flex; gap: 6px; }
 
-    /* 7. Fecha protagonista: tarjeta "arco" */
+    /* 7. Fecha protagonista: tarjeta "arco" con números soft-serif Fraunces */
     .cf-date { gap: 34px; }
     .cf-date-card {
       width: 256px; height: 340px; border-radius: 128px 128px 44px 44px; background: var(--md-primary); color: var(--md-on-primary);
       display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; padding-top: 14px;
     }
-    .cf-date-wd { font-size: 34px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
-    .cf-date-day { font-size: 156px; font-weight: 900; line-height: 1; letter-spacing: -6px; font-variant-numeric: tabular-nums; }
-    .cf-date-mon { font-size: 32px; font-weight: 700; text-transform: capitalize; }
+    .cf-date-wd { font-size: 32px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+    .cf-date-day {
+      font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
+      font-size: 148px; font-weight: 900; line-height: 1; letter-spacing: -5px; font-variant-numeric: tabular-nums;
+    }
+    .cf-date-mon { font-size: 30px; font-weight: 700; text-transform: capitalize; }
     .cf-date-right { display: flex; flex-direction: column; align-items: flex-start; }
-    .cf-date-time { font-size: 146px; font-weight: 800; line-height: 1; letter-spacing: -6px; color: var(--md-on-surface); font-variant-numeric: tabular-nums; }
+    .cf-date-time {
+      font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
+      font-size: 136px; font-weight: 700; line-height: 1; letter-spacing: -4px; color: var(--md-on-surface); font-variant-numeric: tabular-nums;
+    }
     .cf-date-pills { display: flex; gap: 8px; margin-top: 22px; }
     .cf-date-pill { padding: 10px 28px; border-radius: 28px 10px 10px 28px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .cf-date-pill.alt { border-radius: 10px 28px 28px 10px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
-    /* 8. Clima Vivo: hora grande + tarjeta arco invertido con texto arriba e ícono abajo */
+    /* 8. Clima Vivo: hora alta condensada (Big Shoulders Display) + tarjeta arco invertido */
     .cf-weather { justify-content: space-between; gap: 24px; padding: 0 6px; }
     .cf-wx-left { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 1; }
-    .cf-wx-time { font-size: 152px; font-weight: 900; line-height: 0.92; letter-spacing: -6px; color: var(--md-on-surface); font-variant-numeric: tabular-nums; --wdth: 88; --rond: 100; }
+    .cf-wx-time {
+      font-family: "Big Shoulders Display", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 224px; font-weight: 800; line-height: 0.84; letter-spacing: -2px; color: var(--md-on-surface); font-variant-numeric: tabular-nums;
+    }
     .cf-wx-date { margin-top: 18px; padding: 8px 22px; border-radius: 999px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-size: 22px; font-weight: 700; --rond: 90; }
     .cf-wx-card {
       width: 244px; height: 336px; flex-shrink: 0; border-radius: 56px 56px 122px 122px;
       background: var(--md-primary-container); color: var(--md-on-primary-container);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 26px 16px 18px 16px;
     }
-    .cf-wx-temp { font-size: 78px; font-weight: 900; line-height: 1; padding-right: 0.14em; font-variant-numeric: tabular-nums; --rond: 100; }
+    .cf-wx-temp {
+      font-family: "Big Shoulders Display", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 98px; font-weight: 900; line-height: 0.96; padding-right: 0.14em; font-variant-numeric: tabular-nums;
+    }
     .cf-wx-cond { font-size: 19px; font-weight: 700; opacity: 0.88; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cf-wx-icon { width: 96px; height: 96px; flex-shrink: 0; margin-top: 6px; }
     .cf-wx-icon svg { display: block; width: 100%; height: 100%; }
 
-    /* 9. Bicolor: poster partido asimétrico (fecha y temp en 2 contenedores separados) */
+    /* 9. Bicolor: poster partido asimétrico con números escultóricos anchos (Syne) */
     .cf-split { width: 100%; height: 382px; gap: 10px; align-items: stretch; }
     .cf-split-h {
       flex: 1.15; border-radius: 54px 18px 18px 54px; background: var(--md-primary); color: var(--md-on-primary);
       display: flex; align-items: center; justify-content: center;
-      font-size: 220px; font-weight: 900; letter-spacing: -8px; padding-right: 8px; font-variant-numeric: tabular-nums; --wdth: 112; --rond: 100;
+      font-family: "Syne", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 176px; font-weight: 800; letter-spacing: -6px; padding-right: 6px; font-variant-numeric: tabular-nums;
     }
     .cf-split-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
     .cf-split-m {
       flex: 1.65; border-radius: 18px 54px 18px 18px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
       display: flex; align-items: center; justify-content: center;
-      font-size: 162px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; font-variant-numeric: tabular-nums; --wdth: 108; --rond: 100;
+      font-family: "Syne", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 136px; font-weight: 800; letter-spacing: -5px; padding-right: 5px; font-variant-numeric: tabular-nums;
     }
     .cf-split-bar { flex: 0.72; display: flex; gap: 10px; }
     .cf-split-date-box {
@@ -358,15 +395,19 @@
     .cf-split-temp-box {
       flex: 1; border-radius: 18px 18px 54px 18px; background: var(--md-primary-container); color: var(--md-on-primary-container);
       display: flex; align-items: center; justify-content: center;
-      font-size: 34px; font-weight: 900; padding-right: 0.14em; font-variant-numeric: tabular-nums; --rond: 100;
+      font-family: "Syne", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 34px; font-weight: 800; padding-right: 0.14em; font-variant-numeric: tabular-nums;
     }
 
-    /* 10. Jornada: hora gigante + progreso del día M3 Expressive */
+    /* 10. Jornada: contraste sólido vs delineado (Unbounded 900) + progreso del día */
     .cf-dayprog { flex-direction: column; gap: 22px; width: 100%; }
-    .cf-dayprog-time { display: flex; align-items: center; font-size: 204px; font-weight: 900; line-height: 0.9; font-variant-numeric: tabular-nums; --wdth: 96; --rond: 100; }
-    .cf-dayprog-h { color: var(--md-primary); letter-spacing: -6px; padding-right: 6px; }
-    .cf-dayprog-c { color: var(--md-tertiary); margin: 0 6px; padding-bottom: 18px; font-weight: 400; }
-    .cf-dayprog-m { color: var(--md-on-surface); letter-spacing: -6px; padding-right: 6px; }
+    .cf-dayprog-time {
+      display: flex; align-items: center; font-size: 138px; font-weight: 900; line-height: 0.94; font-variant-numeric: tabular-nums;
+      font-family: "Unbounded", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+    }
+    .cf-dayprog-h { color: var(--md-primary); letter-spacing: -4px; padding-right: 4px; }
+    .cf-dayprog-c { color: var(--md-tertiary); margin: 0 10px; padding-bottom: 12px; font-weight: 700; }
+    .cf-dayprog-m { color: transparent; -webkit-text-stroke: 4px var(--md-on-surface); letter-spacing: -4px; padding-right: 4px; }
     .cf-dayprog-bar { width: 620px; height: 32px; display: flex; align-items: center; }
     .cf-dayprog-fill { height: 22px; width: 50%; min-width: 14px; border-radius: 999px; background: var(--md-primary); transition: width 0.6s var(--ease-ds); }
     .cf-dayprog-thumb { width: 6px; height: 32px; border-radius: 999px; background: var(--md-tertiary); margin: 0 7px; flex-shrink: 0; }
@@ -375,47 +416,50 @@
     .cf-dayprog-info { font-size: 22px; font-weight: 700; color: var(--md-on-surface-variant); display: flex; align-items: center; gap: 10px; }
     .cf-dayprog-pct { padding: 6px 20px; border-radius: 999px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; --rond: 100; }
 
-    /* 11. Píldoras: bento asimétrico (píldoras anchas para hora/min + squircles compactos para clima/fecha) */
+    /* 11. Píldoras: bento asimétrico con numerales expandidos y redondeados (Google Sans Flex wdth 132 + ROND 100) */
     .cf-pills { flex-direction: column; gap: 12px; width: 100%; height: 376px; }
     .cf-pills-row { flex: 1; display: flex; gap: 12px; width: 100%; }
     .cf-pill-cell { display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
-    .cf-pill-h { flex: 1.55; border-radius: 96px; background: var(--md-primary); color: var(--md-on-primary); font-size: 148px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; --wdth: 116; --rond: 100; }
+    .cf-pill-h { flex: 1.55; border-radius: 96px; background: var(--md-primary); color: var(--md-on-primary); font-size: 144px; font-weight: 900; letter-spacing: -4px; padding-right: 4px; --wdth: 132; --rond: 100; }
     .cf-pill-wx { flex: 1; flex-direction: column; gap: 4px; border-radius: 46px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); padding: 0 18px; }
-    .cf-pill-wx-temp { font-size: 74px; font-weight: 900; line-height: 1; padding-right: 0.14em; --rond: 100; }
+    .cf-pill-wx-temp { font-size: 74px; font-weight: 900; line-height: 1; padding-right: 0.14em; --wdth: 118; --rond: 100; }
     .cf-pill-wx-cond { font-size: 18px; font-weight: 700; opacity: 0.85; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .cf-pill-dt { flex: 1; flex-direction: column; gap: 0; border-radius: 46px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); --rond: 100; }
     .cf-pill-dt-wd { font-size: 20px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; opacity: 0.85; }
-    .cf-pill-dt-day { font-size: 76px; font-weight: 900; line-height: 0.98; letter-spacing: -3px; }
+    .cf-pill-dt-day { font-size: 76px; font-weight: 900; line-height: 0.98; letter-spacing: -3px; --wdth: 120; }
     .cf-pill-dt-mon { font-size: 18px; font-weight: 700; text-transform: capitalize; opacity: 0.85; }
-    .cf-pill-m { flex: 1.55; border-radius: 96px; background: var(--md-surface-container-highest); color: var(--md-primary); font-size: 148px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; --wdth: 116; --rond: 100; }
+    .cf-pill-m { flex: 1.55; border-radius: 96px; background: var(--md-surface-container-highest); color: var(--md-primary); font-size: 144px; font-weight: 900; letter-spacing: -4px; padding-right: 4px; --wdth: 132; --rond: 100; }
 
-    /* 12. Dynamic Digits (inspirada en Wear OS + ejes variables M3 Expressive) */
-    .cf-dynamic { flex-direction: column; justify-content: center; align-items: center; gap: 18px; width: 100%; }
-    .cf-dd-top { display: flex; align-items: center; gap: 10px; }
-    .cf-dd-chip {
-      padding: 7px 22px; border-radius: 999px; font-size: 20px; font-weight: 800;
-      display: flex; align-items: center; gap: 8px; --rond: 100;
+    /* 12. Dynamic Digits (Wear OS / One UI adaptado a M3 Expressive en 800×480) */
+    .cf-dynamic { flex-direction: row; justify-content: center; align-items: center; gap: 18px; width: 100%; height: 100%; }
+    .cf-dd-stage { width: 486px; height: 342px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .cf-dd-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .dd-slot { transform-box: fill-box; transform-origin: center center; }
+    .dd-slot.pop { animation: dd-slot-pop 0.46s var(--ease-fs); }
+    @keyframes dd-slot-pop { 0% { transform: scale(0.86); opacity: 0.65; } 100% { transform: scale(1); opacity: 1; } }
+
+    .cf-dd-flank {
+      position: relative; width: 96px; height: 342px; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
     }
-    .cf-dd-chip.dt { background: var(--md-secondary-container); color: var(--md-on-secondary-container); text-transform: uppercase; letter-spacing: 1px; }
-    .cf-dd-chip.wx { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
-    .cf-dd-row { display: flex; align-items: center; justify-content: center; gap: 4px; height: 274px; }
-    .cf-dd-dig {
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 232px; line-height: 0.84; font-weight: var(--dd-w, 900);
-      font-variation-settings: "wdth" var(--dd-wdth, 100), "ROND" var(--dd-rond, 100);
-      transform: translateY(var(--dd-y, 0px)) rotate(var(--dd-r, 0deg));
-      transition: transform var(--dur-ds) var(--ease-fs), font-variation-settings var(--dur-ds) var(--ease-ds), font-weight var(--dur-ds) var(--ease-ds);
+    .cf-dd-flank svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+    .cf-dd-arc-track { fill: none; stroke: var(--md-surface-container-highest); stroke-width: 11; stroke-linecap: round; }
+    .cf-dd-arc-prog {
+      fill: none; stroke-width: 11; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100;
+      transition: stroke-dashoffset 0.7s var(--ease-ds);
     }
-    .cf-dd-dig.pop { animation: dd-pop 0.52s var(--ease-fs); }
-    @keyframes dd-pop { 0% { transform: translateY(var(--dd-y, 0px)) rotate(var(--dd-r, 0deg)) scale(0.74); } 100% { transform: translateY(var(--dd-y, 0px)) rotate(var(--dd-r, 0deg)) scale(1); } }
-    .cf-dd-d0 { color: var(--md-primary); }
-    .cf-dd-d1 { color: var(--md-tertiary); }
-    .cf-dd-d2 { color: var(--md-on-surface); }
-    .cf-dd-d3 { color: var(--md-primary); }
-    .cf-dd-sep { display: flex; flex-direction: column; gap: 22px; margin: 0 14px; }
-    .cf-dd-dot { width: 22px; height: 22px; background: var(--md-tertiary); border-radius: 7px; animation: dd-dot 2s var(--ease-ds) infinite alternate; }
-    .cf-dd-dot:last-child { background: var(--md-primary); border-radius: 50%; animation-delay: -1s; }
-    @keyframes dd-dot { from { transform: scale(0.75) rotate(0deg); opacity: 0.45; } to { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+    .dd-arc-l { stroke: var(--md-on-secondary-container); }
+    .dd-arc-r { stroke: var(--md-primary); }
+    .cf-dd-flank-top, .cf-dd-flank-bot {
+      position: relative; z-index: 2; font-variant-numeric: tabular-nums; white-space: nowrap;
+      font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-weight: 700; line-height: 1;
+    }
+    .cf-dd-flank-top { font-size: 21px; color: var(--md-on-secondary-container); text-transform: uppercase; letter-spacing: 0.5px; }
+    .cf-dd-flank-r .cf-dd-flank-top { font-size: 26px; color: var(--md-primary); padding-right: 0.14em; }
+    .cf-dd-flank-bot { font-size: 18px; color: var(--md-on-surface-variant); }
+    .cf-dd-flank-l .cf-dd-flank-top, .cf-dd-flank-l .cf-dd-flank-bot { padding-left: 16px; }
+    .cf-dd-flank-r .cf-dd-flank-top, .cf-dd-flank-r .cf-dd-flank-bot { padding-right: 16px; }
 
     /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY ================= */
     #music-view { justify-content: center; padding: 18px 24px 30px 24px; }
@@ -982,7 +1026,9 @@
 
         <!-- 4 Editorial -->
         <div class="clock-face cf-editorial">
-          <div class="cf-editorial-time js-clock-full">00:00</div>
+          <div class="cf-editorial-time-wrap">
+            <div id="editorial-time" class="cf-editorial-time js-clock-full">00:00</div>
+          </div>
           <div class="cf-editorial-block opt-temp js-clock-temp">--</div>
         </div>
 
@@ -1097,16 +1143,29 @@
 
         <!-- 12 Dynamic Digits (Wear OS + M3 Expressive) -->
         <div class="clock-face cf-dynamic">
-          <div class="cf-dd-top">
-            <div class="cf-dd-chip dt"><span class="js-date-wd">---</span><span class="js-date-day">--</span></div>
-            <div class="cf-dd-chip wx"><span class="opt-temp js-clock-temp">--</span><span>·</span><span class="js-wx-text">Corrientes</span></div>
+          <div class="cf-dd-flank cf-dd-flank-l">
+            <svg viewBox="0 0 96 342" aria-hidden="true">
+              <path class="cf-dd-arc-track" d="M72 298 A 230 230 0 0 1 72 44" pathLength="100"/>
+              <path id="dd-day-arc" class="cf-dd-arc-prog dd-arc-l" d="M72 298 A 230 230 0 0 1 72 44" pathLength="100"/>
+            </svg>
+            <div class="cf-dd-flank-top"><span class="js-date-wd">---</span> <span class="js-date-day">--</span></div>
+            <div id="dd-day-val" class="cf-dd-flank-bot">0%</div>
           </div>
-          <div class="cf-dd-row">
-            <span id="dd-0" class="cf-dd-dig cf-dd-d0">0</span>
-            <span id="dd-1" class="cf-dd-dig cf-dd-d1">0</span>
-            <div class="cf-dd-sep" aria-hidden="true"><span class="cf-dd-dot"></span><span class="cf-dd-dot"></span></div>
-            <span id="dd-2" class="cf-dd-dig cf-dd-d2">0</span>
-            <span id="dd-3" class="cf-dd-dig cf-dd-d3">0</span>
+
+          <div class="cf-dd-stage">
+            <svg id="dd-svg" class="cf-dd-svg" viewBox="0 0 486 342" aria-label="Dynamic Digits">
+              <defs id="dd-defs"></defs>
+              <g id="dd-slots"></g>
+            </svg>
+          </div>
+
+          <div class="cf-dd-flank cf-dd-flank-r">
+            <svg viewBox="0 0 96 342" aria-hidden="true">
+              <path class="cf-dd-arc-track" d="M24 298 A 230 230 0 0 0 24 44" pathLength="100"/>
+              <path id="dd-hum-arc" class="cf-dd-arc-prog dd-arc-r" d="M24 298 A 230 230 0 0 0 24 44" pathLength="100"/>
+            </svg>
+            <div class="cf-dd-flank-top opt-temp js-clock-temp">--</div>
+            <div id="dd-hum-val" class="cf-dd-flank-bot">--%</div>
           </div>
         </div>
 
@@ -1414,15 +1473,18 @@
       return "#" + f(0) + f(8) + f(4);
     }
     // Paleta M3 Expressive: primario + secundario neutro + terciario (+60° de tono) con sus contenedores
+    // En modo noche atenúa brillo/saturación conservando el tono elegido por el usuario
     function applyPalette(h, s) {
       const r = document.documentElement.style, t = h + 60;
+      const night = document.body.classList.contains("night-mode");
       s = Math.max(40, Math.min(92, s));
+      const sn = night ? s * 0.62 : s;
       const P = {
-        "primary": hslHex(h, s, 81), "on-primary": hslHex(h, Math.min(s, 90), 20),
-        "primary-container": hslHex(h, s * 0.85, 31), "on-primary-container": hslHex(h, 90, 91),
-        "secondary-container": hslHex(h, 20, 26), "on-secondary-container": hslHex(h, 70, 91),
-        "tertiary": hslHex(t, Math.max(45, s * 0.7), 80), "on-tertiary": hslHex(t, 50, 20),
-        "tertiary-container": hslHex(t, Math.max(30, s * 0.5), 29), "on-tertiary-container": hslHex(t, 75, 91)
+        "primary": hslHex(h, sn, night ? 64 : 81), "on-primary": hslHex(h, Math.min(sn, 90), night ? 15 : 20),
+        "primary-container": hslHex(h, sn * 0.85, night ? 22 : 31), "on-primary-container": hslHex(h, night ? 60 : 90, night ? 82 : 91),
+        "secondary-container": hslHex(h, night ? 16 : 20, night ? 19 : 26), "on-secondary-container": hslHex(h, night ? 48 : 70, night ? 82 : 91),
+        "tertiary": hslHex(t, Math.max(36, sn * 0.7), night ? 62 : 80), "on-tertiary": hslHex(t, 45, night ? 15 : 20),
+        "tertiary-container": hslHex(t, Math.max(24, sn * 0.5), night ? 20 : 29), "on-tertiary-container": hslHex(t, night ? 52 : 75, night ? 82 : 91)
       };
       for (const k in P) r.setProperty("--md-" + k, P[k]);
     }
@@ -1480,6 +1542,16 @@
       clearTimeout(faceLabelTimer);
       faceLabelTimer = setTimeout(function () { el.faceLabel.classList.remove("show"); }, 1400);
     }
+    // Garantiza que Editorial jamás se corte (incluso offline antes de cargar la tipografía condensada)
+    function fitEditorial() {
+      const node = $("editorial-time");
+      if (!node || clockFaceIndex !== 4) return;
+      node.style.transform = "";
+      const w = node.offsetWidth;
+      if (w > 490) node.style.transform = "scaleX(" + (490 / w).toFixed(4) + ")";
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitEditorial);
+
     function applyClockFace(idx, announce) {
       clockFaceIndex = ((idx % FACE_COUNT) + FACE_COUNT) % FACE_COUNT;
       el.clockView.setAttribute("data-face", String(clockFaceIndex));
@@ -1487,6 +1559,7 @@
       if (announce) showFaceLabel((clockFaceIndex + 1) + "/" + FACE_COUNT + " · " + FACE_NAMES[clockFaceIndex]);
       lastRingSec = -1;
       updateClockAndNight();
+      if (clockFaceIndex === 4) requestAnimationFrame(fitEditorial);
     }
     let lastClockTap = 0;
     el.clockView.addEventListener("click", function () {
@@ -1495,37 +1568,110 @@
       else lastClockTap = nowMs;
     });
 
-    // Dynamic Digits (Wear OS + M3 Expressive): cada dígito 0-9 tiene su propio ancho, peso, redondez y leve inclinación
-    const DD_STYLES = [
-      { wdth: 126, w: 900, rond: 100, y: -6, r: -2 }, // 0
-      { wdth: 68,  w: 850, rond: 40,  y: 6,  r: 3  }, // 1
-      { wdth: 108, w: 900, rond: 90,  y: -8, r: 2  }, // 2
-      { wdth: 92,  w: 800, rond: 100, y: 8,  r: -3 }, // 3
-      { wdth: 118, w: 900, rond: 55,  y: -4, r: 2  }, // 4
-      { wdth: 84,  w: 850, rond: 95,  y: 6,  r: -2 }, // 5
-      { wdth: 122, w: 900, rond: 100, y: -8, r: 3  }, // 6
-      { wdth: 78,  w: 800, rond: 45,  y: 4,  r: -3 }, // 7
-      { wdth: 114, w: 900, rond: 100, y: -6, r: 2  }, // 8
-      { wdth: 96,  w: 850, rond: 100, y: 8,  r: -2 }  // 9
-    ];
-    let lastDD = "";
-    function updateDynamicDigits(digits) {
-      for (let i = 0; i < 4; i++) {
-        const ch = digits[i], node = $("dd-" + i);
-        if (!node) continue;
-        const st = DD_STYLES[Number(ch) || 0];
-        const flip = i % 2 === 0 ? 1 : -1;
-        node.style.setProperty("--dd-wdth", String(st.wdth));
-        node.style.setProperty("--dd-w", String(st.w));
-        node.style.setProperty("--dd-rond", String(st.rond));
-        node.style.setProperty("--dd-y", (st.y * flip) + "px");
-        node.style.setProperty("--dd-r", (st.r * flip) + "deg");
-        if (lastDD && lastDD[i] !== ch) {
-          node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop");
-        }
-        node.textContent = ch;
+    // Dynamic Digits (Wear OS / One UI adaptado a M3 Expressive):
+    // 2 filas apiladas formando un bloque exacto de 486×342 donde cada fila alterna [ANCHO 316][ANGOSTO 160]
+    function ddRect(x, y, w, h, tl, tr, br, bl) {
+      const m = Math.min(w, h) / 2;
+      tl = Math.min(tl, m); tr = Math.min(tr, m); br = Math.min(br, m); bl = Math.min(bl, m);
+      return "M" + (x + tl) + " " + y +
+        "H" + (x + w - tr) + (tr ? "A" + tr + " " + tr + " 0 0 1 " + (x + w) + " " + (y + tr) : "") +
+        "V" + (y + h - br) + (br ? "A" + br + " " + br + " 0 0 1 " + (x + w - br) + " " + (y + h) : "") +
+        "H" + (x + bl) + (bl ? "A" + bl + " " + bl + " 0 0 1 " + x + " " + (y + h - bl) : "") +
+        "V" + (y + tl) + (tl ? "A" + tl + " " + tl + " 0 0 1 " + (x + tl) + " " + y : "") + "Z";
+    }
+    function ddP(d, fill) { return '<path d="' + d + '" fill="' + fill + '"/>'; }
+    function ddDigitMask(ch, W) {
+      if (ch === "0") {
+        return ddP(ddRect(0, 0, W, 166, 78, 78, 78, 78), "#fff") +
+               ddP(ddRect(66, 48, W - 132, 70, 35, 35, 35, 35), "#000");
       }
-      lastDD = digits;
+      if (ch === "1") {
+        const stemW = W > 220 ? 114 : 84, stepR = W > 220 ? 54 : 24, stemX = W - stepR - stemW;
+        return ddP(ddRect(0, 0, W - stepR, 166, 6, 54, 0, 0), "#fff") +
+               ddP(ddRect(0, 118, W, 48, 6, 6, 6, 6), "#fff") +
+               ddP(ddRect(-4, 48, stemX + 4, 70, 0, 8, 8, 0), "#000");
+      }
+      if (ch === "2") {
+        return ddP(ddRect(0, 0, W - 53, 48, 6, 0, 0, 6), "#fff") +
+               ddP(ddRect(W - 107, 0, 107, 107, 0, 53.5, 53.5, 0), "#fff") +
+               ddP(ddRect(0, 59, W - 53, 107, 48, 0, 0, 6), "#fff") +
+               ddP(ddRect(0, 118, W, 48, 6, 6, 6, 6), "#fff") +
+               ddP(ddRect(-10, 48, W - 54, 11, 0, 5.5, 5.5, 0), "#000") +
+               ddP(ddRect(64, 107, W - 54, 11, 5.5, 0, 0, 5.5), "#000");
+      }
+      if (ch === "3") {
+        return ddP(ddRect(0, 0, W, 86, 6, 43, 38, 6), "#fff") +
+               ddP(ddRect(0, 80, W, 86, 6, 38, 43, 6), "#fff") +
+               ddP(ddRect(-10, 48, W - 54, 11, 0, 5.5, 5.5, 0), "#000") +
+               ddP(ddRect(-10, 107, W - 54, 11, 0, 5.5, 5.5, 0), "#000") +
+               ddP(ddRect(-10, 48, 34, 70, 0, 8, 8, 0), "#000");
+      }
+      if (ch === "4") {
+        return ddP(ddRect(0, 0, 54, 122, 6, 6, 0, 26), "#fff") +
+               ddP(ddRect(0, 74, W, 48, 0, 6, 6, 24), "#fff") +
+               ddP(ddRect(W - 70, 0, 58, 166, 6, 6, 6, 6), "#fff");
+      }
+      if (ch === "5") {
+        return ddP(ddRect(0, 0, W, 48, 6, 6, 6, 0), "#fff") +
+               ddP(ddRect(0, 0, 64, 107, 6, 0, 0, 6), "#fff") +
+               ddP(ddRect(0, 59, W, 107, 6, 53.5, 53.5, 6), "#fff") +
+               ddP(ddRect(64, 48, W - 54, 11, 5.5, 0, 0, 5.5), "#000") +
+               ddP(ddRect(-10, 107, W - 54, 11, 0, 5.5, 5.5, 0), "#000");
+      }
+      if (ch === "6") {
+        return ddP(ddRect(0, 0, 100, 166, 50, 0, 0, 53.5), "#fff") +
+               ddP(ddRect(48, 0, W - 48, 48, 0, 6, 6, 0), "#fff") +
+               ddP(ddRect(0, 59, W, 107, 0, 53.5, 53.5, 53.5), "#fff") +
+               ddP(ddRect(66, 48, W - 56, 11, 5.5, 0, 0, 5.5), "#000") +
+               ddP(ddRect(66, 104, W - 132, 18, 9, 9, 9, 9), "#000");
+      }
+      if (ch === "7") {
+        const legW = W > 220 ? 96 : 70, botX = Math.round(W * 0.28);
+        return ddP(ddRect(0, 0, W, 48, 6, 24, 0, 6), "#fff") +
+               '<path d="M' + (W - legW) + " 46L" + W + " 48L" + (botX + legW) + " 166L" + botX + ' 166Z" fill="#fff"/>';
+      }
+      if (ch === "8") {
+        return ddP(ddRect(0, 0, W, 86, 43, 43, 28, 28), "#fff") +
+               ddP(ddRect(0, 80, W, 86, 28, 28, 43, 43), "#fff") +
+               ddP(ddRect(66, 42, W - 132, 14, 7, 7, 7, 7), "#000") +
+               ddP(ddRect(66, 110, W - 132, 14, 7, 7, 7, 7), "#000");
+      }
+      // 9 = rotación exacta de 180° del 6
+      return '<g transform="rotate(180 ' + (W / 2) + ' 83)">' + ddDigitMask("6", W) + "</g>";
+    }
+    let lastDD = "", lastDDLayout = "";
+    function updateDynamicDigits(digits) {
+      const defs = $("dd-defs"), slots = $("dd-slots");
+      if (!defs || !slots) return;
+      const d0 = digits[0], d1 = digits[1], d2 = digits[2], d3 = digits[3];
+      // Si hay un "1" en la hora lo deja angosto (como "10/08"); si no, alterna cada minuto
+      let topWideLeft;
+      if (d0 === "1" && d1 !== "1") topWideLeft = false;
+      else if (d1 === "1" && d0 !== "1") topWideLeft = true;
+      else topWideLeft = (Number(d2 + d3) % 2 === 0);
+
+      const Ww = 316, Wn = 160, G = 10, H = 166;
+      const w0 = topWideLeft ? Ww : Wn, w1 = topWideLeft ? Wn : Ww;
+      const w2 = topWideLeft ? Wn : Ww, w3 = topWideLeft ? Ww : Wn;
+      const layoutKey = w0 + "," + w1 + "," + w2 + "," + w3;
+      const items = [
+        { ch: d0, x: 0, y: 0, w: w0, fill: "var(--md-on-secondary-container)" },
+        { ch: d1, x: w0 + G, y: 0, w: w1, fill: "var(--md-on-secondary-container)" },
+        { ch: d2, x: 0, y: H + G, w: w2, fill: "var(--md-primary)" },
+        { ch: d3, x: w2 + G, y: H + G, w: w3, fill: "var(--md-primary)" }
+      ];
+      let defsHtml = "", slotsHtml = "";
+      for (let i = 0; i < 4; i++) {
+        const it = items[i];
+        const changed = lastDD && (lastDD[i] !== it.ch || lastDDLayout !== layoutKey);
+        defsHtml += '<mask id="ddm-' + i + '" maskUnits="userSpaceOnUse" x="0" y="0" width="' + it.w + '" height="' + H + '">' +
+          ddDigitMask(it.ch, it.w) + "</mask>";
+        slotsHtml += '<g transform="translate(' + it.x + "," + it.y + ')"><g class="dd-slot' + (changed ? " pop" : "") + '">' +
+          '<rect x="0" y="0" width="' + it.w + '" height="' + H + '" fill="' + it.fill + '" mask="url(#ddm-' + i + ')"/></g></g>';
+      }
+      defs.innerHTML = defsHtml;
+      slots.innerHTML = slotsHtml;
+      lastDD = digits; lastDDLayout = layoutKey;
     }
 
     // Palabras en español
@@ -2034,7 +2180,11 @@
         const dayPct = Math.round(((hNum * 60 + mNum) / 1440) * 100);
         if (el.dayprogFill) el.dayprogFill.style.width = dayPct + "%";
         setText(el.dayprogPct, dayPct + "% del día");
+        const ddDayArc = $("dd-day-arc");
+        if (ddDayArc) ddDayArc.style.strokeDashoffset = String(100 - dayPct);
+        setText($("dd-day-val"), dayPct + "%");
         updateDynamicDigits(hStr + mStr);
+        if (clockFaceIndex === 4) requestAnimationFrame(fitEditorial);
         const w = computeWords(hNum, mNum);
         setText(el.wordsPre, w.pre); setText(el.wordsHour, w.hour); setText(el.wordsSuf, w.suf);
         updateBurnInShift(now); updateAlarmButton(now);
@@ -2064,7 +2214,7 @@
       }
 
       const night = (hNum >= NIGHT_START_HOUR || hNum < NIGHT_END_HOUR) && !(currentScreen === 0 && isPlaying);
-      if (night !== lastNight) { lastNight = night; document.body.classList.toggle("night-mode", night); }
+      if (night !== lastNight) { lastNight = night; document.body.classList.toggle("night-mode", night); applyAccentTheme(); }
       applyBrightness(now);
       maybeDailyReload(now);
     }
@@ -2211,7 +2361,11 @@
         setText($("weather-desc"), info.text + " · Corrientes");
         setAll(document.querySelectorAll(".js-wx-text"), info.text);
         setText($("weather-feels"), String(Math.round(cur.apparent_temperature)));
-        setText($("weather-hum"), Math.round(cur.relative_humidity_2m) + "%");
+        const humPct = Math.max(0, Math.min(100, Math.round(cur.relative_humidity_2m)));
+        setText($("weather-hum"), humPct + "%");
+        setText($("dd-hum-val"), humPct + "%");
+        const ddHumArc = $("dd-hum-arc");
+        if (ddHumArc) ddHumArc.style.strokeDashoffset = String(100 - humPct);
         setText($("weather-rain"), Math.round(rainProb) + "%");
 
         // Pronóstico próximas horas (+3h, +6h, +9h, +12h)
