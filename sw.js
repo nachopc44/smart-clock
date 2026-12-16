@@ -1,4 +1,4 @@
-const CACHE = "smart-clock-v5";
+const CACHE = "smart-clock-v6";
 const FONT_CACHE = "smart-clock-fonts-v1";
 const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
