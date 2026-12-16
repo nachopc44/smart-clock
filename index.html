@@ -193,6 +193,7 @@
     #clock-view[data-face="9"] .cf-split { display: flex; }
     #clock-view[data-face="10"] .cf-dayprog { display: flex; }
     #clock-view[data-face="11"] .cf-pills { display: flex; }
+    #clock-view[data-face="12"] .cf-dynamic { display: flex; }
 
     #face-label {
       position: absolute; top: 16px; left: 50%; transform: translate(-50%, -24px) scale(0.9);
@@ -262,16 +263,16 @@
       color: var(--md-on-tertiary-container); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums;
     }
 
-    /* 4. Editorial: display condensado + bloque "hoja" */
-    .cf-editorial { justify-content: space-between; padding: 0 6px; gap: 20px; }
+    /* 4. Editorial: display ultra-condensado a la misma altura que el bloque "hoja" */
+    .cf-editorial { justify-content: center; padding: 0; gap: 32px; }
     .cf-editorial-time {
-      font-size: 162px; font-weight: 900; letter-spacing: -6px; line-height: 0.9;
-      color: var(--md-on-surface); font-variant-numeric: tabular-nums; --wdth: 78; --rond: 35;
+      font-size: 310px; font-weight: 900; letter-spacing: -3px; line-height: 0.78;
+      color: var(--md-on-surface); font-variant-numeric: tabular-nums; --wdth: 40; --rond: 25;
     }
     .cf-editorial-block {
-      width: 204px; height: 284px; border-radius: 102px 30px 102px 30px; background: var(--md-primary);
+      width: 210px; height: 248px; border-radius: 105px 30px 105px 30px; background: var(--md-primary);
       color: var(--md-on-primary); display: flex; align-items: center; justify-content: center;
-      font-size: 80px; font-weight: 900; padding-right: 0.14em; font-variant-numeric: tabular-nums; flex-shrink: 0; --rond: 100;
+      font-size: 84px; font-weight: 900; padding-right: 0.14em; font-variant-numeric: tabular-nums; flex-shrink: 0; --rond: 100;
     }
 
     /* 5. Palabras (hora en español) */
@@ -288,15 +289,22 @@
     .cf-words-card .t { font-size: 68px; font-weight: 900; font-variant-numeric: tabular-nums; }
     .cf-words-card .h { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.85; }
 
-    /* 6. Anillo de segundos (indicador circular ondulado) */
-    .cf-ring { flex-direction: column; }
-    .cf-ring-wrap { position: relative; width: 392px; height: 392px; }
+    /* 6. Anillo de segundos: hora/min apilados adentro + temperatura afuera */
+    .cf-ring { flex-direction: row; gap: 46px; }
+    .cf-ring-wrap { position: relative; width: 396px; height: 396px; flex-shrink: 0; }
     .cf-ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
     .cf-ring-track { fill: none; stroke: var(--md-surface-container-high); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 565.49 565.49; transition: stroke-dashoffset 1s linear, stroke-dasharray 1s linear, opacity 0.25s ease; }
     .cf-ring-prog { fill: none; stroke: var(--md-primary); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 565.49; stroke-dashoffset: 565.49; transition: stroke-dashoffset 1s linear, opacity 0.25s ease; }
-    .cf-ring-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .cf-ring-time { font-size: 76px; font-weight: 850; color: var(--md-on-surface); font-variant-numeric: tabular-nums; letter-spacing: -2px; line-height: 1; --wdth: 94; --rond: 100; }
-    .cf-ring-temp { margin-top: 12px; padding: 5px 24px; border-radius: 999px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 27px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cf-ring-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 0.85; font-variant-numeric: tabular-nums; --wdth: 104; --rond: 100; }
+    .cf-ring-h { font-size: 132px; font-weight: 900; color: var(--md-primary); letter-spacing: -5px; padding-right: 5px; }
+    .cf-ring-m { font-size: 132px; font-weight: 900; color: var(--md-on-surface); letter-spacing: -5px; padding-right: 5px; }
+    .cf-ring-side {
+      width: 204px; padding: 30px 20px; border-radius: 56px; flex-shrink: 0;
+      background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    }
+    .cf-ring-temp { font-size: 74px; font-weight: 900; line-height: 1; padding-right: 0.14em; font-variant-numeric: tabular-nums; --rond: 100; }
+    .cf-ring-date { font-size: 24px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.82; display: flex; gap: 6px; }
 
     /* 7. Fecha protagonista: tarjeta "arco" */
     .cf-date { gap: 34px; }
@@ -380,6 +388,34 @@
     .cf-pill-dt-day { font-size: 76px; font-weight: 900; line-height: 0.98; letter-spacing: -3px; }
     .cf-pill-dt-mon { font-size: 18px; font-weight: 700; text-transform: capitalize; opacity: 0.85; }
     .cf-pill-m { flex: 1.55; border-radius: 96px; background: var(--md-surface-container-highest); color: var(--md-primary); font-size: 148px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; --wdth: 116; --rond: 100; }
+
+    /* 12. Dynamic Digits (inspirada en Wear OS + ejes variables M3 Expressive) */
+    .cf-dynamic { flex-direction: column; justify-content: center; align-items: center; gap: 18px; width: 100%; }
+    .cf-dd-top { display: flex; align-items: center; gap: 10px; }
+    .cf-dd-chip {
+      padding: 7px 22px; border-radius: 999px; font-size: 20px; font-weight: 800;
+      display: flex; align-items: center; gap: 8px; --rond: 100;
+    }
+    .cf-dd-chip.dt { background: var(--md-secondary-container); color: var(--md-on-secondary-container); text-transform: uppercase; letter-spacing: 1px; }
+    .cf-dd-chip.wx { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); }
+    .cf-dd-row { display: flex; align-items: center; justify-content: center; gap: 4px; height: 274px; }
+    .cf-dd-dig {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 232px; line-height: 0.84; font-weight: var(--dd-w, 900);
+      font-variation-settings: "wdth" var(--dd-wdth, 100), "ROND" var(--dd-rond, 100);
+      transform: translateY(var(--dd-y, 0px)) rotate(var(--dd-r, 0deg));
+      transition: transform var(--dur-ds) var(--ease-fs), font-variation-settings var(--dur-ds) var(--ease-ds), font-weight var(--dur-ds) var(--ease-ds);
+    }
+    .cf-dd-dig.pop { animation: dd-pop 0.52s var(--ease-fs); }
+    @keyframes dd-pop { 0% { transform: translateY(var(--dd-y, 0px)) rotate(var(--dd-r, 0deg)) scale(0.74); } 100% { transform: translateY(var(--dd-y, 0px)) rotate(var(--dd-r, 0deg)) scale(1); } }
+    .cf-dd-d0 { color: var(--md-primary); }
+    .cf-dd-d1 { color: var(--md-tertiary); }
+    .cf-dd-d2 { color: var(--md-on-surface); }
+    .cf-dd-d3 { color: var(--md-primary); }
+    .cf-dd-sep { display: flex; flex-direction: column; gap: 22px; margin: 0 14px; }
+    .cf-dd-dot { width: 22px; height: 22px; background: var(--md-tertiary); border-radius: 7px; animation: dd-dot 2s var(--ease-ds) infinite alternate; }
+    .cf-dd-dot:last-child { background: var(--md-primary); border-radius: 50%; animation-delay: -1s; }
+    @keyframes dd-dot { from { transform: scale(0.75) rotate(0deg); opacity: 0.45; } to { transform: scale(1.1) rotate(45deg); opacity: 1; } }
 
     /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY ================= */
     #music-view { justify-content: center; padding: 18px 24px 30px 24px; }
@@ -971,9 +1007,13 @@
               <path id="ring-prog" class="cf-ring-prog" pathLength="565.49" d="M190 100L190.92 101.3L191.73 102.62L192.34 103.96L192.7 105.3L192.76 106.63L192.51 107.95L191.97 109.22L191.17 110.46L190.18 111.65L189.08 112.81L187.98 113.93L186.94 115.05L186.07 116.16L185.41 117.31L185.01 118.49L184.88 119.74L185.01 121.05L185.34 122.43L185.81 123.87L186.35 125.36L186.87 126.86L187.27 128.36L187.49 129.81L187.45 131.2L187.14 132.5L186.53 133.69L185.64 134.76L184.53 135.72L183.24 136.59L181.87 137.39L180.49 138.16L179.18 138.93L178.03 139.76L177.08 140.67L176.36 141.69L175.88 142.85L175.63 144.15L175.56 145.57L175.61 147.08L175.71 148.66L175.78 150.25L175.75 151.8L175.54 153.25L175.12 154.58L174.45 155.73L173.53 156.7L172.38 157.48L171.04 158.09L169.56 158.56L168.02 158.94L166.48 159.29L165.01 159.66L163.67 160.13L162.5 160.74L161.52 161.52L160.74 162.5L160.13 163.67L159.66 165.01L159.29 166.48L158.94 168.02L158.56 169.56L158.09 171.04L157.48 172.38L156.7 173.53L155.73 174.45L154.58 175.12L153.25 175.54L151.8 175.75L150.25 175.78L148.66 175.71L147.08 175.61L145.57 175.56L144.15 175.63L142.85 175.88L141.69 176.36L140.67 177.08L139.76 178.03L138.93 179.18L138.16 180.49L137.39 181.87L136.59 183.24L135.72 184.53L134.76 185.64L133.69 186.53L132.5 187.14L131.2 187.45L129.81 187.49L128.36 187.27L126.86 186.87L125.36 186.35L123.87 185.81L122.43 185.34L121.05 185.01L119.74 184.88L118.49 185.01L117.31 185.41L116.16 186.07L115.05 186.94L113.93 187.98L112.81 189.08L111.65 190.18L110.46 191.17L109.22 191.97L107.95 192.51L106.63 192.76L105.3 192.7L103.96 192.34L102.62 191.73L101.3 190.92L100 190L98.73 189.06L97.48 188.2L96.25 187.49L95.02 187L93.79 186.78L92.54 186.83L91.26 187.14L89.94 187.66L88.58 188.34L87.19 189.08L85.78 189.81L84.35 190.42L82.94 190.84L81.56 191L80.23 190.87L78.97 190.44L77.78 189.72L76.67 188.75L75.63 187.6L74.64 186.35L73.69 185.1L72.73 183.92L71.75 182.89L70.71 182.08L69.6 181.51L68.38 181.21L67.07 181.14L65.65 181.28L64.16 181.54L62.61 181.87L61.05 182.16L59.51 182.35L58.04 182.35L56.67 182.12L55.43 181.62L54.34 180.85L53.41 179.82L52.61 178.58L51.94 177.19L51.34 175.71L50.78 174.24L50.2 172.84L49.54 171.58L48.78 170.5L47.86 169.65L46.78 169.01L45.54 168.58L44.15 168.31L42.64 168.14L41.06 168.02L39.48 167.86L37.95 167.61L36.54 167.2L35.29 166.59L34.24 165.76L33.41 164.71L32.8 163.46L32.39 162.05L32.14 160.52L31.98 158.94L31.86 157.36L31.69 155.85L31.42 154.46L30.99 153.22L30.35 152.14L29.5 151.22L28.42 150.46L27.16 149.8L25.76 149.22L24.29 148.66L22.81 148.06L21.42 147.39L20.18 146.59L19.15 145.66L18.38 144.57L17.88 143.33L17.65 141.96L17.65 140.49L17.84 138.95L18.13 137.39L18.46 135.84L18.72 134.35L18.86 132.93L18.79 131.62L18.49 130.4L17.92 129.29L17.11 128.25L16.08 127.27L14.9 126.31L13.65 125.36L12.4 124.37L11.25 123.33L10.28 122.22L9.56 121.03L9.13 119.77L9 118.44L9.16 117.06L9.58 115.65L10.19 114.22L10.92 112.81L11.66 111.42L12.34 110.06L12.86 108.74L13.17 107.46L13.22 106.21L13 104.98L12.51 103.75L11.8 102.52L10.94 101.27L10 100L9.08 98.7L8.27 97.38L7.66 96.04L7.3 94.7L7.24 93.37L7.49 92.05L8.03 90.78L8.83 89.54L9.82 88.35L10.92 87.19L12.02 86.07L13.06 84.95L13.93 83.84L14.59 82.69L14.99 81.51L15.12 80.26L14.99 78.95L14.66 77.57L14.19 76.13L13.65 74.64L13.13 73.14L12.73 71.64L12.51 70.19L12.55 68.8L12.86 67.5L13.47 66.31L14.36 65.24L15.47 64.28L16.76 63.41L18.13 62.61L19.51 61.84L20.82 61.07L21.97 60.24L22.92 59.33L23.64 58.31L24.12 57.15L24.37 55.85L24.44 54.43L24.39 52.92L24.29 51.34L24.22 49.75L24.25 48.2L24.46 46.75L24.88 45.42L25.55 44.27L26.47 43.3L27.62 42.52L28.96 41.91L30.44 41.44L31.98 41.06L33.52 40.71L34.99 40.34L36.33 39.87L37.5 39.26L38.48 38.48L39.26 37.5L39.87 36.33L40.34 34.99L40.71 33.52L41.06 31.98L41.44 30.44L41.91 28.96L42.52 27.62L43.3 26.47L44.27 25.55L45.42 24.88L46.75 24.46L48.2 24.25L49.75 24.22L51.34 24.29L52.92 24.39L54.43 24.44L55.85 24.37L57.15 24.12L58.31 23.64L59.33 22.92L60.24 21.97L61.07 20.82L61.84 19.51L62.61 18.13L63.41 16.76L64.28 15.47L65.24 14.36L66.31 13.47L67.5 12.86L68.8 12.55L70.19 12.51L71.64 12.73L73.14 13.13L74.64 13.65L76.13 14.19L77.57 14.66L78.95 14.99L80.26 15.12L81.51 14.99L82.69 14.59L83.84 13.93L84.95 13.06L86.07 12.02L87.19 10.92L88.35 9.82L89.54 8.83L90.78 8.03L92.05 7.49L93.37 7.24L94.7 7.3L96.04 7.66L97.38 8.27L98.7 9.08L100 10L101.27 10.94L102.52 11.8L103.75 12.51L104.98 13L106.21 13.22L107.46 13.17L108.74 12.86L110.06 12.34L111.42 11.66L112.81 10.92L114.22 10.19L115.65 9.58L117.06 9.16L118.44 9L119.77 9.13L121.03 9.56L122.22 10.28L123.33 11.25L124.37 12.4L125.36 13.65L126.31 14.9L127.27 16.08L128.25 17.11L129.29 17.92L130.4 18.49L131.62 18.79L132.93 18.86L134.35 18.72L135.84 18.46L137.39 18.13L138.95 17.84L140.49 17.65L141.96 17.65L143.33 17.88L144.57 18.38L145.66 19.15L146.59 20.18L147.39 21.42L148.06 22.81L148.66 24.29L149.22 25.76L149.8 27.16L150.46 28.42L151.22 29.5L152.14 30.35L153.22 30.99L154.46 31.42L155.85 31.69L157.36 31.86L158.94 31.98L160.52 32.14L162.05 32.39L163.46 32.8L164.71 33.41L165.76 34.24L166.59 35.29L167.2 36.54L167.61 37.95L167.86 39.48L168.02 41.06L168.14 42.64L168.31 44.15L168.58 45.54L169.01 46.78L169.65 47.86L170.5 48.78L171.58 49.54L172.84 50.2L174.24 50.78L175.71 51.34L177.19 51.94L178.58 52.61L179.82 53.41L180.85 54.34L181.62 55.43L182.12 56.67L182.35 58.04L182.35 59.51L182.16 61.05L181.87 62.61L181.54 64.16L181.28 65.65L181.14 67.07L181.21 68.38L181.51 69.6L182.08 70.71L182.89 71.75L183.92 72.73L185.1 73.69L186.35 74.64L187.6 75.63L188.75 76.67L189.72 77.78L190.44 78.97L190.87 80.23L191 81.56L190.84 82.94L190.42 84.35L189.81 85.78L189.08 87.19L188.34 88.58L187.66 89.94L187.14 91.26L186.83 92.54L186.78 93.79L187 95.02L187.49 96.25L188.2 97.48L189.06 98.73Z"/>
             </svg>
             <div class="cf-ring-inner">
-              <div class="cf-ring-time js-clock-full">00:00</div>
-              <div class="cf-ring-temp opt-temp js-clock-temp">--</div>
+              <div class="cf-ring-h js-clock-h">00</div>
+              <div class="cf-ring-m js-clock-m">00</div>
             </div>
+          </div>
+          <div class="cf-ring-side">
+            <div class="cf-ring-temp opt-temp js-clock-temp">--</div>
+            <div class="cf-ring-date"><span class="js-date-wd">---</span><span class="js-date-day">--</span></div>
           </div>
         </div>
 
@@ -1052,6 +1092,21 @@
               <div class="cf-pill-dt-mon js-date-mon">---</div>
             </div>
             <div class="cf-pill-cell cf-pill-m js-clock-m">00</div>
+          </div>
+        </div>
+
+        <!-- 12 Dynamic Digits (Wear OS + M3 Expressive) -->
+        <div class="clock-face cf-dynamic">
+          <div class="cf-dd-top">
+            <div class="cf-dd-chip dt"><span class="js-date-wd">---</span><span class="js-date-day">--</span></div>
+            <div class="cf-dd-chip wx"><span class="opt-temp js-clock-temp">--</span><span>·</span><span class="js-wx-text">Corrientes</span></div>
+          </div>
+          <div class="cf-dd-row">
+            <span id="dd-0" class="cf-dd-dig cf-dd-d0">0</span>
+            <span id="dd-1" class="cf-dd-dig cf-dd-d1">0</span>
+            <div class="cf-dd-sep" aria-hidden="true"><span class="cf-dd-dot"></span><span class="cf-dd-dot"></span></div>
+            <span id="dd-2" class="cf-dd-dig cf-dd-d2">0</span>
+            <span id="dd-3" class="cf-dd-dig cf-dd-d3">0</span>
           </div>
         </div>
 
@@ -1277,8 +1332,8 @@
     ["pointerdown", "touchstart", "mousedown", "keydown"].forEach(function (evt) {
       document.addEventListener(evt, function () { lastActivity = Date.now(); }, { passive: true });
     });
-    const FACE_COUNT = 12;
-    const FACE_NAMES = ["Pixel", "Bloques", "Analógico", "Contraste", "Editorial", "Palabras", "Anillo", "Fecha", "Clima", "Bicolor", "Jornada", "Píldoras"];
+    const FACE_COUNT = 13;
+    const FACE_NAMES = ["Pixel", "Bloques", "Analógico", "Contraste", "Editorial", "Palabras", "Anillo", "Fecha", "Clima", "Bicolor", "Jornada", "Píldoras", "Dynamic Digits"];
 
     const ACCENT_THEMES = [ // tono (0-360) y saturación base; el resto de la paleta se deriva (applyPalette)
       { h: 217, s: 90 }, { h: 262, s: 90 }, { h: 112, s: 42 }, { h: 24, s: 95 }, { h: 340, s: 90 }
@@ -1439,6 +1494,39 @@
       if (nowMs - lastClockTap < 360) { applyClockFace(clockFaceIndex + 1, true); lastClockTap = 0; }
       else lastClockTap = nowMs;
     });
+
+    // Dynamic Digits (Wear OS + M3 Expressive): cada dígito 0-9 tiene su propio ancho, peso, redondez y leve inclinación
+    const DD_STYLES = [
+      { wdth: 126, w: 900, rond: 100, y: -6, r: -2 }, // 0
+      { wdth: 68,  w: 850, rond: 40,  y: 6,  r: 3  }, // 1
+      { wdth: 108, w: 900, rond: 90,  y: -8, r: 2  }, // 2
+      { wdth: 92,  w: 800, rond: 100, y: 8,  r: -3 }, // 3
+      { wdth: 118, w: 900, rond: 55,  y: -4, r: 2  }, // 4
+      { wdth: 84,  w: 850, rond: 95,  y: 6,  r: -2 }, // 5
+      { wdth: 122, w: 900, rond: 100, y: -8, r: 3  }, // 6
+      { wdth: 78,  w: 800, rond: 45,  y: 4,  r: -3 }, // 7
+      { wdth: 114, w: 900, rond: 100, y: -6, r: 2  }, // 8
+      { wdth: 96,  w: 850, rond: 100, y: 8,  r: -2 }  // 9
+    ];
+    let lastDD = "";
+    function updateDynamicDigits(digits) {
+      for (let i = 0; i < 4; i++) {
+        const ch = digits[i], node = $("dd-" + i);
+        if (!node) continue;
+        const st = DD_STYLES[Number(ch) || 0];
+        const flip = i % 2 === 0 ? 1 : -1;
+        node.style.setProperty("--dd-wdth", String(st.wdth));
+        node.style.setProperty("--dd-w", String(st.w));
+        node.style.setProperty("--dd-rond", String(st.rond));
+        node.style.setProperty("--dd-y", (st.y * flip) + "px");
+        node.style.setProperty("--dd-r", (st.r * flip) + "deg");
+        if (lastDD && lastDD[i] !== ch) {
+          node.classList.remove("pop"); void node.offsetWidth; node.classList.add("pop");
+        }
+        node.textContent = ch;
+      }
+      lastDD = digits;
+    }
 
     // Palabras en español
     const HOUR_WORDS = ["doce", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once"];
@@ -1946,6 +2034,7 @@
         const dayPct = Math.round(((hNum * 60 + mNum) / 1440) * 100);
         if (el.dayprogFill) el.dayprogFill.style.width = dayPct + "%";
         setText(el.dayprogPct, dayPct + "% del día");
+        updateDynamicDigits(hStr + mStr);
         const w = computeWords(hNum, mNum);
         setText(el.wordsPre, w.pre); setText(el.wordsHour, w.hour); setText(el.wordsSuf, w.suf);
         updateBurnInShift(now); updateAlarmButton(now);
