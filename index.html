@@ -206,19 +206,25 @@
     .cf-pixel-m { font-size: 228px; font-weight: 900; color: var(--md-on-surface); letter-spacing: -7px; padding-right: 7px; }
     .cf-pixel-badge { position: relative; width: 228px; height: 228px; display: flex; align-items: center; justify-content: center; }
     .cf-pixel-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--md-tertiary-container); }
+    .cf-pixel-badge .shape-spin { transform-box: view-box; transform-origin: 50px 50px; }
     .cf-pixel-temp {
-      position: relative; font-size: 68px; font-weight: 900; color: var(--md-on-tertiary-container); font-variant-numeric: tabular-nums;
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 68px; font-weight: 900; line-height: 1; padding: 0.04em 0.24em 0 0;
+      color: var(--md-on-tertiary-container); font-variant-numeric: proportional-nums;
       font-family: "Rubik", "Google Sans Flex", sans-serif; font-variation-settings: normal;
     }
 
-    /* 1. Bloques: grilla conectada de 3 piezas (HH + MM arriba y bloque de fecha/temp abajo cerrando la cápsula) */
+    /* 1. Bloques: grilla conectada de 3 piezas con numerales altos y anchos (Unbounded 700) */
     .cf-flip { flex-direction: column; gap: 10px; }
     .cf-flip-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
     .cf-flip-card {
       width: 348px; height: 282px;
-      display: flex; align-items: center; justify-content: center;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .cf-flip-num {
+      display: inline-block; transform: scaleY(1.26); transform-origin: center center;
       font-family: "Unbounded", "Google Sans Flex", sans-serif; font-variation-settings: normal;
-      font-size: 168px; font-weight: 800; letter-spacing: -6px; padding-right: 6px;
+      font-size: 166px; font-weight: 700; line-height: 1; letter-spacing: -6px; padding-right: 6px;
       font-variant-numeric: tabular-nums;
     }
     .cf-flip-h { background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 68px 20px 20px 20px; }
@@ -345,35 +351,33 @@
     .cf-ring-temp { font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal; font-size: 74px; font-weight: 700; line-height: 1; padding-right: 0.14em; font-variant-numeric: tabular-nums; }
     .cf-ring-date { font-size: 24px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.82; display: flex; gap: 6px; }
 
-    /* 7. Fecha protagonista: tarjeta "arco" y columna derecha igualadas al mismo alto exacto (304px) */
-    .cf-date { gap: 28px; align-items: center; justify-content: center; }
+    /* 7. Fecha protagonista: tarjeta "arco" y píldoras en su tamaño original + hora más alta para igualar los 340px */
+    .cf-date { gap: 32px; align-items: center; justify-content: center; }
     .cf-date-card {
-      width: 232px; height: 304px; border-radius: 116px 116px 40px 40px; background: var(--md-primary); color: var(--md-on-primary);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; padding-top: 12px;
+      width: 256px; height: 340px; border-radius: 128px 128px 44px 44px; background: var(--md-primary); color: var(--md-on-primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; padding-top: 14px;
     }
-    .cf-date-wd { font-size: 28px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+    .cf-date-wd { font-size: 32px; font-weight: 800; letter-spacing: 3px; padding-left: 3px; text-transform: uppercase; }
     .cf-date-day {
       font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
-      font-size: 136px; font-weight: 900; line-height: 0.98; letter-spacing: -5px; font-variant-numeric: tabular-nums;
+      font-size: 148px; font-weight: 900; line-height: 1; letter-spacing: -5px; padding-right: 5px; font-variant-numeric: proportional-nums;
     }
-    .cf-date-mon { font-size: 28px; font-weight: 700; text-transform: capitalize; }
+    .cf-date-mon { font-size: 30px; font-weight: 700; text-transform: capitalize; }
     .cf-date-right {
-      width: 468px; height: 304px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
+      height: 340px; max-width: 448px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
     }
-    .cf-date-time-wrap { width: 100%; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; }
+    .cf-date-time-wrap { max-width: 448px; display: flex; align-items: flex-start; justify-content: flex-start; overflow: hidden; }
     .cf-date-time {
-      display: inline-block; flex-shrink: 0; white-space: nowrap; transform-origin: center top;
-      font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
-      font-size: 174px; font-weight: 900; line-height: 0.88; letter-spacing: -6px; color: var(--md-on-surface); font-variant-numeric: tabular-nums;
+      display: inline-block; flex-shrink: 0; white-space: nowrap; transform-origin: left top;
+      font-family: "Big Shoulders Display", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 288px; font-weight: 800; line-height: 0.8; letter-spacing: -3px; color: var(--md-on-surface); font-variant-numeric: tabular-nums;
     }
-    .cf-date-pills { display: flex; gap: 10px; height: 84px; }
+    .cf-date-pills { display: flex; gap: 8px; }
     .cf-date-pill {
-      flex: 1; display: flex; align-items: center; justify-content: center;
-      border-radius: 30px 12px 12px 30px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
-      font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
-      font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums;
+      padding: 10px 28px; border-radius: 28px 10px 10px 28px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
+      font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums;
     }
-    .cf-date-pill.alt { border-radius: 12px 30px 30px 12px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .cf-date-pill.alt { border-radius: 10px 28px 28px 10px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
     /* 8. Clima Vivo: hora alta condensada (Big Shoulders Display) + tarjeta arco invertido */
     .cf-weather { justify-content: space-between; gap: 24px; padding: 0 6px; }
@@ -450,10 +454,13 @@
     .cf-pill-wx { flex: 1; flex-direction: column; gap: 4px; border-radius: 46px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); padding: 0 18px; }
     .cf-pill-wx-temp { font-size: 74px; font-weight: 900; line-height: 1; padding-right: 0.14em; --wdth: 118; --rond: 100; }
     .cf-pill-wx-cond { font-size: 18px; font-weight: 700; opacity: 0.85; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cf-pill-dt { flex: 1; flex-direction: column; gap: 0; border-radius: 46px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); --rond: 100; }
-    .cf-pill-dt-wd { font-size: 20px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; opacity: 0.85; }
-    .cf-pill-dt-day { font-size: 76px; font-weight: 900; line-height: 0.98; letter-spacing: -3px; --wdth: 120; }
-    .cf-pill-dt-mon { font-size: 18px; font-weight: 700; text-transform: capitalize; opacity: 0.85; }
+    .cf-pill-dt {
+      flex: 1; flex-direction: column; gap: 2px; border-radius: 46px; padding: 0 14px; text-align: center;
+      background: var(--md-secondary-container); color: var(--md-on-secondary-container); --rond: 100;
+    }
+    .cf-pill-dt-wd { width: 100%; text-align: center; font-size: 20px; font-weight: 800; letter-spacing: 2px; padding-left: 2px; text-transform: uppercase; opacity: 0.85; }
+    .cf-pill-dt-day { width: 100%; text-align: center; font-size: 76px; font-weight: 900; line-height: 0.98; letter-spacing: 0; font-variant-numeric: proportional-nums; --wdth: 112; }
+    .cf-pill-dt-mon { width: 100%; text-align: center; font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: capitalize; opacity: 0.85; }
     .cf-pill-m { flex: 1.55; border-radius: 96px; background: var(--md-surface-container-highest); color: var(--md-primary); font-size: 144px; font-weight: 900; letter-spacing: -4px; padding-right: 4px; --wdth: 132; --rond: 100; }
 
     /* 12. Dynamic Digits (Wear OS / One UI adaptado a M3 Expressive en 800×480 sin arcos) */
@@ -1011,9 +1018,9 @@
         <!-- 1 Flip / Bloques -->
         <div class="clock-face cf-flip">
           <div class="cf-flip-row">
-            <div class="cf-flip-card cf-flip-h js-clock-h">00</div>
+            <div class="cf-flip-card cf-flip-h"><span class="cf-flip-num js-clock-h">00</span></div>
             <div class="cf-flip-colon">:</div>
-            <div class="cf-flip-card cf-flip-m js-clock-m">00</div>
+            <div class="cf-flip-card cf-flip-m"><span class="cf-flip-num js-clock-m">00</span></div>
           </div>
           <div class="cf-flip-foot">
             <div class="cf-flip-date js-date-long">Cargando fecha...</div>
@@ -1563,7 +1570,7 @@
       clearTimeout(faceLabelTimer);
       faceLabelTimer = setTimeout(function () { el.faceLabel.classList.remove("show"); }, 1400);
     }
-    // Garantiza que Editorial, Palabras y Fecha jamás se corten (incluso con textos largos u offline)
+    // Garantiza que Editorial, Palabras y Fecha jamás se corten y se reacomoden solas apenas cargue cada tipografía
     function fitEditorial() {
       const node = $("editorial-time");
       if (!node || clockFaceIndex !== 4) return;
@@ -1586,11 +1593,28 @@
       if (!node || clockFaceIndex !== 7) return;
       node.style.transform = "";
       const w = node.offsetWidth;
-      if (w > 466) node.style.transform = "scaleX(" + (466 / w).toFixed(4) + ")";
+      if (w > 446) node.style.transform = "scaleX(" + (446 / w).toFixed(4) + ")";
     }
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { fitEditorial(); fitWords(); fitDate(); });
+    function fitVisibleFace() {
+      if (clockFaceIndex === 4) fitEditorial();
+      else if (clockFaceIndex === 5) fitWords();
+      else if (clockFaceIndex === 7) fitDate();
     }
+    function scheduleFaceFit() {
+      requestAnimationFrame(fitVisibleFace);
+      if (document.fonts && document.fonts.load) {
+        if (clockFaceIndex === 4) document.fonts.load('900 100px "Big Shoulders Display"').then(fitEditorial);
+        else if (clockFaceIndex === 5) document.fonts.load('900 100px "Fraunces"').then(fitWords);
+        else if (clockFaceIndex === 7) document.fonts.load('800 100px "Big Shoulders Display"').then(fitDate);
+      }
+      setTimeout(fitVisibleFace, 280);
+      setTimeout(fitVisibleFace, 900);
+    }
+    if (document.fonts) {
+      if (document.fonts.ready) document.fonts.ready.then(fitVisibleFace);
+      if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fitVisibleFace);
+    }
+    window.addEventListener("load", fitVisibleFace);
 
     function applyClockFace(idx, announce) {
       clockFaceIndex = ((idx % FACE_COUNT) + FACE_COUNT) % FACE_COUNT;
@@ -1599,9 +1623,7 @@
       if (announce) showFaceLabel((clockFaceIndex + 1) + "/" + FACE_COUNT + " · " + FACE_NAMES[clockFaceIndex]);
       lastRingSec = -1;
       updateClockAndNight();
-      if (clockFaceIndex === 4) requestAnimationFrame(fitEditorial);
-      if (clockFaceIndex === 5) requestAnimationFrame(fitWords);
-      if (clockFaceIndex === 7) requestAnimationFrame(fitDate);
+      scheduleFaceFit();
     }
     let lastClockTap = 0;
     el.clockView.addEventListener("click", function () {
@@ -2225,9 +2247,7 @@
         updateDynamicDigits(hStr + mStr);
         const w = computeWords(hNum, mNum);
         setText(el.wordsPre, w.pre); setText(el.wordsHour, w.hour); setText(el.wordsSuf, w.suf);
-        if (clockFaceIndex === 4) requestAnimationFrame(fitEditorial);
-        if (clockFaceIndex === 5) requestAnimationFrame(fitWords);
-        if (clockFaceIndex === 7) requestAnimationFrame(fitDate);
+        requestAnimationFrame(fitVisibleFace);
         updateBurnInShift(now); updateAlarmButton(now);
       }
 
