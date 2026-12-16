@@ -77,12 +77,16 @@
 
     /* Modo noche: superficies cálidas apagadas; los colores de acento se atenúan en applyPalette conservando tu tono */
     body.night-mode {
+      --md-bg: #12100c;
+      --md-surface: #181611;
       --md-on-surface: #d8c9a6;
       --md-on-surface-variant: #a99c7e;
+      --md-surface-container-lowest: #0e0c09;
       --md-surface-container-low: #17150f;
       --md-surface-container: #1c1a16;
       --md-surface-container-high: #26231d;
       --md-surface-container-highest: #302c24;
+      --md-outline-variant: #3f3a2e;
     }
 
     * {
@@ -134,19 +138,19 @@
 
     /* Capa de estado M3 + movimiento de resorte para todos los botones */
     .ctrl-btn, .action-btn, .mode-btn, .alarm-step-btn, .ring-btn, .lyrics-back-btn,
-    .pill-btn, .day-chip, .vol-step-btn, .pomo-close, .pomo-main-btn, .pomo-sub-btn {
+    .pill-btn, .day-chip, .vol-step-btn, .pomo-close, .pomo-main-btn, .pomo-sub-btn, .theme-swatch {
       position: relative; overflow: hidden;
       transition: border-radius var(--dur-fs) var(--ease-fs), transform var(--dur-fs) var(--ease-fs),
                   background-color var(--dur-de) var(--ease-de), color var(--dur-de) var(--ease-de);
     }
     .ctrl-btn::after, .action-btn::after, .mode-btn::after, .alarm-step-btn::after, .ring-btn::after, .lyrics-back-btn::after,
-    .pill-btn::after, .day-chip::after, .vol-step-btn::after, .pomo-close::after, .pomo-main-btn::after, .pomo-sub-btn::after {
+    .pill-btn::after, .day-chip::after, .vol-step-btn::after, .pomo-close::after, .pomo-main-btn::after, .pomo-sub-btn::after, .theme-swatch::after {
       content: ""; position: absolute; inset: 0; border-radius: inherit;
       background: currentColor; opacity: 0; transition: opacity var(--dur-fe) var(--ease-fe); pointer-events: none;
     }
     .ctrl-btn:active::after, .action-btn:active::after, .mode-btn:active::after, .alarm-step-btn:active::after,
     .ring-btn:active::after, .lyrics-back-btn:active::after, .pill-btn:active::after, .day-chip:active::after,
-    .vol-step-btn:active::after, .pomo-close:active::after, .pomo-main-btn:active::after, .pomo-sub-btn:active::after { opacity: 0.14; }
+    .vol-step-btn:active::after, .pomo-close:active::after, .pomo-main-btn:active::after, .pomo-sub-btn:active::after, .theme-swatch:active::after { opacity: 0.14; }
 
     .pager-dots {
       position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
@@ -351,32 +355,19 @@
     .cf-ring-temp { font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal; font-size: 74px; font-weight: 700; line-height: 1; padding-right: 0.14em; font-variant-numeric: tabular-nums; }
     .cf-ring-date { font-size: 24px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.82; display: flex; gap: 6px; }
 
-    /* 7. Fecha protagonista: tarjeta "arco" y píldoras en su tamaño original + hora más alta para igualar los 340px */
-    .cf-date { gap: 32px; align-items: center; justify-content: center; }
+    /* 7. Fecha protagonista: tarjeta "arco" */
+    .cf-date { gap: 34px; }
     .cf-date-card {
       width: 256px; height: 340px; border-radius: 128px 128px 44px 44px; background: var(--md-primary); color: var(--md-on-primary);
       display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; padding-top: 14px;
     }
-    .cf-date-wd { font-size: 32px; font-weight: 800; letter-spacing: 3px; padding-left: 3px; text-transform: uppercase; }
-    .cf-date-day {
-      font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
-      font-size: 148px; font-weight: 900; line-height: 1; letter-spacing: -5px; padding-right: 5px; font-variant-numeric: proportional-nums;
-    }
-    .cf-date-mon { font-size: 30px; font-weight: 700; text-transform: capitalize; }
-    .cf-date-right {
-      height: 340px; max-width: 448px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
-    }
-    .cf-date-time-wrap { max-width: 448px; display: flex; align-items: flex-start; justify-content: flex-start; overflow: hidden; }
-    .cf-date-time {
-      display: inline-block; flex-shrink: 0; white-space: nowrap; transform-origin: left top;
-      font-family: "Big Shoulders Display", "Google Sans Flex", sans-serif; font-variation-settings: normal;
-      font-size: 288px; font-weight: 800; line-height: 0.8; letter-spacing: -3px; color: var(--md-on-surface); font-variant-numeric: tabular-nums;
-    }
-    .cf-date-pills { display: flex; gap: 8px; }
-    .cf-date-pill {
-      padding: 10px 28px; border-radius: 28px 10px 10px 28px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
-      font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums;
-    }
+    .cf-date-wd { font-size: 34px; font-weight: 800; letter-spacing: 3px; padding-left: 3px; text-transform: uppercase; }
+    .cf-date-day { font-size: 156px; font-weight: 900; line-height: 1; letter-spacing: -6px; padding-right: 6px; font-variant-numeric: proportional-nums; }
+    .cf-date-mon { font-size: 32px; font-weight: 700; text-transform: capitalize; }
+    .cf-date-right { display: flex; flex-direction: column; align-items: flex-start; }
+    .cf-date-time { font-size: 146px; font-weight: 800; line-height: 1; letter-spacing: -6px; color: var(--md-on-surface); font-variant-numeric: tabular-nums; }
+    .cf-date-pills { display: flex; gap: 8px; margin-top: 22px; }
+    .cf-date-pill { padding: 10px 28px; border-radius: 28px 10px 10px 28px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .cf-date-pill.alt { border-radius: 10px 28px 28px 10px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
     /* 8. Clima Vivo: hora alta condensada (Big Shoulders Display) + tarjeta arco invertido */
@@ -749,6 +740,36 @@
     .alarm-col:nth-child(3) .alarm-val { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border-radius: 12px 36px 36px 12px; }
     .alarm-colon { font-size: 56px; font-weight: 800; color: var(--md-on-surface-variant); padding-bottom: 6px; margin: 0 -6px; }
 
+    /* Selector visual de paletas (Bottom Sheet M3 Expressive) */
+    #theme-drawer { padding-bottom: 52px; }
+    #theme-drawer .drawer-header { margin-bottom: 18px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .theme-swatch {
+      height: 92px; border: none; border-radius: 24px; padding: 8px 4px;
+      background: var(--md-surface-container); color: var(--md-on-surface-variant); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+    }
+    .theme-swatch:active { transform: scale(0.94); border-radius: 16px; }
+    .theme-swatch.active {
+      background: var(--md-secondary-container); color: var(--md-on-secondary-container);
+      border-radius: 28px; box-shadow: inset 0 0 0 2px var(--md-primary);
+    }
+    .theme-dot {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--sw-p) 0% 50%, var(--sw-t) 50% 100%);
+      box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.22);
+      transition: border-radius var(--dur-fs) var(--ease-fs), transform var(--dur-fs) var(--ease-fs);
+    }
+    .theme-swatch.active .theme-dot { border-radius: 14px; transform: scale(1.06); }
+    .theme-dot svg {
+      width: 22px; height: 22px; fill: #121316; opacity: 0; transform: scale(0.5);
+      background: rgba(255, 255, 255, 0.78); border-radius: 50%; padding: 2px;
+      transition: opacity var(--dur-fe) var(--ease-fe), transform var(--dur-fs) var(--ease-fs);
+    }
+    .theme-swatch.active .theme-dot svg { opacity: 1; transform: scale(1); }
+    .theme-name { font-size: 13px; font-weight: 700; line-height: 1.1; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
     #wa-toast {
       position: absolute; top: 16px; left: 50%; width: 640px;
       background: var(--md-surface-container-highest);
@@ -1105,9 +1126,7 @@
             <div class="cf-date-mon js-date-mon">---</div>
           </div>
           <div class="cf-date-right">
-            <div class="cf-date-time-wrap">
-              <div id="date-time" class="cf-date-time js-clock-full">00:00</div>
-            </div>
+            <div class="cf-date-time js-clock-full">00:00</div>
             <div class="cf-date-pills">
               <div class="cf-date-pill opt-temp js-clock-temp">--</div>
               <div class="cf-date-pill alt js-date-year">----</div>
@@ -1334,6 +1353,20 @@
       </div>
     </div>
 
+    <!-- BOTTOM SHEET TEMA DE COLOR -->
+    <div id="theme-backdrop" class="sheet-backdrop"></div>
+    <div id="theme-drawer" class="sheet-drawer">
+      <div class="drawer-handle"></div>
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <span class="drawer-title">Color</span>
+          <span id="theme-active-name" class="drawer-pct">Azul Pixel</span>
+        </div>
+        <button id="btn-theme-dynamic" class="pill-btn">✦ Dinámico Spotify</button>
+      </div>
+      <div id="theme-grid" class="theme-grid"></div>
+    </div>
+
     <div id="health"></div>
 
     <!-- PÍLDORA FLOTANTE POMODORO -->
@@ -1422,8 +1455,19 @@
     const FACE_COUNT = 13;
     const FACE_NAMES = ["Pixel", "Bloques", "Analógico", "Contraste", "Editorial", "Palabras", "Anillo", "Fecha", "Clima", "Bicolor", "Jornada", "Píldoras", "Dynamic Digits"];
 
-    const ACCENT_THEMES = [ // tono (0-360) y saturación base; el resto de la paleta se deriva (applyPalette)
-      { h: 217, s: 90 }, { h: 262, s: 90 }, { h: 112, s: 42 }, { h: 24, s: 95 }, { h: 340, s: 90 }
+    const ACCENT_THEMES = [ // 12 paletas M3 Expressive curadas (primario + terciario a medida + luminosidad calibrada)
+      { name: "Azul Pixel", h: 217, s: 88, th: 277, ts: 68, pl: 82, tl: 81 },
+      { name: "Lavanda",    h: 262, s: 88, th: 336, ts: 74, pl: 83, tl: 82 },
+      { name: "Salvia",     h: 122, s: 54, th: 44,  ts: 64, pl: 78, tl: 78 },
+      { name: "Durazno",    h: 24,  s: 92, th: 344, ts: 72, pl: 78, tl: 81 },
+      { name: "Rosa",       h: 340, s: 88, th: 28,  ts: 86, pl: 82, tl: 80 },
+      { name: "Cian Wear",  h: 192, s: 88, th: 228, ts: 82, pl: 76, tl: 82 },
+      { name: "Lima Volt",  h: 76,  s: 88, th: 162, ts: 68, pl: 74, tl: 75 },
+      { name: "Miel",       h: 43,  s: 94, th: 16,  ts: 86, pl: 74, tl: 78 },
+      { name: "Atardecer",  h: 8,   s: 90, th: 274, ts: 74, pl: 79, tl: 81 },
+      { name: "Océano",     h: 171, s: 64, th: 40,  ts: 72, pl: 73, tl: 78 },
+      { name: "Monocromo",  h: 220, s: 6,  th: 220, ts: 4,  pl: 90, tl: 74, mono: true },
+      { name: "Cyber",      h: 312, s: 92, th: 190, ts: 90, pl: 80, tl: 76 }
     ];
 
     // ---------- Helpers y caché de DOM ----------
@@ -1457,7 +1501,7 @@
     let currentScreen = 1, lyricsOnlyMode = false, lightIsOn = false;
     let brightnessMode = localStorage.getItem("sc_bright_mode") || "auto";
     let manualBrightness = Number(localStorage.getItem("sc_bright_level") || 80);
-    let drawerOpen = false, alarmDrawerOpen = false, lastHwBrightSent = -1, hwBrightTimer = null, lastBrightLevel = -1;
+    let drawerOpen = false, alarmDrawerOpen = false, themeDrawerOpen = false, lastHwBrightSent = -1, hwBrightTimer = null, lastBrightLevel = -1;
 
     const health = { weatherOk: Date.now(), spotifyOk: Date.now(), ntfyOk: Date.now(), wpFail: false };
     const WP_RETRY_MS = 30000;
@@ -1500,19 +1544,51 @@
       }
       return "#" + f(0) + f(8) + f(4);
     }
-    // Paleta M3 Expressive: primario + secundario neutro + terciario (+60° de tono) con sus contenedores
-    // En modo noche atenúa brillo/saturación conservando el tono elegido por el usuario
-    function applyPalette(h, s) {
-      const r = document.documentElement.style, t = h + 60;
+    // Paleta M3 Expressive completa: primario + secundario + terciario a medida + superficies neutras teñidas sutilmente
+    // En modo noche atenúa brillo/saturación conservando tu tono elegido (y body.night-mode aplica las superficies cálidas)
+    function applyPalette(h, s, th, ts, pl, tl, mono) {
+      const r = document.documentElement.style;
       const night = document.body.classList.contains("night-mode");
-      s = Math.max(40, Math.min(92, s));
+      const t = (th != null) ? th : (h + 60);
+      if (mono) {
+        const P = {
+          "primary": hslHex(h, s, night ? 70 : (pl || 90)),
+          "on-primary": hslHex(h, s, night ? 12 : 16),
+          "primary-container": hslHex(h, s, night ? 20 : 28),
+          "on-primary-container": hslHex(h, s, night ? 82 : 93),
+          "secondary-container": hslHex(h, s, night ? 17 : 22),
+          "on-secondary-container": hslHex(h, s, night ? 80 : 90),
+          "tertiary": hslHex(t, ts, night ? 56 : (tl || 74)),
+          "on-tertiary": hslHex(t, ts, night ? 12 : 16),
+          "tertiary-container": hslHex(t, ts, night ? 18 : 25),
+          "on-tertiary-container": hslHex(t, ts, night ? 78 : 88),
+          "bg": "#111214", "surface": "#18191b",
+          "surface-container-lowest": "#0c0d0e", "surface-container-low": "#17181a",
+          "surface-container": "#1e1f22", "surface-container-high": "#28292d", "surface-container-highest": "#333539",
+          "on-surface": "#e6e7ea", "on-surface-variant": "#b8bbc2", "outline-variant": "#43454a"
+        };
+        for (const k in P) r.setProperty("--md-" + k, P[k]);
+        return;
+      }
+      s = Math.max(40, Math.min(95, s));
+      const baseTs = (ts != null) ? Math.max(30, Math.min(95, ts)) : Math.max(45, s * 0.7);
       const sn = night ? s * 0.62 : s;
+      const tsn = night ? baseTs * 0.62 : baseTs;
+      const pLight = night ? Math.round((pl || 81) * 0.78) : (pl || 81);
+      const tLight = night ? Math.round((tl || 80) * 0.77) : (tl || 80);
+      const pcLight = night ? 20 : ((h > 35 && h < 195) ? 25 : 30);
+      const tcLight = night ? 19 : ((t > 35 && t < 195) ? 24 : 28);
+      const ns = Math.round(Math.min(18, Math.max(8, s * 0.17))); // tinte sutil para superficies Material You
       const P = {
-        "primary": hslHex(h, sn, night ? 64 : 81), "on-primary": hslHex(h, Math.min(sn, 90), night ? 15 : 20),
-        "primary-container": hslHex(h, sn * 0.85, night ? 22 : 31), "on-primary-container": hslHex(h, night ? 60 : 90, night ? 82 : 91),
-        "secondary-container": hslHex(h, night ? 16 : 20, night ? 19 : 26), "on-secondary-container": hslHex(h, night ? 48 : 70, night ? 82 : 91),
-        "tertiary": hslHex(t, Math.max(36, sn * 0.7), night ? 62 : 80), "on-tertiary": hslHex(t, 45, night ? 15 : 20),
-        "tertiary-container": hslHex(t, Math.max(24, sn * 0.5), night ? 20 : 29), "on-tertiary-container": hslHex(t, night ? 52 : 75, night ? 82 : 91)
+        "primary": hslHex(h, sn, pLight), "on-primary": hslHex(h, Math.min(sn, 90), night ? 14 : 18),
+        "primary-container": hslHex(h, sn * 0.82, pcLight), "on-primary-container": hslHex(h, night ? 60 : 90, night ? 82 : 91),
+        "secondary-container": hslHex(h, night ? 16 : 22, night ? 19 : 25), "on-secondary-container": hslHex(h, night ? 48 : 70, night ? 82 : 91),
+        "tertiary": hslHex(t, tsn, tLight), "on-tertiary": hslHex(t, Math.min(tsn, 80), night ? 14 : 18),
+        "tertiary-container": hslHex(t, tsn * 0.68, tcLight), "on-tertiary-container": hslHex(t, night ? 52 : 78, night ? 82 : 91),
+        "bg": hslHex(h, ns * 0.85, 7), "surface": hslHex(h, ns, 10),
+        "surface-container-lowest": hslHex(h, ns * 0.7, 5), "surface-container-low": hslHex(h, ns, 10),
+        "surface-container": hslHex(h, ns, 13), "surface-container-high": hslHex(h, ns * 1.15, 17), "surface-container-highest": hslHex(h, ns * 1.25, 22),
+        "on-surface": hslHex(h, ns * 0.6, 90), "on-surface-variant": hslHex(h, ns, 78), "outline-variant": hslHex(h, ns, 29)
       };
       for (const k in P) r.setProperty("--md-" + k, P[k]);
     }
@@ -1530,12 +1606,62 @@
       const c = rgbToHs(rgb);
       if (c.s < 12) applyPalette(217, 70); else applyPalette(c.h, Math.max(55, c.s));
     }
+    function renderThemeDrawer() {
+      const grid = $("theme-grid");
+      if (grid) {
+        const btns = grid.children;
+        for (let i = 0; i < btns.length; i++) btns[i].classList.toggle("active", !dynamicAccent && i === accentIndex);
+      }
+      const dynBtn = $("btn-theme-dynamic");
+      if (dynBtn) {
+        dynBtn.classList.toggle("filled", dynamicAccent);
+        setText(dynBtn, dynamicAccent ? "✓ Dinámico Spotify" : "✦ Dinámico Spotify");
+      }
+      const cur = ACCENT_THEMES[accentIndex % ACCENT_THEMES.length];
+      setText($("theme-active-name"), dynamicAccent ? "Dinámico · Spotify" : cur.name);
+    }
     function applyAccentTheme() {
       $("btn-theme").classList.toggle("theme-dynamic", dynamicAccent);
-      if (dynamicAccent) { applyDynamicPalette(lastAlbumRgb); return; }
-      const t = ACCENT_THEMES[accentIndex % ACCENT_THEMES.length];
-      applyPalette(t.h, t.s);
+      if (dynamicAccent) applyDynamicPalette(lastAlbumRgb);
+      else {
+        const t = ACCENT_THEMES[accentIndex % ACCENT_THEMES.length];
+        applyPalette(t.h, t.s, t.th, t.ts, t.pl, t.tl, t.mono);
+      }
+      renderThemeDrawer();
     }
+    function setThemeDrawerOpen(open) {
+      themeDrawerOpen = open;
+      if (open) renderThemeDrawer();
+      $("theme-drawer").classList.toggle("open", open);
+      $("theme-backdrop").classList.toggle("open", open);
+    }
+    (function buildThemeGrid() {
+      const grid = $("theme-grid");
+      if (!grid) return;
+      ACCENT_THEMES.forEach(function (t, idx) {
+        const pCol = hslHex(t.h, t.s, t.pl || 81);
+        const tCol = hslHex(t.th, t.ts, t.tl || 80);
+        const btn = document.createElement("button");
+        btn.className = "theme-swatch";
+        btn.setAttribute("aria-label", t.name);
+        btn.innerHTML =
+          '<span class="theme-dot" style="--sw-p:' + pCol + ';--sw-t:' + tCol + '">' +
+            '<svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>' +
+          '</span><span class="theme-name">' + t.name + "</span>";
+        btn.addEventListener("click", function () {
+          dynamicAccent = false; localStorage.setItem("sc_accent_dynamic", "0");
+          accentIndex = idx; localStorage.setItem("sc_accent_idx", String(idx));
+          applyAccentTheme();
+        });
+        grid.appendChild(btn);
+      });
+    })();
+    $("theme-backdrop").addEventListener("click", function () { setThemeDrawerOpen(false); });
+    $("btn-theme-dynamic").addEventListener("click", function () {
+      dynamicAccent = !dynamicAccent;
+      localStorage.setItem("sc_accent_dynamic", dynamicAccent ? "1" : "0");
+      applyAccentTheme();
+    });
 
     // Helper genérico de "mantener presionado"
     function attachHold(btn, ms, onHold) {
@@ -1553,14 +1679,11 @@
 
     const themeBtn = $("btn-theme");
     attachHold(themeBtn, 800, function () {
-      dynamicAccent = true; localStorage.setItem("sc_accent_dynamic", "1"); applyAccentTheme();
+      dynamicAccent = !dynamicAccent; localStorage.setItem("sc_accent_dynamic", dynamicAccent ? "1" : "0"); applyAccentTheme();
     });
     themeBtn.addEventListener("click", function () {
       if (themeBtn._held) { themeBtn._held = false; return; }
-      dynamicAccent = false; localStorage.setItem("sc_accent_dynamic", "0");
-      accentIndex = (accentIndex + 1) % ACCENT_THEMES.length;
-      localStorage.setItem("sc_accent_idx", String(accentIndex));
-      applyAccentTheme();
+      setThemeDrawerOpen(true);
     });
 
     // ================= CARÁTULAS (DOBLE TOQUE) =================
@@ -1570,7 +1693,7 @@
       clearTimeout(faceLabelTimer);
       faceLabelTimer = setTimeout(function () { el.faceLabel.classList.remove("show"); }, 1400);
     }
-    // Garantiza que Editorial, Palabras y Fecha jamás se corten y se reacomoden solas apenas cargue cada tipografía
+    // Garantiza que Editorial y Palabras jamás se corten y se reacomoden solas apenas cargue cada tipografía
     function fitEditorial() {
       const node = $("editorial-time");
       if (!node || clockFaceIndex !== 4) return;
@@ -1588,24 +1711,15 @@
         if (w > maxW) n.style.transform = "scale(" + (maxW / w).toFixed(4) + ")";
       });
     }
-    function fitDate() {
-      const node = $("date-time");
-      if (!node || clockFaceIndex !== 7) return;
-      node.style.transform = "";
-      const w = node.offsetWidth;
-      if (w > 446) node.style.transform = "scaleX(" + (446 / w).toFixed(4) + ")";
-    }
     function fitVisibleFace() {
       if (clockFaceIndex === 4) fitEditorial();
       else if (clockFaceIndex === 5) fitWords();
-      else if (clockFaceIndex === 7) fitDate();
     }
     function scheduleFaceFit() {
       requestAnimationFrame(fitVisibleFace);
       if (document.fonts && document.fonts.load) {
         if (clockFaceIndex === 4) document.fonts.load('900 100px "Big Shoulders Display"').then(fitEditorial);
         else if (clockFaceIndex === 5) document.fonts.load('900 100px "Fraunces"').then(fitWords);
-        else if (clockFaceIndex === 7) document.fonts.load('800 100px "Big Shoulders Display"').then(fitDate);
       }
       setTimeout(fitVisibleFace, 280);
       setTimeout(fitVisibleFace, 900);
@@ -2148,14 +2262,15 @@
       if (touchTarget && (touchTarget.id === "brightness-slider" || touchTarget.closest("#progress-bar") || touchTarget.closest("#vol-hud"))) return;
       const dx = endX - touchStartX, dy = endY - touchStartY;
       if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.25) {
-        if (dy < 0 && !drawerOpen && !alarmDrawerOpen) {
+        if (dy < 0 && !drawerOpen && !alarmDrawerOpen && !themeDrawerOpen) {
           if (currentScreen === 0 && lyricsOnlyMode && touchStartY < window.innerHeight * 0.72) return;
           setDrawerOpen(true); return;
         }
         if (dy > 0 && drawerOpen) { setDrawerOpen(false); return; }
         if (dy > 0 && alarmDrawerOpen) { setAlarmDrawerOpen(false); return; }
+        if (dy > 0 && themeDrawerOpen) { setThemeDrawerOpen(false); return; }
       }
-      if (!drawerOpen && !alarmDrawerOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (!drawerOpen && !alarmDrawerOpen && !themeDrawerOpen && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (dx > 0) goToScreen(currentScreen - 1); else goToScreen(currentScreen + 1);
       }
     }
@@ -2270,7 +2385,7 @@
 
       // Pantalla de info: vuelve sola al reloj tras un rato sin tocar
       if (currentScreen === 2) {
-        if (drawerOpen || alarmDrawerOpen || pomoOpen) lastActivity = Date.now();
+        if (drawerOpen || alarmDrawerOpen || themeDrawerOpen || pomoOpen) lastActivity = Date.now();
         else if (Date.now() - lastActivity >= INFO_IDLE_TIMEOUT_MS) { goToScreen(1); return; }
       }
 
