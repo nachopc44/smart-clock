@@ -196,15 +196,15 @@
 
     .opt-temp::after { content: "°"; display: inline-block; width: 0.08em; overflow: visible; }
 
-    /* 0. Pixel Apilado: numerales redondeados y gordos (Rubik + ROND 100) + cookie de 9 lóbulos */
-    .cf-pixel { gap: 60px; }
+    /* 0. Pixel Apilado: numerales redondeados y gordos (Rubik) + cookie de 9 lóbulos */
+    .cf-pixel { gap: 54px; }
     .cf-pixel-time {
-      display: flex; flex-direction: column; align-items: center; line-height: 0.86; font-variant-numeric: tabular-nums;
+      display: flex; flex-direction: column; align-items: center; line-height: 0.82; font-variant-numeric: tabular-nums;
       font-family: "Rubik", "Google Sans Flex", sans-serif; font-variation-settings: normal;
     }
-    .cf-pixel-h { font-size: 196px; font-weight: 900; color: var(--md-primary); letter-spacing: -6px; padding-right: 6px; }
-    .cf-pixel-m { font-size: 196px; font-weight: 900; color: var(--md-on-surface); letter-spacing: -6px; padding-right: 6px; }
-    .cf-pixel-badge { position: relative; width: 224px; height: 224px; display: flex; align-items: center; justify-content: center; }
+    .cf-pixel-h { font-size: 228px; font-weight: 900; color: var(--md-primary); letter-spacing: -7px; padding-right: 7px; }
+    .cf-pixel-m { font-size: 228px; font-weight: 900; color: var(--md-on-surface); letter-spacing: -7px; padding-right: 7px; }
+    .cf-pixel-badge { position: relative; width: 228px; height: 228px; display: flex; align-items: center; justify-content: center; }
     .cf-pixel-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--md-tertiary-container); }
     .cf-pixel-temp {
       position: relative; font-size: 68px; font-weight: 900; color: var(--md-on-tertiary-container); font-variant-numeric: tabular-nums;
@@ -215,17 +215,17 @@
     .cf-flip { flex-direction: column; gap: 10px; }
     .cf-flip-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
     .cf-flip-card {
-      width: 340px; height: 276px;
+      width: 348px; height: 282px;
       display: flex; align-items: center; justify-content: center;
       font-family: "Unbounded", "Google Sans Flex", sans-serif; font-variation-settings: normal;
-      font-size: 134px; font-weight: 800; letter-spacing: -4px; padding-right: 4px;
+      font-size: 168px; font-weight: 800; letter-spacing: -6px; padding-right: 6px;
       font-variant-numeric: tabular-nums;
     }
     .cf-flip-h { background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 68px 20px 20px 20px; }
     .cf-flip-m { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border-radius: 20px 68px 20px 20px; }
     .cf-flip-colon { display: none; }
     .cf-flip-foot {
-      width: 690px; height: 78px; border-radius: 20px 20px 68px 68px;
+      width: 706px; height: 74px; border-radius: 20px 20px 68px 68px;
       background: var(--md-secondary-container); color: var(--md-on-secondary-container);
       padding: 0 44px; display: flex; align-items: center; justify-content: space-between;
     }
@@ -259,22 +259,22 @@
     }
     body.night-mode .cf-contrast-glow { display: none; }
     @keyframes glow-breathe { from { opacity: 0.08; } to { opacity: 0.2; } }
-    .cf-contrast-time { position: relative; display: flex; align-items: center; font-size: 176px; line-height: 0.94; font-variant-numeric: tabular-nums; }
+    .cf-contrast-time { position: relative; display: flex; align-items: center; font-size: 212px; line-height: 0.92; font-variant-numeric: tabular-nums; }
     .cf-contrast-h {
       font-family: "Unbounded", "Google Sans Flex", sans-serif; font-variation-settings: normal;
-      font-weight: 900; color: var(--md-primary); letter-spacing: -4px; padding-right: 4px;
+      font-weight: 900; color: var(--md-primary); letter-spacing: -6px; padding-right: 6px;
     }
     .cf-contrast-c {
       font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
-      font-weight: 300; color: var(--md-tertiary); margin: 0 10px; padding-bottom: 16px; animation: colon-pulse 2s ease-in-out infinite;
+      font-weight: 300; color: var(--md-tertiary); margin: 0 10px; padding-bottom: 18px; animation: colon-pulse 2s ease-in-out infinite;
     }
     .cf-contrast-m {
       font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
-      font-weight: 300; color: var(--md-on-surface); letter-spacing: -4px; padding-right: 4px;
+      font-weight: 300; color: var(--md-on-surface); letter-spacing: -6px; padding-right: 6px;
     }
     @keyframes colon-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .cf-contrast-temp {
-      position: absolute; top: calc(50% + 108px); left: 50%; transform: translateX(-50%);
+      position: absolute; top: calc(50% + 116px); left: 50%; transform: translateX(-50%);
       padding: 6px 28px; border-radius: 999px; background: var(--md-tertiary-container);
       color: var(--md-on-tertiary-container); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums;
       font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
@@ -298,20 +298,20 @@
       font-size: 112px; font-weight: 900; padding-right: 0.14em; font-variant-numeric: tabular-nums; flex-shrink: 0;
     }
 
-    /* 5. Palabras (hora en español a pantalla completa con soft-serif Fraunces) */
-    .cf-words { justify-content: space-between; align-items: center; padding: 0 6px; gap: 22px; width: 100%; }
+    /* 5. Palabras (hora en español centrada y pegada a la cápsula derecha, sin hueco en el medio) */
+    .cf-words { justify-content: center; align-items: center; padding: 0 6px; gap: 36px; width: 100%; }
     .cf-words-text {
-      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
-      min-width: 0; flex: 1; height: 356px; overflow: hidden;
+      display: flex; flex-direction: column; align-items: flex-end; justify-content: center; text-align: right;
+      flex: 0 1 auto; max-width: 472px; height: 356px; overflow: hidden;
       font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
     }
     .cf-words-pre { font-size: 56px; font-weight: 400; font-style: italic; color: var(--md-on-surface-variant); line-height: 1.08; }
     .cf-words-hour {
-      display: inline-block; white-space: nowrap; transform-origin: left center;
+      display: inline-block; white-space: nowrap; transform-origin: right center;
       font-size: 164px; font-weight: 900; color: var(--md-primary); line-height: 0.94; letter-spacing: -4px; margin: 4px 0 8px 0;
     }
     .cf-words-suf {
-      display: inline-block; white-space: nowrap; transform-origin: left center;
+      display: inline-block; white-space: nowrap; transform-origin: right center;
       font-size: 64px; font-weight: 700; color: var(--md-tertiary); line-height: 1.06;
     }
     .cf-words-card {
@@ -345,26 +345,35 @@
     .cf-ring-temp { font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal; font-size: 74px; font-weight: 700; line-height: 1; padding-right: 0.14em; font-variant-numeric: tabular-nums; }
     .cf-ring-date { font-size: 24px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.82; display: flex; gap: 6px; }
 
-    /* 7. Fecha protagonista: tarjeta "arco" con números soft-serif Fraunces */
-    .cf-date { gap: 34px; }
+    /* 7. Fecha protagonista: tarjeta "arco" y columna derecha igualadas al mismo alto exacto (304px) */
+    .cf-date { gap: 28px; align-items: center; justify-content: center; }
     .cf-date-card {
-      width: 256px; height: 340px; border-radius: 128px 128px 44px 44px; background: var(--md-primary); color: var(--md-on-primary);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; padding-top: 14px;
+      width: 232px; height: 304px; border-radius: 116px 116px 40px 40px; background: var(--md-primary); color: var(--md-on-primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; padding-top: 12px;
     }
-    .cf-date-wd { font-size: 32px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+    .cf-date-wd { font-size: 28px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
     .cf-date-day {
       font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
-      font-size: 148px; font-weight: 900; line-height: 1; letter-spacing: -5px; font-variant-numeric: tabular-nums;
+      font-size: 136px; font-weight: 900; line-height: 0.98; letter-spacing: -5px; font-variant-numeric: tabular-nums;
     }
-    .cf-date-mon { font-size: 30px; font-weight: 700; text-transform: capitalize; }
-    .cf-date-right { display: flex; flex-direction: column; align-items: flex-start; }
+    .cf-date-mon { font-size: 28px; font-weight: 700; text-transform: capitalize; }
+    .cf-date-right {
+      width: 468px; height: 304px; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch;
+    }
+    .cf-date-time-wrap { width: 100%; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; }
     .cf-date-time {
+      display: inline-block; flex-shrink: 0; white-space: nowrap; transform-origin: center top;
       font-family: "Fraunces", Georgia, serif; font-variation-settings: normal;
-      font-size: 136px; font-weight: 700; line-height: 1; letter-spacing: -4px; color: var(--md-on-surface); font-variant-numeric: tabular-nums;
+      font-size: 174px; font-weight: 900; line-height: 0.88; letter-spacing: -6px; color: var(--md-on-surface); font-variant-numeric: tabular-nums;
     }
-    .cf-date-pills { display: flex; gap: 8px; margin-top: 22px; }
-    .cf-date-pill { padding: 10px 28px; border-radius: 28px 10px 10px 28px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .cf-date-pill.alt { border-radius: 10px 28px 28px 10px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .cf-date-pills { display: flex; gap: 10px; height: 84px; }
+    .cf-date-pill {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      border-radius: 30px 12px 12px 30px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container);
+      font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+    .cf-date-pill.alt { border-radius: 12px 30px 30px 12px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
     /* 8. Clima Vivo: hora alta condensada (Big Shoulders Display) + tarjeta arco invertido */
     .cf-weather { justify-content: space-between; gap: 24px; padding: 0 6px; }
@@ -406,25 +415,25 @@
     .cf-split-date-box {
       flex: 1.25; border-radius: 18px; background: var(--md-secondary-container); color: var(--md-on-secondary-container);
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      font-family: "Anton", "Big Shoulders Display", sans-serif; font-variation-settings: normal;
-      font-size: 46px; font-weight: 400; letter-spacing: 1px; text-transform: uppercase; font-variant-numeric: tabular-nums;
+      font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 36px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-variant-numeric: tabular-nums;
     }
     .cf-split-temp-box {
       flex: 1; border-radius: 18px 18px 54px 18px; background: var(--md-primary-container); color: var(--md-on-primary-container);
       display: flex; align-items: center; justify-content: center;
-      font-family: "Anton", "Big Shoulders Display", sans-serif; font-variation-settings: normal;
-      font-size: 54px; font-weight: 400; padding-right: 0.14em; font-variant-numeric: tabular-nums;
+      font-family: "Space Grotesk", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 36px; font-weight: 700; padding-right: 0.14em; font-variant-numeric: tabular-nums;
     }
 
-    /* 10. Jornada: contraste sólido vs delineado (Unbounded 900) + progreso del día */
+    /* 10. Jornada: contraste sólido (Rubik 900) vs delineado abierto sin superposición (Rubik 700) */
     .cf-dayprog { flex-direction: column; gap: 22px; width: 100%; }
     .cf-dayprog-time {
-      display: flex; align-items: center; font-size: 138px; font-weight: 900; line-height: 0.94; font-variant-numeric: tabular-nums;
-      font-family: "Unbounded", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      display: flex; align-items: center; font-size: 186px; line-height: 0.9; font-variant-numeric: tabular-nums;
+      font-family: "Rubik", "Google Sans Flex", sans-serif; font-variation-settings: normal;
     }
-    .cf-dayprog-h { color: var(--md-primary); letter-spacing: -4px; padding-right: 4px; }
-    .cf-dayprog-c { color: var(--md-tertiary); margin: 0 10px; padding-bottom: 12px; font-weight: 700; }
-    .cf-dayprog-m { color: transparent; -webkit-text-stroke: 4px var(--md-on-surface); letter-spacing: -4px; padding-right: 4px; }
+    .cf-dayprog-h { font-weight: 900; color: var(--md-primary); letter-spacing: -4px; padding-right: 4px; }
+    .cf-dayprog-c { font-weight: 700; color: var(--md-tertiary); margin: 0 12px; padding-bottom: 14px; }
+    .cf-dayprog-m { font-weight: 700; color: transparent; -webkit-text-stroke: 3.5px var(--md-on-surface); letter-spacing: 5px; padding-left: 3px; }
     .cf-dayprog-bar { width: 620px; height: 32px; display: flex; align-items: center; }
     .cf-dayprog-fill { height: 22px; width: 50%; min-width: 14px; border-radius: 999px; background: var(--md-primary); transition: width 0.6s var(--ease-ds); }
     .cf-dayprog-thumb { width: 6px; height: 32px; border-radius: 999px; background: var(--md-tertiary); margin: 0 7px; flex-shrink: 0; }
@@ -1089,7 +1098,9 @@
             <div class="cf-date-mon js-date-mon">---</div>
           </div>
           <div class="cf-date-right">
-            <div class="cf-date-time js-clock-full">00:00</div>
+            <div class="cf-date-time-wrap">
+              <div id="date-time" class="cf-date-time js-clock-full">00:00</div>
+            </div>
             <div class="cf-date-pills">
               <div class="cf-date-pill opt-temp js-clock-temp">--</div>
               <div class="cf-date-pill alt js-date-year">----</div>
@@ -1552,7 +1563,7 @@
       clearTimeout(faceLabelTimer);
       faceLabelTimer = setTimeout(function () { el.faceLabel.classList.remove("show"); }, 1400);
     }
-    // Garantiza que Editorial y Palabras jamás se corten (incluso con textos largos u offline)
+    // Garantiza que Editorial, Palabras y Fecha jamás se corten (incluso con textos largos u offline)
     function fitEditorial() {
       const node = $("editorial-time");
       if (!node || clockFaceIndex !== 4) return;
@@ -1561,10 +1572,8 @@
       if (w > 490) node.style.transform = "scaleX(" + (490 / w).toFixed(4) + ")";
     }
     function fitWords() {
-      const box = $("words-box");
-      if (!box || clockFaceIndex !== 5) return;
-      const maxW = box.clientWidth;
-      if (maxW <= 0) return;
+      if (clockFaceIndex !== 5) return;
+      const maxW = 472;
       [el.wordsHour, el.wordsSuf].forEach(function (n) {
         if (!n) return;
         n.style.transform = "";
@@ -1572,8 +1581,15 @@
         if (w > maxW) n.style.transform = "scale(" + (maxW / w).toFixed(4) + ")";
       });
     }
+    function fitDate() {
+      const node = $("date-time");
+      if (!node || clockFaceIndex !== 7) return;
+      node.style.transform = "";
+      const w = node.offsetWidth;
+      if (w > 466) node.style.transform = "scaleX(" + (466 / w).toFixed(4) + ")";
+    }
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { fitEditorial(); fitWords(); });
+      document.fonts.ready.then(function () { fitEditorial(); fitWords(); fitDate(); });
     }
 
     function applyClockFace(idx, announce) {
@@ -1585,6 +1601,7 @@
       updateClockAndNight();
       if (clockFaceIndex === 4) requestAnimationFrame(fitEditorial);
       if (clockFaceIndex === 5) requestAnimationFrame(fitWords);
+      if (clockFaceIndex === 7) requestAnimationFrame(fitDate);
     }
     let lastClockTap = 0;
     el.clockView.addEventListener("click", function () {
@@ -2210,6 +2227,7 @@
         setText(el.wordsPre, w.pre); setText(el.wordsHour, w.hour); setText(el.wordsSuf, w.suf);
         if (clockFaceIndex === 4) requestAnimationFrame(fitEditorial);
         if (clockFaceIndex === 5) requestAnimationFrame(fitWords);
+        if (clockFaceIndex === 7) requestAnimationFrame(fitDate);
         updateBurnInShift(now); updateAlarmButton(now);
       }
 
