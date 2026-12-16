@@ -192,7 +192,7 @@
     #clock-view[data-face="8"] .cf-weather { display: flex; }
     #clock-view[data-face="9"] .cf-split { display: flex; }
     #clock-view[data-face="10"] .cf-dayprog { display: flex; }
-    #clock-view[data-face="11"] .cf-pills { display: grid; }
+    #clock-view[data-face="11"] .cf-pills { display: flex; }
 
     #face-label {
       position: absolute; top: 16px; left: 50%; transform: translate(-50%, -24px) scale(0.9);
@@ -213,33 +213,34 @@
     .cf-pixel-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--md-tertiary-container); }
     .cf-pixel-temp { position: relative; font-size: 68px; font-weight: 800; color: var(--md-on-tertiary-container); font-variant-numeric: tabular-nums; --rond: 100; }
 
-    /* 1. Bloques: dos contenedores conectados (radio exterior grande, interior chico) */
+    /* 1. Bloques: dos contenedores conectados amplios */
     .cf-flip { flex-direction: column; }
-    .cf-flip-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .cf-flip-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 34px; }
     .cf-flip-card {
-      width: 300px; height: 262px;
+      width: 340px; height: 284px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 200px; font-weight: 850; letter-spacing: -8px; padding-right: 8px;
-      font-variant-numeric: tabular-nums; --wdth: 108; --rond: 95;
+      font-size: 174px; font-weight: 850; letter-spacing: -6px; padding-right: 6px;
+      font-variant-numeric: tabular-nums; --wdth: 96; --rond: 95;
     }
-    .cf-flip-h { background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 110px 28px 28px 110px; }
-    .cf-flip-m { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border-radius: 28px 110px 110px 28px; }
+    .cf-flip-h { background: var(--md-primary-container); color: var(--md-on-primary-container); border-radius: 84px 26px 26px 84px; }
+    .cf-flip-m { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); border-radius: 26px 84px 84px 26px; }
     .cf-flip-colon { display: none; }
     .cf-flip-temp {
-      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
       padding: 8px 30px; border-radius: 999px; background: var(--md-secondary-container);
       color: var(--md-on-secondary-container); font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums;
     }
 
     /* 2. Analógico: dial cookie de 12 lóbulos */
-    .cf-analog { gap: 52px; }
+    .cf-analog { gap: 48px; }
     .cf-analog-dial { width: 340px; height: 340px; flex-shrink: 0; }
     .cf-analog-dial svg { width: 100%; height: 100%; display: block; }
     .cf-analog-temp-card {
-      background: var(--md-tertiary-container); border-radius: 120px 36px 120px 36px;
-      padding: 44px 52px; display: flex; align-items: center; justify-content: center;
+      width: 248px; height: 212px; flex-shrink: 0;
+      background: var(--md-tertiary-container); border-radius: 92px 32px 92px 32px;
+      display: flex; align-items: center; justify-content: center;
     }
-    .cf-analog-temp { font-size: 104px; font-weight: 800; color: var(--md-on-tertiary-container); line-height: 1; font-variant-numeric: tabular-nums; }
+    .cf-analog-temp { font-size: 96px; font-weight: 850; color: var(--md-on-tertiary-container); line-height: 1; padding-right: 0.18em; font-variant-numeric: tabular-nums; --rond: 100; }
 
     /* 3. Contraste tipográfico: ancho y peso opuestos en el mismo renglón (glow sin blur) */
     .cf-contrast { flex-direction: column; }
@@ -262,15 +263,15 @@
     }
 
     /* 4. Editorial: display condensado + bloque "hoja" */
-    .cf-editorial { justify-content: space-between; padding: 0 10px; gap: 28px; }
+    .cf-editorial { justify-content: space-between; padding: 0 6px; gap: 20px; }
     .cf-editorial-time {
-      font-size: 202px; font-weight: 900; letter-spacing: -6px; line-height: 0.9;
+      font-size: 162px; font-weight: 900; letter-spacing: -6px; line-height: 0.9;
       color: var(--md-on-surface); font-variant-numeric: tabular-nums; --wdth: 78; --rond: 35;
     }
     .cf-editorial-block {
-      width: 214px; height: 300px; border-radius: 112px 32px 112px 32px; background: var(--md-primary);
+      width: 204px; height: 284px; border-radius: 102px 30px 102px 30px; background: var(--md-primary);
       color: var(--md-on-primary); display: flex; align-items: center; justify-content: center;
-      font-size: 88px; font-weight: 900; font-variant-numeric: tabular-nums; flex-shrink: 0; --rond: 100;
+      font-size: 80px; font-weight: 900; padding-right: 0.14em; font-variant-numeric: tabular-nums; flex-shrink: 0; --rond: 100;
     }
 
     /* 5. Palabras (hora en español) */
@@ -289,13 +290,13 @@
 
     /* 6. Anillo de segundos (indicador circular ondulado) */
     .cf-ring { flex-direction: column; }
-    .cf-ring-wrap { position: relative; width: 372px; height: 372px; }
+    .cf-ring-wrap { position: relative; width: 392px; height: 392px; }
     .cf-ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
     .cf-ring-track { fill: none; stroke: var(--md-surface-container-high); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 565.49 565.49; transition: stroke-dashoffset 1s linear, stroke-dasharray 1s linear, opacity 0.25s ease; }
     .cf-ring-prog { fill: none; stroke: var(--md-primary); stroke-width: 8.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 565.49; stroke-dashoffset: 565.49; transition: stroke-dashoffset 1s linear, opacity 0.25s ease; }
     .cf-ring-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .cf-ring-time { font-size: 98px; font-weight: 800; color: var(--md-on-surface); font-variant-numeric: tabular-nums; letter-spacing: -3px; line-height: 1; }
-    .cf-ring-temp { margin-top: 12px; padding: 4px 24px; border-radius: 999px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .cf-ring-time { font-size: 76px; font-weight: 850; color: var(--md-on-surface); font-variant-numeric: tabular-nums; letter-spacing: -2px; line-height: 1; --wdth: 94; --rond: 100; }
+    .cf-ring-temp { margin-top: 12px; padding: 5px 24px; border-radius: 999px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 27px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
     /* 7. Fecha protagonista: tarjeta "arco" */
     .cf-date { gap: 34px; }
@@ -312,22 +313,22 @@
     .cf-date-pill { padding: 10px 28px; border-radius: 28px 10px 10px 28px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
     .cf-date-pill.alt { border-radius: 10px 28px 28px 10px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
-    /* 8. Clima Vivo: hora grande + tarjeta arco invertido con SVG del clima */
-    .cf-weather { justify-content: space-between; gap: 28px; padding: 0 6px; }
+    /* 8. Clima Vivo: hora grande + tarjeta arco invertido con texto arriba e ícono abajo */
+    .cf-weather { justify-content: space-between; gap: 24px; padding: 0 6px; }
     .cf-wx-left { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; flex: 1; }
-    .cf-wx-time { font-size: 162px; font-weight: 900; line-height: 0.92; letter-spacing: -6px; color: var(--md-on-surface); font-variant-numeric: tabular-nums; --wdth: 88; --rond: 100; }
+    .cf-wx-time { font-size: 152px; font-weight: 900; line-height: 0.92; letter-spacing: -6px; color: var(--md-on-surface); font-variant-numeric: tabular-nums; --wdth: 88; --rond: 100; }
     .cf-wx-date { margin-top: 18px; padding: 8px 22px; border-radius: 999px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-size: 22px; font-weight: 700; --rond: 90; }
     .cf-wx-card {
       width: 244px; height: 336px; flex-shrink: 0; border-radius: 56px 56px 122px 122px;
       background: var(--md-primary-container); color: var(--md-on-primary-container);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 18px 16px 26px 16px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 26px 16px 18px 16px;
     }
-    .cf-wx-icon { width: 114px; height: 114px; flex-shrink: 0; }
+    .cf-wx-temp { font-size: 78px; font-weight: 900; line-height: 1; padding-right: 0.14em; font-variant-numeric: tabular-nums; --rond: 100; }
+    .cf-wx-cond { font-size: 19px; font-weight: 700; opacity: 0.88; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cf-wx-icon { width: 96px; height: 96px; flex-shrink: 0; margin-top: 6px; }
     .cf-wx-icon svg { display: block; width: 100%; height: 100%; }
-    .cf-wx-temp { font-size: 74px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; --rond: 100; }
-    .cf-wx-cond { font-size: 18px; font-weight: 700; opacity: 0.85; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* 9. Bicolor: poster partido asimétrico estilo M3 Expressive */
+    /* 9. Bicolor: poster partido asimétrico (fecha y temp en 2 contenedores separados) */
     .cf-split { width: 100%; height: 382px; gap: 10px; align-items: stretch; }
     .cf-split-h {
       flex: 1.15; border-radius: 54px 18px 18px 54px; background: var(--md-primary); color: var(--md-on-primary);
@@ -340,12 +341,17 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 162px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; font-variant-numeric: tabular-nums; --wdth: 108; --rond: 100;
     }
-    .cf-split-bar {
-      flex: 0.72; border-radius: 18px 18px 54px 18px; background: var(--md-secondary-container); color: var(--md-on-secondary-container);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
-      font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; --rond: 100;
+    .cf-split-bar { flex: 0.72; display: flex; gap: 10px; }
+    .cf-split-date-box {
+      flex: 1.25; border-radius: 18px; background: var(--md-secondary-container); color: var(--md-on-secondary-container);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-size: 30px; font-weight: 850; text-transform: uppercase; font-variant-numeric: tabular-nums; --rond: 100;
     }
-    .cf-split-date { display: flex; gap: 8px; text-transform: uppercase; }
+    .cf-split-temp-box {
+      flex: 1; border-radius: 18px 18px 54px 18px; background: var(--md-primary-container); color: var(--md-on-primary-container);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; font-weight: 900; padding-right: 0.14em; font-variant-numeric: tabular-nums; --rond: 100;
+    }
 
     /* 10. Jornada: hora gigante + progreso del día M3 Expressive */
     .cf-dayprog { flex-direction: column; gap: 22px; width: 100%; }
@@ -361,16 +367,19 @@
     .cf-dayprog-info { font-size: 22px; font-weight: 700; color: var(--md-on-surface-variant); display: flex; align-items: center; gap: 10px; }
     .cf-dayprog-pct { padding: 6px 20px; border-radius: 999px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; --rond: 100; }
 
-    /* 11. Píldoras: bento 2x2 de cápsulas M3 Expressive */
-    .cf-pills { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; width: 100%; height: 376px; }
+    /* 11. Píldoras: bento asimétrico (píldoras anchas para hora/min + squircles compactos para clima/fecha) */
+    .cf-pills { flex-direction: column; gap: 12px; width: 100%; height: 376px; }
+    .cf-pills-row { flex: 1; display: flex; gap: 12px; width: 100%; }
     .cf-pill-cell { display: flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
-    .cf-pill-h { border-radius: 96px 26px 26px 96px; background: var(--md-primary); color: var(--md-on-primary); font-size: 148px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; --wdth: 118; --rond: 100; }
-    .cf-pill-wx { border-radius: 26px 96px 96px 26px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); gap: 14px; }
-    .cf-pill-wx-icon { width: 78px; height: 78px; flex-shrink: 0; }
-    .cf-pill-wx-icon svg { display: block; width: 100%; height: 100%; }
-    .cf-pill-wx-temp { font-size: 74px; font-weight: 900; --rond: 100; }
-    .cf-pill-dt { border-radius: 96px 26px 26px 96px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); gap: 14px; font-size: 56px; font-weight: 900; text-transform: uppercase; --rond: 100; }
-    .cf-pill-m { border-radius: 26px 96px 96px 26px; background: var(--md-surface-container-highest); color: var(--md-primary); font-size: 148px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; --wdth: 118; --rond: 100; }
+    .cf-pill-h { flex: 1.55; border-radius: 96px; background: var(--md-primary); color: var(--md-on-primary); font-size: 148px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; --wdth: 116; --rond: 100; }
+    .cf-pill-wx { flex: 1; flex-direction: column; gap: 4px; border-radius: 46px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); padding: 0 18px; }
+    .cf-pill-wx-temp { font-size: 74px; font-weight: 900; line-height: 1; padding-right: 0.14em; --rond: 100; }
+    .cf-pill-wx-cond { font-size: 18px; font-weight: 700; opacity: 0.85; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cf-pill-dt { flex: 1; flex-direction: column; gap: 0; border-radius: 46px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); --rond: 100; }
+    .cf-pill-dt-wd { font-size: 20px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; opacity: 0.85; }
+    .cf-pill-dt-day { font-size: 76px; font-weight: 900; line-height: 0.98; letter-spacing: -3px; }
+    .cf-pill-dt-mon { font-size: 18px; font-weight: 700; text-transform: capitalize; opacity: 0.85; }
+    .cf-pill-m { flex: 1.55; border-radius: 96px; background: var(--md-surface-container-highest); color: var(--md-primary); font-size: 148px; font-weight: 900; letter-spacing: -6px; padding-right: 6px; --wdth: 116; --rond: 100; }
 
     /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY ================= */
     #music-view { justify-content: center; padding: 18px 24px 30px 24px; }
@@ -991,9 +1000,9 @@
             <div class="cf-wx-date js-date-long">Cargando fecha...</div>
           </div>
           <div class="cf-wx-card">
-            <div class="cf-wx-icon js-wx-icon"></div>
             <div class="cf-wx-temp opt-temp js-clock-temp">--</div>
             <div class="cf-wx-cond js-wx-text">Corrientes</div>
+            <div class="cf-wx-icon js-wx-icon"></div>
           </div>
         </div>
 
@@ -1003,8 +1012,8 @@
           <div class="cf-split-col">
             <div class="cf-split-m js-clock-m">00</div>
             <div class="cf-split-bar">
-              <div class="cf-split-date"><span class="js-date-wd">---</span><span class="js-date-day">--</span></div>
-              <div class="opt-temp js-clock-temp">--</div>
+              <div class="cf-split-date-box"><span class="js-date-wd">---</span><span class="js-date-day">--</span></div>
+              <div class="cf-split-temp-box"><span class="opt-temp js-clock-temp">--</span></div>
             </div>
           </div>
         </div>
@@ -1029,16 +1038,21 @@
 
         <!-- 11 Píldoras -->
         <div class="clock-face cf-pills">
-          <div class="cf-pill-cell cf-pill-h js-clock-h">00</div>
-          <div class="cf-pill-cell cf-pill-wx">
-            <div class="cf-pill-wx-icon js-wx-icon"></div>
-            <div class="cf-pill-wx-temp opt-temp js-clock-temp">--</div>
+          <div class="cf-pills-row">
+            <div class="cf-pill-cell cf-pill-h js-clock-h">00</div>
+            <div class="cf-pill-cell cf-pill-wx">
+              <div class="cf-pill-wx-temp opt-temp js-clock-temp">--</div>
+              <div class="cf-pill-wx-cond js-wx-text">Corrientes</div>
+            </div>
           </div>
-          <div class="cf-pill-cell cf-pill-dt">
-            <span class="js-date-wd">---</span>
-            <span class="js-date-day">--</span>
+          <div class="cf-pills-row">
+            <div class="cf-pill-cell cf-pill-dt">
+              <div class="cf-pill-dt-wd js-date-wd">---</div>
+              <div class="cf-pill-dt-day js-date-day">--</div>
+              <div class="cf-pill-dt-mon js-date-mon">---</div>
+            </div>
+            <div class="cf-pill-cell cf-pill-m js-clock-m">00</div>
           </div>
-          <div class="cf-pill-cell cf-pill-m js-clock-m">00</div>
         </div>
 
         <div id="face-label"></div>
