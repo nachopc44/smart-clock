@@ -2645,14 +2645,15 @@
     async function fetchWeather() {
       try {
         const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
-          "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day" +
+          "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,rain,showers" +
           "&hourly=temperature_2m,weather_code,is_day,precipitation_probability&daily=sunrise,sunset&forecast_days=2&timezone=America%2FArgentina%2FCordoba");
         if (!res.ok) return;
         const data = await res.json(), cur = data.current;
         health.weatherOk = Date.now();
         const info = weatherInfoFromCode(cur.weather_code, cur.is_day === 1);
         const wc = cur.weather_code;
-        tankRain = wc >= 95 ? 3 : ((wc >= 61 && wc <= 67) || (wc >= 80 && wc <= 82) ? 2 : (wc >= 51 && wc <= 57 ? 1 : 0));
+        const rainMm = (cur.rain || 0) + (cur.showers || 0);
+        tankRain = (wc >= 51 && rainMm >= 0.4) ? (wc >= 95 || rainMm >= 3.0 ? 3 : (rainMm >= 1.0 ? 2 : 1)) : 0;
         const tempNum = String(Math.round(cur.temperature_2m));
         const nowHour = getArgentinaNow().getHours();
         const rainProb = (data.hourly && data.hourly.precipitation_probability && data.hourly.precipitation_probability[nowHour] != null)
@@ -3339,8 +3340,8 @@
     // Cangrejito en el fondo
     const tankCrab = { x: 460, dir: 1, pause: 1.5, hide: 0, walkPhase: 0, pinchPhase: 0 };
 
-    // Partículas dinámicas
-    const tankBubbles = [], tankFoods = [], tankRipples = [], tankDrops = [];
+    // Partículas dinámicas (burbujas, comida, gotitas de salpicadura lateral, lluvia)
+    const tankBubbles = [], tankFoods = [], tankSpray = [], tankDrops = [];
 
     function spawnBubble(x, y, r) {
       if (tankBubbles.length > 44) return;
@@ -3349,9 +3350,19 @@
         vy: 30 + Math.random() * 28, wobble: Math.random() * 6.28
       });
     }
-    function spawnRipple(x, y, maxR) {
-      if (tankRipples.length > 16) tankRipples.shift();
-      tankRipples.push({ x: x, y: y, r: 4, maxR: maxR || 58, life: 1 });
+    function spawnSpray(x, y, count) {
+      const n = count || 2;
+      for (let i = 0; i < n; i++) {
+        if (tankSpray.length >= 20) tankSpray.shift();
+        tankSpray.push({
+          x: x + (Math.random() - 0.5) * 6,
+          y: y - 1,
+          vx: (Math.random() - 0.5) * 46,
+          vy: -(28 + Math.random() * 34),
+          r: 1.3 + Math.random() * 1.1,
+          life: 1
+        });
+      }
     }
 
     function tankInteract(clientX, clientY, canvasEl) {
@@ -3361,8 +3372,10 @@
       const x = Math.max(16, Math.min(TW - 16, ((clientX - rect.left) / rect.width) * TW));
       const y = Math.max(WATER_Y + 4, Math.min(TH - 16, ((clientY - rect.top) / rect.height) * TH));
 
-      spawnRipple(x, y, 64);
-      if (y < WATER_Y + 95) splashWater(x, 6.5);
+      if (y < WATER_Y + 75) {
+        splashWater(x, 3.2);
+        spawnSpray(x, waveYAt(x), 3);
+      }
 
       // Si tocaste cerca del cangrejo, se agacha y suelta burbujas
       if (Math.hypot(x - tankCrab.x, y - (sandY(tankCrab.x) - 8)) < 70) {
@@ -3390,7 +3403,7 @@
       }
       if (scared) return;
 
-      // En cualquier parte del agua: caen 3 bolitas de comida
+      // En cualquier parte del agua: caen 3 bolitas de comida + microburbujas laterales (sin ondas cenitales)
       const dropY = y < WATER_Y + 45 ? WATER_Y + 8 : y;
       for (let k = 0; k < 3; k++) {
         if (tankFoods.length >= 18) tankFoods.shift();
@@ -3402,7 +3415,9 @@
           age: 0
         });
       }
-      spawnBubble(x, dropY, 2.6);
+      for (let b = 0; b < 3; b++) {
+        spawnBubble(x + (Math.random() - 0.5) * 18, dropY + (Math.random() - 0.5) * 10, 1.5 + Math.random() * 1.4);
+      }
     }
 
     function stepTank(dt) {
@@ -3443,8 +3458,8 @@
         d.x += d.vx * dt; d.y += d.vy * dt;
         const wy = waveYAt(d.x);
         if (d.y >= wy) {
-          splashWater(d.x, 1.8 + tankRain * 0.65);
-          spawnRipple(d.x, wy + 2, 22 + tankRain * 6);
+          splashWater(d.x, 0.7 + tankRain * 0.25);
+          spawnSpray(d.x, wy, 2);
           tankDrops.splice(i, 1);
         }
       }
@@ -3479,12 +3494,14 @@
         if (fd.age > 26) tankFoods.splice(i, 1);
       }
 
-      // 5. Ondas expansivas
-      for (let i = tankRipples.length - 1; i >= 0; i--) {
-        const rp = tankRipples[i];
-        rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 4.2) + 18 * dt;
-        rp.life -= dt * 1.15;
-        if (rp.life <= 0) tankRipples.splice(i, 1);
+      // 5. Gotitas de salpicadura en la superficie (perspectiva de costado)
+      for (let i = tankSpray.length - 1; i >= 0; i--) {
+        const sp = tankSpray[i];
+        sp.vy += 210 * dt;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.life -= dt * 2.1;
+        if (sp.life <= 0 || (sp.vy > 0 && sp.y >= waveYAt(sp.x) + 2)) tankSpray.splice(i, 1);
       }
 
       // 6. Peces articulados grandes DE COSTADO (nado horizontal + inclinación suave, jamás boca abajo)
@@ -3543,9 +3560,8 @@
           const fd = tankFoods[nearestFood];
           if (Math.hypot(fd.x - mouthX, fd.y - mouthY) < f.rad + 14 || Math.hypot(fd.x - f.x, fd.y - f.y) < f.rad + 10) {
             const eaten = tankFoods.splice(nearestFood, 1)[0];
-            spawnRipple(eaten.x, eaten.y, 26);
-            spawnBubble(eaten.x, eaten.y - 4, 2.8);
-            spawnBubble(eaten.x + 5, eaten.y - 8, 2.0);
+            spawnBubble(eaten.x, eaten.y - 4, 2.6);
+            spawnBubble(eaten.x + 5, eaten.y - 8, 1.8);
           }
         }
 
@@ -4084,14 +4100,13 @@
         ctx.beginPath(); ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.28, 0, Math.PI * 2); ctx.fill();
       }
 
-      // 11. Ondas expansivas táctiles
-      for (let i = 0; i < tankRipples.length; i++) {
-        const rp = tankRipples[i];
-        ctx.strokeStyle = tankStyle === "neon"
-          ? "rgba(56, 234, 255," + (rp.life * 0.65).toFixed(2) + ")"
-          : (tankStyle === "theme" ? tankRgba(tc.p, (rp.life * 0.55).toFixed(2)) : "rgba(195, 242, 255," + (rp.life * 0.55).toFixed(2) + ")");
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+      // 11. Gotitas de salpicadura sobre la superficie (vista lateral)
+      for (let i = 0; i < tankSpray.length; i++) {
+        const sp = tankSpray[i];
+        ctx.fillStyle = tankStyle === "neon"
+          ? "rgba(92, 240, 255," + (sp.life * 0.8).toFixed(2) + ")"
+          : (tankStyle === "theme" ? tankRgba(tc.p, (sp.life * 0.72).toFixed(2)) : "rgba(195, 242, 255," + (sp.life * 0.72).toFixed(2) + ")");
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
       }
 
       // 12. Menisco brillante suave en la línea superior del agua
