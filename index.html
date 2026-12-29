@@ -189,6 +189,8 @@
     #clock-view[data-face="10"] .cf-dayprog { display: flex; }
     #clock-view[data-face="11"] .cf-pills { display: flex; }
     #clock-view[data-face="12"] .cf-dynamic { display: flex; }
+    #clock-view[data-face="13"] .cf-tank { display: block; }
+    #clock-view[data-face="13"] { padding: 0; transform: none; }
 
     #face-label {
       position: absolute; top: 16px; left: 50%; transform: translate(-50%, -24px) scale(0.9);
@@ -480,6 +482,61 @@
       font-size: 72px; font-weight: 900; line-height: 0.96; padding-right: 0.14em;
     }
     .cf-dd-cond { font-size: 16px; font-weight: 700; opacity: 0.85; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 13. Pecera Virtual (Carátula 14/14 full-bleed + Modo Pantalla Completa) */
+    .cf-tank { position: relative; width: 800px; height: 480px; overflow: hidden; animation: none; }
+    .tank-canvas { position: absolute; inset: 0; width: 800px; height: 480px; display: block; }
+    .cf-tank-hud {
+      position: absolute; top: 68px; left: 32px; right: 32px; z-index: 4; pointer-events: none;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      transform: translate(var(--sx, 0px), var(--sy, 0px)); transition: transform 4s ease-in-out;
+    }
+    .cf-tank-time {
+      font-family: "Rubik", "Google Sans Flex", sans-serif; font-variation-settings: normal;
+      font-size: 96px; font-weight: 800; line-height: 0.92; letter-spacing: -4px; font-variant-numeric: tabular-nums;
+      color: rgba(244, 248, 255, 0.94); text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+    .cf-tank-meta {
+      display: flex; align-items: center; gap: 10px; margin-top: 8px;
+      padding: 8px 20px; border-radius: 999px;
+      background: rgba(12, 18, 28, 0.46); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(240, 246, 255, 0.94); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums;
+    }
+    .cf-tank-meta .t { font-size: 26px; font-weight: 800; color: var(--md-primary); padding-right: 0.12em; }
+    .cf-tank-meta .d { text-transform: uppercase; letter-spacing: 1px; opacity: 0.88; font-size: 19px; }
+
+    #tank-overlay {
+      position: absolute; inset: 0; z-index: 80; background: #060b14;
+      display: none; overflow: hidden;
+    }
+    #tank-overlay.open { display: block; animation: face-in var(--dur-ds) var(--ease-ds); }
+    .tank-ov-bar {
+      position: absolute; top: 14px; left: 18px; right: 18px; z-index: 5; pointer-events: none;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .tank-ov-chip {
+      display: flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px;
+      background: rgba(10, 16, 26, 0.56); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(242, 246, 255, 0.94); font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums;
+    }
+    .tank-ov-chip .t { color: var(--md-primary); padding-right: 0.12em; }
+    .tank-ov-controls { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
+    .tank-style-switch { display: flex; gap: 3px; background: rgba(10, 16, 26, 0.45); padding: 4px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.12); }
+    .tank-style-btn {
+      position: relative; overflow: hidden; border: none; height: 40px; padding: 0 16px; cursor: pointer;
+      background: transparent; color: rgba(235, 242, 255, 0.82); font-size: 15px; font-weight: 700; border-radius: 999px;
+      transition: background-color var(--dur-de) var(--ease-de), color var(--dur-de) var(--ease-de), transform var(--dur-fs) var(--ease-fs);
+    }
+    .tank-style-btn.active { background: var(--md-primary); color: var(--md-on-primary); }
+    .tank-style-btn:active { transform: scale(0.94); }
+    .tank-ov-close {
+      width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.14); cursor: pointer;
+      background: rgba(10, 16, 26, 0.56); color: rgba(242, 246, 255, 0.94);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-radius var(--dur-fs) var(--ease-fs), transform var(--dur-fs) var(--ease-fs);
+    }
+    .tank-ov-close:active { border-radius: 16px; transform: scale(0.94); }
+    .tank-ov-close svg { width: 24px; height: 24px; fill: currentColor; }
 
     /* ================= PANTALLA 0 (IZQUIERDA): SPOTIFY ================= */
     #music-view { justify-content: center; padding: 18px 24px 30px 24px; }
@@ -1216,6 +1273,19 @@
           </div>
         </div>
 
+        <!-- 13 Pecera Virtual (interactiva: toque alimenta, mantener cambia estilo) -->
+        <div class="clock-face cf-tank">
+          <canvas id="tank-face-canvas" class="tank-canvas" width="800" height="480"></canvas>
+          <div class="cf-tank-hud">
+            <div class="cf-tank-time js-clock-full">00:00</div>
+            <div class="cf-tank-meta">
+              <span class="t opt-temp js-clock-temp">--</span>
+              <span>·</span>
+              <span class="d"><span class="js-date-wd">---</span> <span class="js-date-day">--</span></span>
+            </div>
+          </div>
+        </div>
+
         <div id="face-label"></div>
       </section>
 
@@ -1275,6 +1345,9 @@
           <button id="btn-pomo" class="action-btn" aria-label="Pomodoro" title="Pomodoro">
             <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 0 0 7.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
             <span id="pomo-btn-label" style="display:none; font-size:19px;">25:00</span>
+          </button>
+          <button id="btn-tank" class="action-btn" aria-label="Pecera" title="Pecera virtual">
+            <svg viewBox="0 0 24 24"><path d="M12 20l1.2-2.6c3.4-.3 6.2-2.4 7.8-5.4-1.6-3-4.4-5.1-7.8-5.4L12 4l-1.6 2.7C8.2 7.2 6.5 8.5 5.4 10.3L2 8.2v7.6l3.4-2.1c1.1 1.8 2.8 3.1 5 3.6L12 20zm3.5-9.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>
           </button>
           <button id="btn-theme" class="action-btn theme-btn" aria-label="Cambiar color de acento" title="Color (mantener: dinámico)">
             <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
@@ -1411,6 +1484,28 @@
       </div>
     </div>
 
+    <!-- OVERLAY PECERA FULLSCREEN -->
+    <div id="tank-overlay">
+      <canvas id="tank-ov-canvas" class="tank-canvas" width="800" height="480"></canvas>
+      <div class="tank-ov-bar">
+        <div class="tank-ov-chip">
+          <span class="js-clock-full">00:00</span>
+          <span>·</span>
+          <span class="t opt-temp js-clock-temp">--</span>
+        </div>
+        <div class="tank-ov-controls">
+          <div class="tank-style-switch" role="group" aria-label="Estilo de pecera">
+            <button id="btn-tank-zen" class="tank-style-btn active" data-tstyle="zen">Zen</button>
+            <button id="btn-tank-neon" class="tank-style-btn" data-tstyle="neon">Neón</button>
+            <button id="btn-tank-theme" class="tank-style-btn" data-tstyle="theme">Tema</button>
+          </div>
+          <button id="btn-tank-close" class="tank-ov-close" aria-label="Cerrar pecera">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- BANNER WHATSAPP -->
     <div id="wa-toast">
       <div class="wa-icon">
@@ -1452,8 +1547,8 @@
     ["pointerdown", "touchstart", "mousedown", "keydown"].forEach(function (evt) {
       document.addEventListener(evt, function () { lastActivity = Date.now(); }, { passive: true });
     });
-    const FACE_COUNT = 13;
-    const FACE_NAMES = ["Pixel", "Bloques", "Analógico", "Contraste", "Editorial", "Palabras", "Anillo", "Fecha", "Clima", "Bicolor", "Jornada", "Píldoras", "Dynamic Digits"];
+    const FACE_COUNT = 14;
+    const FACE_NAMES = ["Pixel", "Bloques", "Analógico", "Contraste", "Editorial", "Palabras", "Anillo", "Fecha", "Clima", "Bicolor", "Jornada", "Píldoras", "Dynamic Digits", "Pecera"];
 
     const ACCENT_THEMES = [ // 12 paletas M3 Expressive con terciarios análogos (cercanos y vivos, nada opacos)
       { name: "Azul Pixel", h: 217, s: 90, th: 196, ts: 88, pl: 82, tl: 79 },
@@ -1501,7 +1596,7 @@
     let currentScreen = 1, lyricsOnlyMode = false, lightIsOn = false;
     let brightnessMode = localStorage.getItem("sc_bright_mode") || "auto";
     let manualBrightness = Number(localStorage.getItem("sc_bright_level") || 80);
-    let drawerOpen = false, alarmDrawerOpen = false, themeDrawerOpen = false, lastHwBrightSent = -1, hwBrightTimer = null, lastBrightLevel = -1;
+    let drawerOpen = false, alarmDrawerOpen = false, themeDrawerOpen = false, tankOpen = false, tankRain = 0, lastHwBrightSent = -1, hwBrightTimer = null, lastBrightLevel = -1;
 
     const health = { weatherOk: Date.now(), spotifyOk: Date.now(), ntfyOk: Date.now(), wpFail: false };
     const WP_RETRY_MS = 30000;
@@ -1628,6 +1723,7 @@
         applyPalette(t.h, t.s, t.th, t.ts, t.pl, t.tl, t.mono);
       }
       renderThemeDrawer();
+      if (typeof refreshTankTheme === "function") refreshTankTheme();
     }
     function setThemeDrawerOpen(open) {
       themeDrawerOpen = open;
@@ -1738,12 +1834,43 @@
       lastRingSec = -1;
       updateClockAndNight();
       scheduleFaceFit();
+      if (typeof syncTankLoop === "function") syncTankLoop();
     }
-    let lastClockTap = 0;
-    el.clockView.addEventListener("click", function () {
+    let lastClockTap = 0, tankTapTimer = null, clkDownX = 0, clkDownY = 0, clkDragged = false, clkHeld = false, clkHoldTimer = null;
+    el.clockView.addEventListener("pointerdown", function (e) {
+      clkDownX = e.clientX; clkDownY = e.clientY; clkDragged = false; clkHeld = false;
+      clearTimeout(clkHoldTimer);
+      if (clockFaceIndex === 13) {
+        clkHoldTimer = setTimeout(function () {
+          if (!clkDragged) { clkHeld = true; cycleTankStyle(true); }
+        }, 650);
+      }
+    }, { passive: true });
+    el.clockView.addEventListener("pointermove", function (e) {
+      if (Math.hypot(e.clientX - clkDownX, e.clientY - clkDownY) > 14) {
+        clkDragged = true; clearTimeout(clkHoldTimer);
+      }
+    }, { passive: true });
+    ["pointerup", "pointercancel"].forEach(function (ev) {
+      el.clockView.addEventListener(ev, function () { clearTimeout(clkHoldTimer); }, { passive: true });
+    });
+    el.clockView.addEventListener("click", function (e) {
+      if (clkHeld || clkDragged) { clkHeld = false; clkDragged = false; return; }
       const nowMs = Date.now();
-      if (nowMs - lastClockTap < 360) { applyClockFace(clockFaceIndex + 1, true); lastClockTap = 0; }
-      else lastClockTap = nowMs;
+      if (nowMs - lastClockTap < 340) {
+        clearTimeout(tankTapTimer);
+        lastClockTap = 0;
+        applyClockFace(clockFaceIndex + 1, true);
+      } else {
+        lastClockTap = nowMs;
+        if (clockFaceIndex === 13) {
+          const cx = e.clientX, cy = e.clientY;
+          clearTimeout(tankTapTimer);
+          tankTapTimer = setTimeout(function () {
+            tankInteract(cx, cy, $("tank-face-canvas"));
+          }, 260);
+        }
+      }
     });
 
     // Dynamic Digits (Wear OS / One UI adaptado a M3 Expressive):
@@ -2252,13 +2379,14 @@
         musicIdleSince = null; resetAmbientColor();
       }
       updateClockAndNight();
+      if (typeof syncTankLoop === "function") syncTankLoop();
     }
 
     let touchStartX = 0, touchStartY = 0, touchTarget = null, isDragging = false;
     const appEl = $("app");
 
     function handleGestureEnd(endX, endY) {
-      if (pomoOpen) return;
+      if (pomoOpen || tankOpen) return;
       if (touchTarget && (touchTarget.id === "brightness-slider" || touchTarget.closest("#progress-bar") || touchTarget.closest("#vol-hud"))) return;
       const dx = endX - touchStartX, dy = endY - touchStartY;
       if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx) * 1.25) {
@@ -2385,7 +2513,7 @@
 
       // Pantalla de info: vuelve sola al reloj tras un rato sin tocar
       if (currentScreen === 2) {
-        if (drawerOpen || alarmDrawerOpen || themeDrawerOpen || pomoOpen) lastActivity = Date.now();
+        if (drawerOpen || alarmDrawerOpen || themeDrawerOpen || pomoOpen || tankOpen) lastActivity = Date.now();
         else if (Date.now() - lastActivity >= INFO_IDLE_TIMEOUT_MS) { goToScreen(1); return; }
       }
 
@@ -2523,6 +2651,8 @@
         const data = await res.json(), cur = data.current;
         health.weatherOk = Date.now();
         const info = weatherInfoFromCode(cur.weather_code, cur.is_day === 1);
+        const wc = cur.weather_code;
+        tankRain = wc >= 95 ? 3 : ((wc >= 61 && wc <= 67) || (wc >= 80 && wc <= 82) ? 2 : (wc >= 51 && wc <= 57 ? 1 : 0));
         const tempNum = String(Math.round(cur.temperature_2m));
         const nowHour = getArgentinaNow().getHours();
         const rainProb = (data.hourly && data.hourly.precipitation_probability && data.hourly.precipitation_probability[nowHour] != null)
@@ -3042,6 +3172,7 @@
       infoBtn.classList.toggle("pomo-break", active && isBreak);
       setText(infoLbl, txt);
       infoLbl.style.display = active ? "inline" : "none";
+      if (typeof syncTankLoop === "function") syncTankLoop();
     }
     function advancePomoPhase(notify) {
       pomoRunning = false;
@@ -3090,6 +3221,830 @@
     $("btn-pomo-skip").addEventListener("click", function () { advancePomoPhase(false); });
     renderPomodoro();
 
+    // ================= PECERA VIRTUAL (ZEN / NEÓN / TEMA M3E) =================
+    const TANK_STYLES = ["zen", "neon", "theme"];
+    const TANK_STYLE_NAMES = { zen: "Zen · Koi", neon: "Neón", theme: "Tema M3E" };
+    let tankStyle = localStorage.getItem("sc_tank_style") || "zen";
+    if (TANK_STYLES.indexOf(tankStyle) < 0) tankStyle = "zen";
+
+    const TW = 800, TH = 480, WATER_Y = 58, WAVE_N = 41, WAVE_DX = TW / (WAVE_N - 1);
+    const FISH_PROF = [0.68, 1.0, 0.96, 0.85, 0.70, 0.54, 0.40, 0.28, 0.19, 0.12, 0.07];
+    const tankWavesH = new Float32Array(WAVE_N), tankWavesV = new Float32Array(WAVE_N);
+    let tankThemeCache = null, tankRaf = 0, tankLastTs = 0, tankTime = 0, tankBubbleCd = 0, tankFlash = 0;
+
+    function tankHexRgb(hex) {
+      const m = String(hex || "").trim().match(/^#([0-9a-f]{6})$/i);
+      if (!m) return [168, 199, 250];
+      const n = parseInt(m[1], 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    function tankRgba(rgb, a) { return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + a + ")"; }
+    function mixRgb3(a, b, t) {
+      return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
+    }
+    function refreshTankTheme() {
+      const cs = getComputedStyle(document.documentElement);
+      tankThemeCache = {
+        p: tankHexRgb(cs.getPropertyValue("--md-primary")),
+        t: tankHexRgb(cs.getPropertyValue("--md-tertiary")),
+        pc: tankHexRgb(cs.getPropertyValue("--md-primary-container")),
+        tc: tankHexRgb(cs.getPropertyValue("--md-tertiary-container")),
+        sc: tankHexRgb(cs.getPropertyValue("--md-on-secondary-container")),
+        bg: tankHexRgb(cs.getPropertyValue("--md-bg"))
+      };
+    }
+
+    function sandY(x) {
+      return 442 + Math.sin(x * 0.0085 + 0.6) * 10 + Math.cos(x * 0.021) * 4;
+    }
+    function waveYAt(x) {
+      const idx = Math.max(0, Math.min(WAVE_N - 1, Math.round(x / WAVE_DX)));
+      return WATER_Y + tankWavesH[idx];
+    }
+    function splashWater(x, force) {
+      const idx = Math.max(1, Math.min(WAVE_N - 2, Math.round(x / WAVE_DX)));
+      tankWavesV[idx] += force;
+      tankWavesV[idx - 1] += force * 0.55;
+      tankWavesV[idx + 1] += force * 0.55;
+    }
+
+    // Piedras y plantas del fondo
+    const tankRocks = [
+      { x: 94,  rx: 46, ry: 20, shade: 0.14 },
+      { x: 152, rx: 28, ry: 14, shade: 0.22 },
+      { x: 356, rx: 36, ry: 16, shade: 0.16 },
+      { x: 642, rx: 52, ry: 22, shade: 0.13 },
+      { x: 716, rx: 32, ry: 15, shade: 0.20 }
+    ];
+    const tankPlants = [
+      { x: 68,  blades: [{ h: 128, w: 9, p: 0.2, lean: -10 }, { h: 98, w: 8, p: 1.5, lean: 14 }, { h: 74, w: 7, p: 2.8, lean: -4 }] },
+      { x: 146, blades: [{ h: 92, w: 8, p: 0.9, lean: 8 }, { h: 118, w: 9, p: 2.1, lean: -12 }] },
+      { x: 258, blades: [{ h: 86, w: 7, p: 1.1, lean: -6 }, { h: 66, w: 6, p: 2.6, lean: 10 }] },
+      { x: 548, blades: [{ h: 94, w: 8, p: 0.4, lean: 12 }, { h: 124, w: 9, p: 1.9, lean: -8 }] },
+      { x: 678, blades: [{ h: 146, w: 10, p: 0.7, lean: -14 }, { h: 112, w: 8, p: 2.2, lean: 10 }, { h: 84, w: 7, p: 3.5, lean: 2 }] },
+      { x: 746, blades: [{ h: 104, w: 8, p: 1.4, lean: -8 }, { h: 78, w: 7, p: 2.9, lean: 8 }] }
+    ];
+
+    // 3 peces articulados grandes (11 segmentos con cinemática inversa)
+    function makeArticulatedFish(cfg) {
+      const segs = [];
+      for (let i = 0; i < FISH_PROF.length; i++) segs.push({ x: cfg.x - i * cfg.segLen, y: cfg.y });
+      return {
+        x: cfg.x, y: cfg.y, ang: cfg.ang, spd: cfg.baseSpd, baseSpd: cfg.baseSpd,
+        rad: cfg.rad, segLen: cfg.segLen, segs: segs, phase: Math.random() * 6.28,
+        tx: 200 + Math.random() * 400, ty: 140 + Math.random() * 210, retarget: 2 + Math.random() * 3,
+        dartTimer: 0, zenKind: cfg.zenKind, neonCol: cfg.neonCol, themeSlot: cfg.themeSlot,
+        spots: cfg.spots
+      };
+    }
+    const tankFish = [
+      makeArticulatedFish({
+        x: 260, y: 215, ang: 0.15, baseSpd: 70, rad: 17.5, segLen: 10.6,
+        zenKind: "kohaku", neonCol: [34, 234, 255], themeSlot: 0,
+        spots: [{ s: 1, o: 0.1, r: 0.88 }, { s: 3, o: -0.25, r: 0.78 }, { s: 5, o: 0.2, r: 0.65 }]
+      }),
+      makeArticulatedFish({
+        x: 560, y: 290, ang: 2.9, baseSpd: 62, rad: 15, segLen: 9.2,
+        zenKind: "yamabuki", neonCol: [218, 108, 255], themeSlot: 1,
+        spots: [{ s: 2, o: 0.15, r: 0.75 }, { s: 5, o: -0.15, r: 0.62 }]
+      }),
+      makeArticulatedFish({
+        x: 410, y: 345, ang: -0.4, baseSpd: 76, rad: 13.5, segLen: 8.4,
+        zenKind: "sanke", neonCol: [184, 255, 76], themeSlot: 2,
+        spots: [{ s: 1, o: -0.2, r: 0.8 }, { s: 4, o: 0.22, r: 0.72 }, { s: 6, o: -0.1, r: 0.55 }]
+      })
+    ];
+
+    // Cardumen de 7 pececitos (boids livianos)
+    const tankBoids = [];
+    for (let i = 0; i < 7; i++) {
+      tankBoids.push({
+        x: 190 + Math.random() * 140, y: 170 + Math.random() * 110,
+        vx: 40 + Math.random() * 35, vy: (Math.random() - 0.5) * 24,
+        phase: Math.random() * 6.28
+      });
+    }
+
+    // Cangrejito en el fondo
+    const tankCrab = { x: 460, dir: 1, pause: 1.5, hide: 0, walkPhase: 0, pinchPhase: 0 };
+
+    // Partículas dinámicas
+    const tankBubbles = [], tankFoods = [], tankRipples = [], tankDrops = [];
+
+    function spawnBubble(x, y, r) {
+      if (tankBubbles.length > 44) return;
+      tankBubbles.push({
+        x: x, y: y, r: r || (2.2 + Math.random() * 3.6),
+        vy: 30 + Math.random() * 28, wobble: Math.random() * 6.28
+      });
+    }
+    function spawnRipple(x, y, maxR) {
+      if (tankRipples.length > 16) tankRipples.shift();
+      tankRipples.push({ x: x, y: y, r: 4, maxR: maxR || 58, life: 1 });
+    }
+
+    function tankInteract(clientX, clientY, canvasEl) {
+      if (!canvasEl) return;
+      const rect = canvasEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = Math.max(16, Math.min(TW - 16, ((clientX - rect.left) / rect.width) * TW));
+      const y = Math.max(WATER_Y + 4, Math.min(TH - 16, ((clientY - rect.top) / rect.height) * TH));
+
+      spawnRipple(x, y, 64);
+      if (y < WATER_Y + 85) splashWater(x, 7.5);
+
+      // Si tocaste cerca del cangrejo, se agacha y suelta burbujas
+      if (Math.hypot(x - tankCrab.x, y - (sandY(tankCrab.x) - 8)) < 70) {
+        tankCrab.hide = 2.6;
+        spawnBubble(tankCrab.x - 6, sandY(tankCrab.x) - 18, 3.2);
+        spawnBubble(tankCrab.x + 8, sandY(tankCrab.x) - 22, 2.5);
+        return;
+      }
+
+      // Si tocaste justo encima de un pez grande, se pega un susto rápido con burbujas
+      let scared = false;
+      for (let i = 0; i < tankFish.length; i++) {
+        const f = tankFish[i];
+        if (Math.hypot(x - f.x, y - f.y) < f.rad * 2.5) {
+          f.ang = Math.atan2(f.y - y, f.x - x);
+          f.dartTimer = 1.1;
+          f.tx = Math.max(80, Math.min(TW - 80, f.x + Math.cos(f.ang) * 220));
+          f.ty = Math.max(WATER_Y + 55, Math.min(395, f.y + Math.sin(f.ang) * 160));
+          for (let b = 0; b < 4; b++) spawnBubble(f.x + (Math.random() - 0.5) * 20, f.y + (Math.random() - 0.5) * 14, 2 + Math.random() * 2.8);
+          scared = true;
+        }
+      }
+      if (scared) return;
+
+      // En cualquier parte del agua: caen 3 bolitas de comida
+      const dropY = y < WATER_Y + 45 ? WATER_Y + 8 : y;
+      for (let k = 0; k < 3; k++) {
+        if (tankFoods.length >= 18) tankFoods.shift();
+        tankFoods.push({
+          x: Math.max(24, Math.min(TW - 24, x + (Math.random() - 0.5) * 28)),
+          y: dropY + (Math.random() - 0.5) * 10,
+          vy: 14 + Math.random() * 10,
+          wobble: Math.random() * 6.28,
+          age: 0
+        });
+      }
+      spawnBubble(x, dropY, 2.6);
+    }
+
+    function wrapAngle(a) {
+      while (a > Math.PI) a -= Math.PI * 2;
+      while (a < -Math.PI) a += Math.PI * 2;
+      return a;
+    }
+
+    function stepTank(dt) {
+      tankTime += dt;
+      const night = document.body.classList.contains("night-mode");
+      const pace = night ? 0.68 : 1.0;
+
+      // 1. Física de olas en la superficie
+      for (let i = 0; i < WAVE_N; i++) {
+        const ambient = Math.sin(tankTime * 1.6 + i * 0.34) * 0.045;
+        tankWavesV[i] = (tankWavesV[i] + (-0.028 * tankWavesH[i] + ambient)) * 0.945;
+        tankWavesH[i] += tankWavesV[i] * (dt * 60);
+      }
+      for (let pass = 0; pass < 2; pass++) {
+        for (let i = 1; i < WAVE_N - 1; i++) {
+          const dL = 0.16 * (tankWavesH[i] - tankWavesH[i - 1]);
+          const dR = 0.16 * (tankWavesH[i] - tankWavesH[i + 1]);
+          tankWavesV[i - 1] += dL; tankWavesV[i + 1] += dR;
+        }
+      }
+
+      // 2. Clima real: lluvia / tormenta
+      if (tankRain > 0) {
+        const rate = tankRain === 3 ? 16 : (tankRain === 2 ? 10 : 4);
+        if (Math.random() < rate * dt && tankDrops.length < 28) {
+          tankDrops.push({ x: Math.random() * TW, y: -8, vy: 280 + Math.random() * 110, vx: -28 });
+        }
+        if (tankRain === 3 && Math.random() < 0.06 * dt) tankFlash = 0.42;
+      }
+      if (tankFlash > 0) tankFlash = Math.max(0, tankFlash - dt * 1.6);
+      for (let i = tankDrops.length - 1; i >= 0; i--) {
+        const d = tankDrops[i];
+        d.x += d.vx * dt; d.y += d.vy * dt;
+        const wy = waveYAt(d.x);
+        if (d.y >= wy) {
+          splashWater(d.x, 1.8 + tankRain * 0.7);
+          spawnRipple(d.x, wy + 2, 22 + tankRain * 6);
+          tankDrops.splice(i, 1);
+        }
+      }
+
+      // 3. Burbujeador discreto en la roca derecha + burbujas subiendo
+      tankBubbleCd -= dt;
+      if (tankBubbleCd <= 0) {
+        tankBubbleCd = (night ? 1.5 : 0.85) + Math.random() * 0.9;
+        spawnBubble(632 + (Math.random() - 0.5) * 14, 424, 2 + Math.random() * 3.4);
+      }
+      for (let i = tankBubbles.length - 1; i >= 0; i--) {
+        const b = tankBubbles[i];
+        b.wobble += dt * 3.2;
+        b.y -= b.vy * dt;
+        b.x += Math.sin(b.wobble) * 12 * dt;
+        if (b.y <= waveYAt(b.x) + 2) {
+          splashWater(b.x, -0.7);
+          tankBubbles.splice(i, 1);
+        }
+      }
+
+      // 4. Comida hundiéndose suave
+      for (let i = tankFoods.length - 1; i >= 0; i--) {
+        const fd = tankFoods[i];
+        fd.age += dt;
+        fd.wobble += dt * 2.6;
+        const floor = sandY(fd.x) - 5;
+        if (fd.y < floor) {
+          fd.y = Math.min(floor, fd.y + fd.vy * dt);
+          fd.x += Math.sin(fd.wobble) * 10 * dt;
+        }
+        if (fd.age > 26) tankFoods.splice(i, 1);
+      }
+
+      // 5. Ondas expansivas
+      for (let i = tankRipples.length - 1; i >= 0; i--) {
+        const rp = tankRipples[i];
+        rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 4.2) + 18 * dt;
+        rp.life -= dt * 1.15;
+        if (rp.life <= 0) tankRipples.splice(i, 1);
+      }
+
+      // 6. Peces articulados grandes (IA + cinemática inversa de 11 segmentos)
+      for (let fi = 0; fi < tankFish.length; fi++) {
+        const f = tankFish[fi];
+        let nearestFood = null, bestFoodD = 340;
+        if (f.dartTimer <= 0) {
+          for (let j = 0; j < tankFoods.length; j++) {
+            const d = Math.hypot(tankFoods[j].x - f.x, tankFoods[j].y - f.y);
+            if (d < bestFoodD) { bestFoodD = d; nearestFood = j; }
+          }
+        }
+        if (f.dartTimer > 0) {
+          f.dartTimer -= dt;
+        } else if (nearestFood !== null) {
+          f.tx = tankFoods[nearestFood].x;
+          f.ty = tankFoods[nearestFood].y;
+        } else {
+          f.retarget -= dt;
+          if (f.retarget <= 0 || Math.hypot(f.tx - f.x, f.ty - f.y) < 42) {
+            f.retarget = 2.6 + Math.random() * 4.2;
+            f.tx = 85 + Math.random() * (TW - 170);
+            f.ty = WATER_Y + 52 + Math.random() * (340 - WATER_Y);
+          }
+        }
+
+        const wantAng = Math.atan2(f.ty - f.y, f.tx - f.x);
+        const diff = wrapAngle(wantAng - f.ang);
+        const maxTurn = (f.dartTimer > 0 ? 5.2 : (nearestFood !== null ? 3.8 : 1.75)) * dt;
+        f.ang += Math.max(-maxTurn, Math.min(maxTurn, diff));
+
+        const targetSpd = (f.dartTimer > 0 ? f.baseSpd * 2.55 : (nearestFood !== null ? f.baseSpd * 1.55 : f.baseSpd)) * pace;
+        f.spd += (targetSpd - f.spd) * Math.min(1, dt * 4.5);
+        f.x += Math.cos(f.ang) * f.spd * dt;
+        f.y += Math.sin(f.ang) * f.spd * dt;
+
+        // Mantener suavemente dentro de la pecera
+        if (f.x < 42) { f.x = 42; f.ang = wrapAngle(Math.PI - f.ang); }
+        if (f.x > TW - 42) { f.x = TW - 42; f.ang = wrapAngle(Math.PI - f.ang); }
+        if (f.y < WATER_Y + 26) { f.y = WATER_Y + 26; splashWater(f.x, 1.4); if (Math.sin(f.ang) < 0) f.ang = -f.ang; }
+        const maxY = sandY(f.x) - 34;
+        if (f.y > maxY) { f.y = maxY; if (Math.sin(f.ang) > 0) f.ang = -f.ang; }
+
+        // Comer bolita si llegó
+        if (nearestFood !== null && tankFoods[nearestFood] && Math.hypot(tankFoods[nearestFood].x - f.x, tankFoods[nearestFood].y - f.y) < f.rad + 10) {
+          const eaten = tankFoods.splice(nearestFood, 1)[0];
+          spawnRipple(eaten.x, eaten.y, 26);
+          spawnBubble(eaten.x, eaten.y - 4, 2.8);
+          spawnBubble(eaten.x + 5, eaten.y - 8, 2.0);
+        }
+
+        // Cinemática inversa de la columna + coleo senoidal
+        f.phase += dt * (4.2 + f.spd * 0.065);
+        f.segs[0].x = f.x; f.segs[0].y = f.y;
+        let prevDir = f.ang;
+        for (let i = 1; i < f.segs.length; i++) {
+          const prev = f.segs[i - 1], cur = f.segs[i];
+          let a = Math.atan2(prev.y - cur.y, prev.x - cur.x);
+          const rel = wrapAngle(a - prevDir);
+          const maxBend = 0.42;
+          if (Math.abs(rel) > maxBend) a = prevDir + (rel > 0 ? maxBend : -maxBend);
+          const sway = Math.sin(f.phase - i * 0.58) * (0.045 + i * 0.008);
+          const finalA = a + sway;
+          cur.x = prev.x - Math.cos(finalA) * f.segLen;
+          cur.y = prev.y - Math.sin(finalA) * f.segLen;
+          prevDir = a;
+        }
+      }
+
+      // 7. Cardumen de 7 neones (boids)
+      for (let i = 0; i < tankBoids.length; i++) {
+        const b = tankBoids[i];
+        let sepX = 0, sepY = 0, aliX = 0, aliY = 0, cohX = 0, cohY = 0, cnt = 0;
+        for (let j = 0; j < tankBoids.length; j++) {
+          if (i === j) continue;
+          const o = tankBoids[j], dx = o.x - b.x, dy = o.y - b.y, d = Math.hypot(dx, dy);
+          if (d > 0 && d < 92) {
+            cohX += o.x; cohY += o.y; aliX += o.vx; aliY += o.vy; cnt++;
+            if (d < 26) { sepX -= dx / d; sepY -= dy / d; }
+          }
+        }
+        let ax = sepX * 95, ay = sepY * 95;
+        if (cnt > 0) {
+          ax += ((cohX / cnt) - b.x) * 0.7 + ((aliX / cnt) - b.vx) * 1.4;
+          ay += ((cohY / cnt) - b.y) * 0.7 + ((aliY / cnt) - b.vy) * 1.4;
+        }
+        // Evitar peces grandes
+        for (let k = 0; k < tankFish.length; k++) {
+          const f = tankFish[k], dx = b.x - f.x, dy = b.y - f.y, d = Math.hypot(dx, dy);
+          if (d > 0 && d < 78) { ax += (dx / d) * 210; ay += (dy / d) * 210; }
+        }
+        // Buscar comida cercana
+        for (let k = 0; k < tankFoods.length; k++) {
+          const fd = tankFoods[k], dx = fd.x - b.x, dy = fd.y - b.y, d = Math.hypot(dx, dy);
+          if (d < 150) {
+            ax += (dx / (d || 1)) * 130; ay += (dy / (d || 1)) * 130;
+            if (d < 11) { tankFoods.splice(k, 1); spawnBubble(b.x, b.y, 1.8); break; }
+          }
+        }
+        // Bordes suaves
+        if (b.x < 70) ax += 120; else if (b.x > TW - 70) ax -= 120;
+        if (b.y < WATER_Y + 42) ay += 120; else if (b.y > 380) ay -= 120;
+
+        b.vx += ax * dt; b.vy += ay * dt;
+        const maxS = 95 * pace, minS = 38 * pace, sp = Math.hypot(b.vx, b.vy) || 1;
+        if (sp > maxS) { b.vx = (b.vx / sp) * maxS; b.vy = (b.vy / sp) * maxS; }
+        else if (sp < minS) { b.vx = (b.vx / sp) * minS; b.vy = (b.vy / sp) * minS; }
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        b.phase += dt * (9 + sp * 0.12);
+      }
+
+      // 8. Cangrejito de fondo
+      tankCrab.pinchPhase += dt * 3.4;
+      if (tankCrab.hide > 0) {
+        tankCrab.hide = Math.max(0, tankCrab.hide - dt);
+      } else if (tankCrab.pause > 0) {
+        tankCrab.pause -= dt;
+        if (tankCrab.pause <= 0) {
+          if (Math.random() < 0.45) tankCrab.dir = -tankCrab.dir;
+        }
+      } else {
+        tankCrab.x += tankCrab.dir * 26 * pace * dt;
+        tankCrab.walkPhase += dt * 11;
+        if (tankCrab.x < 175) { tankCrab.x = 175; tankCrab.dir = 1; tankCrab.pause = 1.6; }
+        else if (tankCrab.x > 610) { tankCrab.x = 610; tankCrab.dir = -1; tankCrab.pause = 1.6; }
+        else if (Math.random() < 0.32 * dt) tankCrab.pause = 1.4 + Math.random() * 2.4;
+      }
+    }
+
+    function drawArticulatedFish(ctx, f, night) {
+      const segs = f.segs, n = segs.length;
+      const leftPts = [], rightPts = [], tangents = [];
+      for (let i = 0; i < n; i++) {
+        const a = i === 0
+          ? Math.atan2(segs[0].y - segs[1].y, segs[0].x - segs[1].x)
+          : Math.atan2(segs[i - 1].y - segs[i].y, segs[i - 1].x - segs[i].x);
+        tangents.push(a);
+        const r = f.rad * FISH_PROF[i], nx = -Math.sin(a), ny = Math.cos(a);
+        leftPts.push({ x: segs[i].x + nx * r, y: segs[i].y + ny * r });
+        rightPts.push({ x: segs[i].x - nx * r, y: segs[i].y - ny * r });
+      }
+
+      // Colores según estilo
+      let bodyCol, finCol, spotCol, spotCol2, eyeCol, neonRgb = null;
+      if (tankStyle === "zen") {
+        if (f.zenKind === "kohaku") {
+          bodyCol = night ? "#d4dce6" : "#f7f8fa";
+          finCol = night ? "rgba(210,225,245,0.34)" : "rgba(255,255,255,0.46)";
+          spotCol = night ? "#e85d38" : "#ff5a2c"; spotCol2 = null;
+        } else if (f.zenKind === "yamabuki") {
+          bodyCol = night ? "#d8a43a" : "#ffc645";
+          finCol = night ? "rgba(230,185,90,0.34)" : "rgba(255,222,120,0.48)";
+          spotCol = night ? "#e27824" : "#ff8d24"; spotCol2 = null;
+        } else {
+          bodyCol = night ? "#cfc8bc" : "#f3ede2";
+          finCol = night ? "rgba(220,214,205,0.34)" : "rgba(255,248,238,0.45)";
+          spotCol = night ? "#e0623f" : "#ff6b44"; spotCol2 = "#232833";
+        }
+        eyeCol = "#141820";
+      } else if (tankStyle === "neon") {
+        neonRgb = f.neonCol;
+        bodyCol = tankRgba(neonRgb, night ? 0.24 : 0.30);
+        finCol = tankRgba(neonRgb, 0.32);
+        spotCol = tankRgba(neonRgb, 0.95);
+        eyeCol = "#ffffff";
+      } else {
+        const tc = tankThemeCache || { p: [168, 199, 250], t: [154, 223, 249], sc: [211, 227, 253] };
+        const base = f.themeSlot === 0 ? tc.p : (f.themeSlot === 1 ? tc.t : tc.sc);
+        const acc = f.themeSlot === 0 ? tc.t : tc.p;
+        bodyCol = tankRgba(base, 0.95);
+        finCol = tankRgba(base, 0.42);
+        spotCol = tankRgba(acc, 0.85);
+        eyeCol = "#10141c";
+      }
+
+      // 1. Aletas pectorales (seg 2) y pélvicas (seg 5)
+      function drawFinPair(segIdx, len, wid, sweep) {
+        const p = segs[segIdx], a = tangents[segIdx], r = f.rad * FISH_PROF[segIdx];
+        const flap = Math.sin(f.phase - segIdx * 0.4) * 0.16;
+        ctx.fillStyle = finCol;
+        for (let side = -1; side <= 1; side += 2) {
+          const baseA = a + side * (Math.PI * 0.52);
+          const bx = p.x + Math.cos(baseA) * r * 0.72, by = p.y + Math.sin(baseA) * r * 0.72;
+          const tipA = a + side * (Math.PI * 0.76 + sweep + flap);
+          const tipX = bx + Math.cos(tipA) * len, tipY = by + Math.sin(tipA) * len;
+          const c1A = a + side * (Math.PI * 0.52 + flap);
+          const c2A = a + side * (Math.PI * 0.92 + flap);
+          ctx.beginPath();
+          ctx.moveTo(bx, by);
+          ctx.quadraticCurveTo(bx + Math.cos(c1A) * len * 0.75, by + Math.sin(c1A) * len * 0.75, tipX, tipY);
+          ctx.quadraticCurveTo(bx + Math.cos(c2A) * wid, by + Math.sin(c2A) * wid, p.x - Math.cos(a) * r * 0.7, p.y - Math.sin(a) * r * 0.7);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+      drawFinPair(2, f.rad * 1.65, f.rad * 0.9, 0.08);
+      drawFinPair(5, f.rad * 1.0, f.rad * 0.55, 0.14);
+
+      // 2. Cola bifurcada fluida
+      const tailBase = segs[n - 2], tailEnd = segs[n - 1], tailA = tangents[n - 1] + Math.PI;
+      const tailLen = f.rad * 1.9, spread = 0.58;
+      const tailSway = Math.sin(f.phase - n * 0.52) * 0.22;
+      ctx.fillStyle = finCol;
+      ctx.beginPath();
+      ctx.moveTo(tailBase.x, tailBase.y);
+      const t1x = tailEnd.x + Math.cos(tailA + spread + tailSway) * tailLen;
+      const t1y = tailEnd.y + Math.sin(tailA + spread + tailSway) * tailLen;
+      const tMidX = tailEnd.x + Math.cos(tailA + tailSway * 0.6) * tailLen * 0.48;
+      const tMidY = tailEnd.y + Math.sin(tailA + tailSway * 0.6) * tailLen * 0.48;
+      const t2x = tailEnd.x + Math.cos(tailA - spread + tailSway) * tailLen;
+      const t2y = tailEnd.y + Math.sin(tailA - spread + tailSway) * tailLen;
+      ctx.quadraticCurveTo(tailEnd.x + Math.cos(tailA + 0.25) * tailLen * 0.55, tailEnd.y + Math.sin(tailA + 0.25) * tailLen * 0.55, t1x, t1y);
+      ctx.quadraticCurveTo(tailEnd.x + Math.cos(tailA + spread * 0.55 + tailSway) * tailLen * 0.7, tailEnd.y + Math.sin(tailA + spread * 0.55 + tailSway) * tailLen * 0.7, tMidX, tMidY);
+      ctx.quadraticCurveTo(tailEnd.x + Math.cos(tailA - spread * 0.55 + tailSway) * tailLen * 0.7, tailEnd.y + Math.sin(tailA - spread * 0.55 + tailSway) * tailLen * 0.7, t2x, t2y);
+      ctx.quadraticCurveTo(tailEnd.x + Math.cos(tailA - 0.25) * tailLen * 0.55, tailEnd.y + Math.sin(tailA - 0.25) * tailLen * 0.55, tailBase.x, tailBase.y);
+      ctx.closePath();
+      ctx.fill();
+      if (neonRgb) {
+        ctx.strokeStyle = tankRgba(neonRgb, 0.85); ctx.lineWidth = 1.6; ctx.stroke();
+      }
+
+      // 3. Cuerpo articulado continuo
+      const headTipX = segs[0].x + Math.cos(tangents[0]) * f.rad * 0.92;
+      const headTipY = segs[0].y + Math.sin(tangents[0]) * f.rad * 0.92;
+      function traceBody() {
+        ctx.beginPath();
+        ctx.moveTo(leftPts[0].x, leftPts[0].y);
+        for (let i = 1; i < n; i++) ctx.lineTo(leftPts[i].x, leftPts[i].y);
+        for (let i = n - 1; i >= 0; i--) ctx.lineTo(rightPts[i].x, rightPts[i].y);
+        ctx.quadraticCurveTo(headTipX, headTipY, leftPts[0].x, leftPts[0].y);
+        ctx.closePath();
+      }
+
+      if (neonRgb) {
+        // Halo bioluminiscente rápido (sin shadowBlur)
+        ctx.strokeStyle = tankRgba(neonRgb, 0.14); ctx.lineWidth = 12; traceBody(); ctx.stroke();
+        ctx.fillStyle = bodyCol; traceBody(); ctx.fill();
+        ctx.strokeStyle = tankRgba(neonRgb, 0.92); ctx.lineWidth = 2.0; traceBody(); ctx.stroke();
+        // Anillos/bandas segmentadas luminosas (estilo video TikTok en HD)
+        ctx.strokeStyle = tankRgba(neonRgb, 0.78); ctx.lineWidth = 2.4; ctx.lineCap = "round";
+        for (let i = 1; i < n - 1; i++) {
+          ctx.beginPath();
+          ctx.moveTo(leftPts[i].x, leftPts[i].y);
+          ctx.lineTo(rightPts[i].x, rightPts[i].y);
+          ctx.stroke();
+        }
+      } else {
+        ctx.save();
+        traceBody();
+        ctx.fillStyle = bodyCol;
+        ctx.fill();
+        ctx.clip();
+        // Manchas orgánicas Koi / Tema ancladas a segmentos
+        ctx.fillStyle = spotCol;
+        for (let k = 0; k < f.spots.length; k++) {
+          const sp = f.spots[k], p = segs[sp.s], a = tangents[sp.s], r = f.rad * FISH_PROF[sp.s];
+          const nx = -Math.sin(a), ny = Math.cos(a);
+          ctx.beginPath();
+          ctx.ellipse(p.x + nx * r * sp.o, p.y + ny * r * sp.o, r * sp.r * 1.25, r * sp.r * 0.85, a, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (spotCol2) {
+          ctx.fillStyle = spotCol2;
+          const p = segs[3], a = tangents[3];
+          ctx.beginPath(); ctx.arc(p.x - Math.sin(a) * f.rad * 0.35, p.y + Math.cos(a) * f.rad * 0.35, f.rad * 0.36, 0, Math.PI * 2); ctx.fill();
+          const p2 = segs[6];
+          ctx.beginPath(); ctx.arc(p2.x, p2.y, f.rad * 0.24, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+
+        // Aleta dorsal suave a lo largo del lomo
+        ctx.strokeStyle = finCol; ctx.lineWidth = Math.max(2.5, f.rad * 0.22); ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(segs[2].x, segs[2].y);
+        for (let i = 3; i <= 7; i++) ctx.lineTo(segs[i].x, segs[i].y);
+        ctx.stroke();
+      }
+
+      // 4. Ojitos en la cabeza
+      const ha = tangents[0], hnx = -Math.sin(ha), hny = Math.cos(ha);
+      const ex = segs[0].x + Math.cos(ha) * f.rad * 0.22, ey = segs[0].y + Math.sin(ha) * f.rad * 0.22;
+      const eOff = f.rad * 0.56, eRad = Math.max(2.1, f.rad * 0.145);
+      ctx.fillStyle = eyeCol;
+      for (let side = -1; side <= 1; side += 2) {
+        const px = ex + hnx * eOff * side, py = ey + hny * eOff * side;
+        ctx.beginPath(); ctx.arc(px, py, eRad, 0, Math.PI * 2); ctx.fill();
+        if (!neonRgb) {
+          ctx.fillStyle = "rgba(255,255,255,0.85)";
+          ctx.beginPath(); ctx.arc(px + 0.7, py - 0.7, eRad * 0.36, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = eyeCol;
+        }
+      }
+    }
+
+    function drawTank(canvasEl) {
+      const ctx = canvasEl.getContext("2d");
+      if (!ctx) return;
+      if (!tankThemeCache) refreshTankTheme();
+      const night = document.body.classList.contains("night-mode");
+      const tc = tankThemeCache;
+
+      // 1. Cielo / borde superior sobre la superficie del agua
+      ctx.fillStyle = tankStyle === "neon" ? "#04060d" : (tankStyle === "theme" ? tankRgba(tc.bg, 1) : (night ? "#040a12" : "#071824"));
+      ctx.fillRect(0, 0, TW, TH);
+
+      // 2. Masa de agua con superficie ondulada física
+      const wg = ctx.createLinearGradient(0, WATER_Y, 0, TH);
+      if (tankStyle === "zen") {
+        wg.addColorStop(0, night ? "#081c2c" : "#11445c");
+        wg.addColorStop(0.55, night ? "#05121e" : "#0a2738");
+        wg.addColorStop(1, night ? "#030911" : "#061622");
+      } else if (tankStyle === "neon") {
+        wg.addColorStop(0, "#081226");
+        wg.addColorStop(0.6, "#050a16");
+        wg.addColorStop(1, "#03050c");
+      } else {
+        const topC = mixRgb3(tc.bg, tc.pc, night ? 0.38 : 0.72);
+        const midC = mixRgb3(tc.bg, tc.pc, night ? 0.18 : 0.35);
+        wg.addColorStop(0, tankRgba(topC, 1));
+        wg.addColorStop(0.58, tankRgba(midC, 1));
+        wg.addColorStop(1, tankRgba(tc.bg, 1));
+      }
+      ctx.beginPath();
+      ctx.moveTo(0, TH);
+      for (let i = 0; i < WAVE_N; i++) ctx.lineTo(i * WAVE_DX, WATER_Y + tankWavesH[i]);
+      ctx.lineTo(TW, TH);
+      ctx.closePath();
+      ctx.fillStyle = wg;
+      ctx.fill();
+
+      // 3. Rayos de luz solar suaves (solo de día)
+      if (!night) {
+        const rayCol = tankStyle === "neon" ? [50, 225, 255] : (tankStyle === "theme" ? tc.p : [150, 235, 255]);
+        for (let r = 0; r < 3; r++) {
+          const rx = 140 + r * 240 + Math.sin(tankTime * 0.4 + r * 2) * 24;
+          const alpha = (tankStyle === "neon" ? 0.045 : 0.075) * (0.75 + 0.25 * Math.sin(tankTime * 0.7 + r));
+          const rg = ctx.createLinearGradient(rx, WATER_Y, rx + 70, 390);
+          rg.addColorStop(0, tankRgba(rayCol, alpha));
+          rg.addColorStop(1, tankRgba(rayCol, 0));
+          ctx.fillStyle = rg;
+          ctx.beginPath();
+          ctx.moveTo(rx - 30, WATER_Y);
+          ctx.lineTo(rx + 46, WATER_Y);
+          ctx.lineTo(rx + 150, 410);
+          ctx.lineTo(rx + 20, 410);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      // Destello sutil de tormenta
+      if (tankFlash > 0) {
+        ctx.fillStyle = "rgba(215, 235, 255," + (tankFlash * 0.35).toFixed(3) + ")";
+        ctx.fillRect(0, 0, TW, WATER_Y + 60);
+      }
+
+      // 4. Plantas acuáticas ondulantes (detrás de la arena/piedras)
+      for (let pi = 0; pi < tankPlants.length; pi++) {
+        const pl = tankPlants[pi], baseY = sandY(pl.x) + 6;
+        // Pequeña inclinación si pasa un pez grande cerca
+        let push = 0;
+        for (let fi = 0; fi < tankFish.length; fi++) {
+          const f = tankFish[fi], dx = pl.x - f.x, dy = (baseY - 60) - f.y, d = Math.hypot(dx, dy);
+          if (d < 95) push += (dx >= 0 ? 1 : -1) * (1 - d / 95) * 18;
+        }
+        for (let bi = 0; bi < pl.blades.length; bi++) {
+          const bl = pl.blades[bi];
+          const sway = Math.sin(tankTime * 1.35 + bl.p) * 13 + bl.lean + push;
+          const tipX = pl.x + sway, tipY = baseY - bl.h;
+          const cpX = pl.x + sway * 0.45, cpY = baseY - bl.h * 0.52;
+          if (tankStyle === "neon") {
+            ctx.strokeStyle = "rgba(46, 245, 214, 0.20)"; ctx.lineWidth = bl.w + 4; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(pl.x, baseY); ctx.quadraticCurveTo(cpX, cpY, tipX, tipY); ctx.stroke();
+            ctx.strokeStyle = "rgba(56, 242, 224, 0.78)"; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(pl.x, baseY); ctx.quadraticCurveTo(cpX, cpY, tipX, tipY); ctx.stroke();
+          } else {
+            const pCol = tankStyle === "theme"
+              ? tankRgba(mixRgb3(tc.tc, tc.t, bi * 0.22), night ? 0.55 : 0.78)
+              : (bi % 2 === 0 ? (night ? "#13473a" : "#1f7a58") : (night ? "#1a5c46" : "#2fa072"));
+            ctx.strokeStyle = pCol; ctx.lineWidth = bl.w; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(pl.x, baseY); ctx.quadraticCurveTo(cpX, cpY, tipX, tipY); ctx.stroke();
+          }
+        }
+      }
+
+      // 5. Lecho de arena y piedras redondeadas
+      ctx.beginPath();
+      ctx.moveTo(0, TH);
+      for (let x = 0; x <= TW; x += 20) ctx.lineTo(x, sandY(x));
+      ctx.lineTo(TW, TH);
+      ctx.closePath();
+      ctx.fillStyle = tankStyle === "neon" ? "#070e1d" : (tankStyle === "theme" ? tankRgba(mixRgb3(tc.bg, tc.pc, 0.28), 1) : (night ? "#0d161f" : "#182832"));
+      ctx.fill();
+
+      for (let ri = 0; ri < tankRocks.length; ri++) {
+        const rk = tankRocks[ri], ry = sandY(rk.x) + 4;
+        ctx.beginPath();
+        ctx.ellipse(rk.x, ry, rk.rx, rk.ry, 0, Math.PI, 0);
+        ctx.closePath();
+        ctx.fillStyle = tankStyle === "neon" ? "#0c182e" : (tankStyle === "theme" ? tankRgba(mixRgb3(tc.bg, tc.sc, rk.shade), 1) : (night ? "#13202d" : "#253947"));
+        ctx.fill();
+        if (tankStyle === "neon") {
+          ctx.strokeStyle = "rgba(42, 210, 255, 0.32)"; ctx.lineWidth = 1.5; ctx.stroke();
+        }
+      }
+
+      // 6. Cangrejito de fondo
+      const crX = tankCrab.x, crSink = tankCrab.hide > 0 ? 11 : 0, crY = sandY(crX) - 6 + crSink;
+      const crCol = tankStyle === "neon" ? "#ff7657" : (tankStyle === "theme" ? tankRgba(tc.t, 0.95) : (night ? "#c45740" : "#ef6b51"));
+      ctx.save();
+      ctx.translate(crX, crY);
+      // Patitas
+      ctx.strokeStyle = crCol; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+      const legBob = Math.sin(tankCrab.walkPhase) * 3;
+      for (let s = -1; s <= 1; s += 2) {
+        for (let l = 0; l < 3; l++) {
+          const lx = s * (8 + l * 4), ly = 3 + (l % 2 ? legBob : -legBob);
+          ctx.beginPath(); ctx.moveTo(s * 6, 1); ctx.lineTo(lx + s * 5, ly + 4); ctx.stroke();
+        }
+        // Pincitas
+        const pa = Math.sin(tankCrab.pinchPhase) * 0.25;
+        ctx.beginPath(); ctx.moveTo(s * 10, -2); ctx.lineTo(s * 17, -10 + pa * 6); ctx.stroke();
+        ctx.beginPath(); ctx.arc(s * 18, -11 + pa * 6, 3.6, 0, Math.PI * 2); ctx.fillStyle = crCol; ctx.fill();
+      }
+      // Cuerpo y ojitos
+      ctx.fillStyle = crCol;
+      ctx.beginPath(); ctx.ellipse(0, 0, 12, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(-4.5, -8, 2.5, 0, Math.PI * 2); ctx.arc(4.5, -8, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#121316";
+      ctx.beginPath(); ctx.arc(-4.5, -8, 1.2, 0, Math.PI * 2); ctx.arc(4.5, -8, 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // 7. Cardumen de neones (boids)
+      for (let i = 0; i < tankBoids.length; i++) {
+        const b = tankBoids[i], a = Math.atan2(b.vy, b.vx), wag = Math.sin(b.phase) * 0.35;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(a);
+        // Colita
+        ctx.fillStyle = tankStyle === "zen" ? "#ff5274" : (tankStyle === "neon" ? "rgba(56,238,255,0.65)" : tankRgba(tc.t, 0.72));
+        ctx.beginPath();
+        ctx.moveTo(-5, 0);
+        ctx.lineTo(-12, -3.5 + wag * 4);
+        ctx.lineTo(-12, 3.5 + wag * 4);
+        ctx.closePath();
+        ctx.fill();
+        // Cuerpo gota
+        ctx.fillStyle = tankStyle === "zen" ? "#4ae8ff" : (tankStyle === "neon" ? "#66f2ff" : tankRgba(tc.p, 0.92));
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 7.5, 3.1, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 8. Comida flotando/cayendo
+      for (let i = 0; i < tankFoods.length; i++) {
+        const fd = tankFoods[i];
+        ctx.fillStyle = tankStyle === "neon" ? "#ffe46b" : (tankStyle === "theme" ? tankRgba(tc.p, 0.95) : "#f6be58");
+        ctx.beginPath(); ctx.arc(fd.x, fd.y, 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.65)";
+        ctx.beginPath(); ctx.arc(fd.x - 1, fd.y - 1, 1.2, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 9. Los 3 peces articulados grandes
+      for (let i = 0; i < tankFish.length; i++) drawArticulatedFish(ctx, tankFish[i], night);
+
+      // 10. Burbujas
+      for (let i = 0; i < tankBubbles.length; i++) {
+        const b = tankBubbles[i];
+        ctx.strokeStyle = tankStyle === "neon" ? "rgba(74, 232, 255, 0.85)" : (tankStyle === "theme" ? tankRgba(tc.p, 0.65) : "rgba(205, 242, 255, 0.65)");
+        ctx.lineWidth = tankStyle === "neon" ? 1.8 : 1.3;
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.7)";
+        ctx.beginPath(); ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.28, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 11. Ondas expansivas táctiles
+      for (let i = 0; i < tankRipples.length; i++) {
+        const rp = tankRipples[i];
+        ctx.strokeStyle = tankStyle === "neon"
+          ? "rgba(56, 234, 255," + (rp.life * 0.65).toFixed(2) + ")"
+          : (tankStyle === "theme" ? tankRgba(tc.p, (rp.life * 0.55).toFixed(2)) : "rgba(195, 242, 255," + (rp.life * 0.55).toFixed(2) + ")");
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
+      }
+
+      // 12. Menisco brillante en la línea superior del agua
+      ctx.beginPath();
+      for (let i = 0; i < WAVE_N; i++) {
+        const wx = i * WAVE_DX, wy = WATER_Y + tankWavesH[i];
+        if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+      }
+      if (tankStyle === "neon") {
+        ctx.strokeStyle = "rgba(42, 224, 255, 0.26)"; ctx.lineWidth = 8; ctx.stroke();
+        ctx.strokeStyle = "rgba(92, 240, 255, 0.92)"; ctx.lineWidth = 2.4; ctx.stroke();
+      } else {
+        ctx.strokeStyle = tankStyle === "theme" ? tankRgba(tc.p, 0.55) : (night ? "rgba(130, 200, 230, 0.42)" : "rgba(175, 240, 255, 0.68)");
+        ctx.lineWidth = 2.4; ctx.stroke();
+      }
+
+      // 13. Gotas de lluvia cayendo desde arriba cuando llueve en Corrientes
+      if (tankDrops.length) {
+        ctx.strokeStyle = tankStyle === "neon" ? "rgba(92, 234, 255, 0.72)" : "rgba(195, 230, 255, 0.62)";
+        ctx.lineWidth = 1.6; ctx.lineCap = "round";
+        for (let i = 0; i < tankDrops.length; i++) {
+          const d = tankDrops[i];
+          ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + 2, d.y - 14); ctx.stroke();
+        }
+      }
+    }
+
+    function activeTankCanvas() {
+      if (document.hidden || pomoOpen) return null;
+      if (tankOpen) return $("tank-ov-canvas");
+      if (currentScreen === 1 && clockFaceIndex === 13) return $("tank-face-canvas");
+      return null;
+    }
+    function tankFrame(ts) {
+      const cvs = activeTankCanvas();
+      if (!cvs) { tankRaf = 0; tankLastTs = 0; return; }
+      const dt = tankLastTs ? Math.min(0.05, (ts - tankLastTs) / 1000) : 0.016;
+      tankLastTs = ts;
+      stepTank(dt);
+      drawTank(cvs);
+      tankRaf = requestAnimationFrame(tankFrame);
+    }
+    function syncTankLoop() {
+      const cvs = activeTankCanvas();
+      if (cvs && !tankRaf) {
+        tankLastTs = 0;
+        refreshTankTheme();
+        tankRaf = requestAnimationFrame(tankFrame);
+      } else if (!cvs && tankRaf) {
+        cancelAnimationFrame(tankRaf);
+        tankRaf = 0; tankLastTs = 0;
+      }
+    }
+    function renderTankStyleButtons() {
+      ["zen", "neon", "theme"].forEach(function (k) {
+        const b = $("btn-tank-" + k);
+        if (b) b.classList.toggle("active", tankStyle === k);
+      });
+    }
+    function setTankStyle(style, announce) {
+      tankStyle = TANK_STYLES.indexOf(style) >= 0 ? style : "zen";
+      localStorage.setItem("sc_tank_style", tankStyle);
+      renderTankStyleButtons();
+      refreshTankTheme();
+      if (announce) showFaceLabel("Pecera · " + TANK_STYLE_NAMES[tankStyle]);
+    }
+    function cycleTankStyle(announce) {
+      const next = TANK_STYLES[(TANK_STYLES.indexOf(tankStyle) + 1) % TANK_STYLES.length];
+      setTankStyle(next, announce);
+    }
+    function setTankOpen(open) {
+      tankOpen = open;
+      $("tank-overlay").classList.toggle("open", open);
+      if (open) renderTankStyleButtons();
+      syncTankLoop();
+    }
+
+    $("btn-tank").addEventListener("click", function () { setTankOpen(true); });
+    $("btn-tank-close").addEventListener("click", function () { setTankOpen(false); });
+    ["zen", "neon", "theme"].forEach(function (k) {
+      $("btn-tank-" + k).addEventListener("click", function () { setTankStyle(k, false); });
+    });
+    $("tank-ov-canvas").addEventListener("pointerdown", function (e) {
+      tankInteract(e.clientX, e.clientY, this);
+    });
+    renderTankStyleButtons();
+    refreshTankTheme();
+
     document.addEventListener("click", function (e) { const btn = e.target.closest("button"); if (btn) btn.blur(); });
 
     // ================= WAKE LOCK =================
@@ -3097,7 +4052,10 @@
     async function requestWakeLock() {
       try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
     }
-    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") requestWakeLock(); });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") requestWakeLock();
+      syncTankLoop();
+    });
 
     // ================= AUTO-ESCALADO E INICIO =================
     function fitScreen() {
