@@ -3222,13 +3222,30 @@
 
     // ================= PECERA VIRTUAL (ZEN / NEÓN / TEMA M3E) =================
     const TANK_STYLES = ["zen", "neon", "theme"];
-    const TANK_STYLE_NAMES = { zen: "Zen · Koi", neon: "Neón", theme: "Tema M3E" };
+    const TANK_STYLE_NAMES = { zen: "Acuario Zen", neon: "Neón", theme: "Tema M3E" };
     let tankStyle = localStorage.getItem("sc_tank_style") || "zen";
     if (TANK_STYLES.indexOf(tankStyle) < 0) tankStyle = "zen";
 
     const TW = 800, TH = 480, WATER_Y = 58, WAVE_N = 41, WAVE_DX = TW / (WAVE_N - 1);
-    const FISH_PROF = [0.68, 1.0, 0.96, 0.85, 0.70, 0.54, 0.40, 0.28, 0.19, 0.12, 0.07];
-    const tankWavesH = new Float32Array(WAVE_N), tankWavesV = new Float32Array(WAVE_N);
+    const FISH_PROFILES = {
+      clown: {
+        top: [0.44, 0.78, 0.94, 0.92, 0.78, 0.58, 0.38, 0.23, 0.16],
+        bot: [0.36, 0.68, 0.86, 0.84, 0.68, 0.46, 0.29, 0.19, 0.14],
+        dorsalH: 0.82, ventralH: 0.58, fork: 0.74, spread: 0.86
+      },
+      gold: {
+        top: [0.46, 0.84, 1.02, 0.98, 0.82, 0.58, 0.34, 0.20, 0.14],
+        bot: [0.42, 0.80, 1.00, 0.96, 0.74, 0.48, 0.28, 0.17, 0.13],
+        dorsalH: 1.02, ventralH: 0.76, fork: 0.46, spread: 1.15
+      },
+      betta: {
+        top: [0.36, 0.66, 0.80, 0.78, 0.68, 0.52, 0.36, 0.22, 0.15],
+        bot: [0.30, 0.56, 0.70, 0.68, 0.56, 0.40, 0.26, 0.17, 0.13],
+        dorsalH: 1.18, ventralH: 0.96, fork: 0.58, spread: 1.18
+      }
+    };
+    const tankWavesH = new Float32Array(WAVE_N);
+    const tankSplashes = [];
     let tankTime = 0, tankBubbleCd = 0, tankFlash = 0;
 
     function tankHexRgb(hex) {
@@ -3261,10 +3278,8 @@
       return WATER_Y + tankWavesH[idx];
     }
     function splashWater(x, force) {
-      const idx = Math.max(1, Math.min(WAVE_N - 2, Math.round(x / WAVE_DX)));
-      tankWavesV[idx] += force;
-      tankWavesV[idx - 1] += force * 0.55;
-      tankWavesV[idx + 1] += force * 0.55;
+      if (tankSplashes.length >= 10) tankSplashes.shift();
+      tankSplashes.push({ x: Math.max(0, Math.min(TW, x)), amp: Math.max(-9, Math.min(9, force)), t: 0 });
     }
 
     // Piedras y plantas del fondo
@@ -3284,43 +3299,40 @@
       { x: 746, blades: [{ h: 104, w: 8, p: 1.4, lean: -8 }, { h: 78, w: 7, p: 2.9, lean: 8 }] }
     ];
 
-    // 3 peces articulados grandes (11 segmentos con cinemática inversa)
+    // 3 peces articulados vistos DE COSTADO (giro 2.5D suave sobre su centro, siempre lomo arriba)
     function makeArticulatedFish(cfg) {
-      const segs = [];
-      for (let i = 0; i < FISH_PROF.length; i++) segs.push({ x: cfg.x - i * cfg.segLen, y: cfg.y });
+      const dir = cfg.dir || 1;
       return {
-        x: cfg.x, y: cfg.y, ang: cfg.ang, spd: cfg.baseSpd, baseSpd: cfg.baseSpd,
-        rad: cfg.rad, segLen: cfg.segLen, segs: segs, phase: Math.random() * 6.28,
-        tx: 200 + Math.random() * 400, ty: 140 + Math.random() * 210, retarget: 2 + Math.random() * 3,
-        dartTimer: 0, zenKind: cfg.zenKind, neonCol: cfg.neonCol, themeSlot: cfg.themeSlot,
-        spots: cfg.spots
+        x: cfg.x, y: cfg.y, dir: dir, facing: dir, vx: dir * cfg.baseSpd, vy: 0,
+        pitch: 0, bend: 0, spd: cfg.baseSpd, baseSpd: cfg.baseSpd,
+        rad: cfg.rad, segLen: cfg.segLen, tailMul: cfg.tailMul || 1.75,
+        phase: Math.random() * 6.28,
+        tx: 180 + Math.random() * 440, ty: 150 + Math.random() * 190, retarget: 2 + Math.random() * 3,
+        dartTimer: 0, zenKind: cfg.zenKind, neonCol: cfg.neonCol, themeSlot: cfg.themeSlot
       };
     }
     const tankFish = [
       makeArticulatedFish({
-        x: 260, y: 215, ang: 0.15, baseSpd: 70, rad: 17.5, segLen: 10.6,
-        zenKind: "kohaku", neonCol: [34, 234, 255], themeSlot: 0,
-        spots: [{ s: 1, o: 0.1, r: 0.88 }, { s: 3, o: -0.25, r: 0.78 }, { s: 5, o: 0.2, r: 0.65 }]
+        x: 240, y: 215, dir: 1, baseSpd: 64, rad: 21, segLen: 10.6, tailMul: 1.7,
+        zenKind: "clown", neonCol: [34, 234, 255], themeSlot: 0
       }),
       makeArticulatedFish({
-        x: 560, y: 290, ang: 2.9, baseSpd: 62, rad: 15, segLen: 9.2,
-        zenKind: "yamabuki", neonCol: [218, 108, 255], themeSlot: 1,
-        spots: [{ s: 2, o: 0.15, r: 0.75 }, { s: 5, o: -0.15, r: 0.62 }]
+        x: 560, y: 290, dir: -1, baseSpd: 52, rad: 19.5, segLen: 9.6, tailMul: 2.15,
+        zenKind: "gold", neonCol: [218, 108, 255], themeSlot: 1
       }),
       makeArticulatedFish({
-        x: 410, y: 345, ang: -0.4, baseSpd: 76, rad: 13.5, segLen: 8.4,
-        zenKind: "sanke", neonCol: [184, 255, 76], themeSlot: 2,
-        spots: [{ s: 1, o: -0.2, r: 0.8 }, { s: 4, o: 0.22, r: 0.72 }, { s: 6, o: -0.1, r: 0.55 }]
+        x: 390, y: 348, dir: 1, baseSpd: 68, rad: 17, segLen: 9.0, tailMul: 2.1,
+        zenKind: "betta", neonCol: [184, 255, 76], themeSlot: 2
       })
     ];
 
-    // Cardumen de 7 pececitos (boids livianos)
+    // Cardumen de 7 neones (boids livianos vistos de costado)
     const tankBoids = [];
     for (let i = 0; i < 7; i++) {
       tankBoids.push({
         x: 190 + Math.random() * 140, y: 170 + Math.random() * 110,
-        vx: 40 + Math.random() * 35, vy: (Math.random() - 0.5) * 24,
-        phase: Math.random() * 6.28
+        vx: 42 + Math.random() * 32, vy: (Math.random() - 0.5) * 16,
+        facing: 1, phase: Math.random() * 6.28
       });
     }
 
@@ -3350,7 +3362,7 @@
       const y = Math.max(WATER_Y + 4, Math.min(TH - 16, ((clientY - rect.top) / rect.height) * TH));
 
       spawnRipple(x, y, 64);
-      if (y < WATER_Y + 85) splashWater(x, 7.5);
+      if (y < WATER_Y + 95) splashWater(x, 6.5);
 
       // Si tocaste cerca del cangrejo, se agacha y suelta burbujas
       if (Math.hypot(x - tankCrab.x, y - (sandY(tankCrab.x) - 8)) < 70) {
@@ -3364,12 +3376,15 @@
       let scared = false;
       for (let i = 0; i < tankFish.length; i++) {
         const f = tankFish[i];
-        if (Math.hypot(x - f.x, y - f.y) < f.rad * 2.5) {
-          f.ang = Math.atan2(f.y - y, f.x - x);
-          f.dartTimer = 1.1;
-          f.tx = Math.max(80, Math.min(TW - 80, f.x + Math.cos(f.ang) * 220));
-          f.ty = Math.max(WATER_Y + 55, Math.min(395, f.y + Math.sin(f.ang) * 160));
-          for (let b = 0; b < 4; b++) spawnBubble(f.x + (Math.random() - 0.5) * 20, f.y + (Math.random() - 0.5) * 14, 2 + Math.random() * 2.8);
+        if (Math.hypot(x - f.x, y - f.y) < f.rad * 2.8) {
+          const awayX = (f.x >= x ? 1 : -1);
+          f.dir = awayX;
+          f.vx = awayX * f.baseSpd * 2.2;
+          f.vy = (f.y - y) * 1.25;
+          f.dartTimer = 1.05;
+          f.tx = Math.max(95, Math.min(TW - 95, f.x + awayX * 260));
+          f.ty = Math.max(WATER_Y + 55, Math.min(385, f.y + (f.y - y) * 1.1));
+          for (let b = 0; b < 4; b++) spawnBubble(f.x + (Math.random() - 0.5) * 26, f.y + (Math.random() - 0.5) * 14, 2 + Math.random() * 2.8);
           scared = true;
         }
       }
@@ -3390,35 +3405,34 @@
       spawnBubble(x, dropY, 2.6);
     }
 
-    function wrapAngle(a) {
-      while (a > Math.PI) a -= Math.PI * 2;
-      while (a < -Math.PI) a += Math.PI * 2;
-      return a;
-    }
-
     function stepTank(dt) {
       tankTime += dt;
       const night = document.body.classList.contains("night-mode");
       const pace = night ? 0.68 : 1.0;
 
-      // 1. Física de olas en la superficie
-      for (let i = 0; i < WAVE_N; i++) {
-        const ambient = Math.sin(tankTime * 1.6 + i * 0.34) * 0.045;
-        tankWavesV[i] = (tankWavesV[i] + (-0.028 * tankWavesH[i] + ambient)) * 0.945;
-        tankWavesH[i] += tankWavesV[i] * (dt * 60);
+      // 1. Superficie del agua analítica (100% estable a cualquier FPS, jamás explota)
+      for (let i = tankSplashes.length - 1; i >= 0; i--) {
+        tankSplashes[i].t += dt;
+        if (tankSplashes[i].t > 2.2) tankSplashes.splice(i, 1);
       }
-      for (let pass = 0; pass < 2; pass++) {
-        for (let i = 1; i < WAVE_N - 1; i++) {
-          const dL = 0.16 * (tankWavesH[i] - tankWavesH[i - 1]);
-          const dR = 0.16 * (tankWavesH[i] - tankWavesH[i + 1]);
-          tankWavesV[i - 1] += dL; tankWavesV[i + 1] += dR;
+      for (let i = 0; i < WAVE_N; i++) {
+        const wx = i * WAVE_DX;
+        let h = Math.sin(tankTime * 1.65 + wx * 0.015) * 2.6 + Math.sin(tankTime * 1.0 - wx * 0.024) * 1.3;
+        for (let s = 0; s < tankSplashes.length; s++) {
+          const sp = tankSplashes[s];
+          const dist = Math.abs(wx - sp.x);
+          const front = sp.t * 150;
+          const attack = Math.min(1, sp.t * 10);
+          const env = attack * Math.exp(-sp.t * 2.15) * Math.exp(-((dist - front) * (dist - front)) / 2600);
+          h += sp.amp * env * Math.cos((dist - front) * 0.072);
         }
+        tankWavesH[i] = Math.max(-11, Math.min(11, h));
       }
 
       // 2. Clima real: lluvia / tormenta
       if (tankRain > 0) {
-        const rate = tankRain === 3 ? 16 : (tankRain === 2 ? 10 : 4);
-        if (Math.random() < rate * dt && tankDrops.length < 28) {
+        const rate = tankRain === 3 ? 15 : (tankRain === 2 ? 9 : 4);
+        if (Math.random() < rate * dt && tankDrops.length < 24) {
           tankDrops.push({ x: Math.random() * TW, y: -8, vy: 280 + Math.random() * 110, vx: -28 });
         }
         if (tankRain === 3 && Math.random() < 0.06 * dt) tankFlash = 0.42;
@@ -3429,7 +3443,7 @@
         d.x += d.vx * dt; d.y += d.vy * dt;
         const wy = waveYAt(d.x);
         if (d.y >= wy) {
-          splashWater(d.x, 1.8 + tankRain * 0.7);
+          splashWater(d.x, 1.8 + tankRain * 0.65);
           spawnRipple(d.x, wy + 2, 22 + tankRain * 6);
           tankDrops.splice(i, 1);
         }
@@ -3447,7 +3461,7 @@
         b.y -= b.vy * dt;
         b.x += Math.sin(b.wobble) * 12 * dt;
         if (b.y <= waveYAt(b.x) + 2) {
-          splashWater(b.x, -0.7);
+          splashWater(b.x, -1.1);
           tankBubbles.splice(i, 1);
         }
       }
@@ -3473,10 +3487,10 @@
         if (rp.life <= 0) tankRipples.splice(i, 1);
       }
 
-      // 6. Peces articulados grandes (IA + cinemática inversa de 11 segmentos)
+      // 6. Peces articulados grandes DE COSTADO (nado horizontal + inclinación suave, jamás boca abajo)
       for (let fi = 0; fi < tankFish.length; fi++) {
         const f = tankFish[fi];
-        let nearestFood = null, bestFoodD = 340;
+        let nearestFood = null, bestFoodD = 360;
         if (f.dartTimer <= 0) {
           for (let j = 0; j < tankFoods.length; j++) {
             const d = Math.hypot(tankFoods[j].x - f.x, tankFoods[j].y - f.y);
@@ -3490,57 +3504,63 @@
           f.ty = tankFoods[nearestFood].y;
         } else {
           f.retarget -= dt;
-          if (f.retarget <= 0 || Math.hypot(f.tx - f.x, f.ty - f.y) < 42) {
-            f.retarget = 2.6 + Math.random() * 4.2;
-            f.tx = 85 + Math.random() * (TW - 170);
-            f.ty = WATER_Y + 52 + Math.random() * (340 - WATER_Y);
+          if (f.retarget <= 0 || Math.hypot(f.tx - f.x, f.ty - f.y) < 48) {
+            f.retarget = 3.0 + Math.random() * 4.5;
+            // Prefiere cruzar a lo largo del acuario con un lindo desplazamiento horizontal
+            const nextDir = (f.x < 190) ? 1 : ((f.x > TW - 190) ? -1 : (Math.random() < 0.72 ? f.dir : -f.dir));
+            f.tx = Math.max(95, Math.min(TW - 95, f.x + nextDir * (200 + Math.random() * 320)));
+            f.ty = WATER_Y + 58 + Math.random() * (332 - WATER_Y);
           }
         }
 
-        const wantAng = Math.atan2(f.ty - f.y, f.tx - f.x);
-        const diff = wrapAngle(wantAng - f.ang);
-        const maxTurn = (f.dartTimer > 0 ? 5.2 : (nearestFood !== null ? 3.8 : 1.75)) * dt;
-        f.ang += Math.max(-maxTurn, Math.min(maxTurn, diff));
+        const dx = f.tx - f.x, dy = f.ty - f.y;
+        const dist = Math.hypot(dx, dy) || 1;
+        const targetSpd = (f.dartTimer > 0 ? f.baseSpd * 2.4 : (nearestFood !== null ? f.baseSpd * 1.55 : f.baseSpd)) * pace;
+        // Limita el ángulo vertical para que nade elegante de costado (sin picadas verticales irreales)
+        const desVx = (dx / dist) * targetSpd;
+        const maxVy = targetSpd * (nearestFood !== null ? 0.68 : 0.44);
+        const desVy = Math.max(-maxVy, Math.min(maxVy, (dy / dist) * targetSpd));
+        const steer = Math.min(1, dt * (f.dartTimer > 0 ? 5.5 : (nearestFood !== null ? 4.4 : 2.3)));
+        f.vx += (desVx - f.vx) * steer;
+        f.vy += (desVy - f.vy) * steer;
+        if (Math.abs(f.vx) > 8) f.dir = f.vx >= 0 ? 1 : -1;
+        f.spd = Math.hypot(f.vx, f.vy);
 
-        const targetSpd = (f.dartTimer > 0 ? f.baseSpd * 2.55 : (nearestFood !== null ? f.baseSpd * 1.55 : f.baseSpd)) * pace;
-        f.spd += (targetSpd - f.spd) * Math.min(1, dt * 4.5);
-        f.x += Math.cos(f.ang) * f.spd * dt;
-        f.y += Math.sin(f.ang) * f.spd * dt;
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
 
-        // Mantener suavemente dentro de la pecera
-        if (f.x < 42) { f.x = 42; f.ang = wrapAngle(Math.PI - f.ang); }
-        if (f.x > TW - 42) { f.x = TW - 42; f.ang = wrapAngle(Math.PI - f.ang); }
-        if (f.y < WATER_Y + 26) { f.y = WATER_Y + 26; splashWater(f.x, 1.4); if (Math.sin(f.ang) < 0) f.ang = -f.ang; }
-        const maxY = sandY(f.x) - 34;
-        if (f.y > maxY) { f.y = maxY; if (Math.sin(f.ang) > 0) f.ang = -f.ang; }
+        // Rebote suave en paredes y superficie
+        if (f.x < 64) { f.x = 64; f.vx = Math.abs(f.vx) + 18; f.dir = 1; }
+        if (f.x > TW - 64) { f.x = TW - 64; f.vx = -Math.abs(f.vx) - 18; f.dir = -1; }
+        if (f.y < WATER_Y + 30) { f.y = WATER_Y + 30; f.vy = Math.abs(f.vy) * 0.5; splashWater(f.x, 1.5); }
+        const maxY = sandY(f.x) - 38;
+        if (f.y > maxY) { f.y = maxY; f.vy = -Math.abs(f.vy) * 0.5; }
 
-        // Comer bolita si llegó
-        if (nearestFood !== null && tankFoods[nearestFood] && Math.hypot(tankFoods[nearestFood].x - f.x, tankFoods[nearestFood].y - f.y) < f.rad + 10) {
-          const eaten = tankFoods.splice(nearestFood, 1)[0];
-          spawnRipple(eaten.x, eaten.y, 26);
-          spawnBubble(eaten.x, eaten.y - 4, 2.8);
-          spawnBubble(eaten.x + 5, eaten.y - 8, 2.0);
+        // Comer bolita si llegó con la boca o el cuerpo
+        const mouthX = f.x + f.dir * (2.6 * f.segLen + f.rad * 0.55);
+        const mouthY = f.y + Math.sin(f.pitch) * (2.6 * f.segLen);
+        if (nearestFood !== null && tankFoods[nearestFood]) {
+          const fd = tankFoods[nearestFood];
+          if (Math.hypot(fd.x - mouthX, fd.y - mouthY) < f.rad + 14 || Math.hypot(fd.x - f.x, fd.y - f.y) < f.rad + 10) {
+            const eaten = tankFoods.splice(nearestFood, 1)[0];
+            spawnRipple(eaten.x, eaten.y, 26);
+            spawnBubble(eaten.x, eaten.y - 4, 2.8);
+            spawnBubble(eaten.x + 5, eaten.y - 8, 2.0);
+          }
         }
 
-        // Cinemática inversa de la columna + coleo senoidal
-        f.phase += dt * (4.2 + f.spd * 0.065);
-        f.segs[0].x = f.x; f.segs[0].y = f.y;
-        let prevDir = f.ang;
-        for (let i = 1; i < f.segs.length; i++) {
-          const prev = f.segs[i - 1], cur = f.segs[i];
-          let a = Math.atan2(prev.y - cur.y, prev.x - cur.x);
-          const rel = wrapAngle(a - prevDir);
-          const maxBend = 0.42;
-          if (Math.abs(rel) > maxBend) a = prevDir + (rel > 0 ? maxBend : -maxBend);
-          const sway = Math.sin(f.phase - i * 0.58) * (0.045 + i * 0.008);
-          const finalA = a + sway;
-          cur.x = prev.x - Math.cos(finalA) * f.segLen;
-          cur.y = prev.y - Math.sin(finalA) * f.segLen;
-          prevDir = a;
-        }
+        // Animación fluida lateral: giro 2.5D suave, inclinación acotada y arqueo del cuerpo
+        f.phase += dt * (4.6 + f.spd * 0.072);
+        f.facing += (f.dir - f.facing) * Math.min(1, dt * 7.5);
+        if (Math.abs(f.facing - f.dir) < 0.01) f.facing = f.dir;
+        const targetPitch = Math.max(-0.36, Math.min(0.36, Math.atan2(f.vy, Math.abs(f.vx) + 32)));
+        const prevPitch = f.pitch;
+        f.pitch += (targetPitch - f.pitch) * Math.min(1, dt * 5.0);
+        const targetBend = Math.max(-1, Math.min(1, (targetPitch - prevPitch) * 3.8));
+        f.bend += (targetBend - f.bend) * Math.min(1, dt * 6.0);
       }
 
-      // 7. Cardumen de 7 neones (boids)
+      // 7. Cardumen de 7 neones (boids vistos de costado)
       for (let i = 0; i < tankBoids.length; i++) {
         const b = tankBoids[i];
         let sepX = 0, sepY = 0, aliX = 0, aliY = 0, cohX = 0, cohY = 0, cnt = 0;
@@ -3557,12 +3577,10 @@
           ax += ((cohX / cnt) - b.x) * 0.7 + ((aliX / cnt) - b.vx) * 1.4;
           ay += ((cohY / cnt) - b.y) * 0.7 + ((aliY / cnt) - b.vy) * 1.4;
         }
-        // Evitar peces grandes
         for (let k = 0; k < tankFish.length; k++) {
           const f = tankFish[k], dx = b.x - f.x, dy = b.y - f.y, d = Math.hypot(dx, dy);
-          if (d > 0 && d < 78) { ax += (dx / d) * 210; ay += (dy / d) * 210; }
+          if (d > 0 && d < 85) { ax += (dx / d) * 200; ay += (dy / d) * 200; }
         }
-        // Buscar comida cercana
         for (let k = 0; k < tankFoods.length; k++) {
           const fd = tankFoods[k], dx = fd.x - b.x, dy = fd.y - b.y, d = Math.hypot(dx, dy);
           if (d < 150) {
@@ -3570,15 +3588,18 @@
             if (d < 11) { tankFoods.splice(k, 1); spawnBubble(b.x, b.y, 1.8); break; }
           }
         }
-        // Bordes suaves
         if (b.x < 70) ax += 120; else if (b.x > TW - 70) ax -= 120;
         if (b.y < WATER_Y + 42) ay += 120; else if (b.y > 380) ay -= 120;
 
         b.vx += ax * dt; b.vy += ay * dt;
-        const maxS = 95 * pace, minS = 38 * pace, sp = Math.hypot(b.vx, b.vy) || 1;
+        // Preferencia horizontal para que el cardumen cruce de costado como en una pecera real
+        if (Math.abs(b.vy) > Math.abs(b.vx) * 0.65) b.vy *= (1 - Math.min(0.4, dt * 3));
+        const maxS = 94 * pace, minS = 38 * pace, sp = Math.hypot(b.vx, b.vy) || 1;
         if (sp > maxS) { b.vx = (b.vx / sp) * maxS; b.vy = (b.vy / sp) * maxS; }
         else if (sp < minS) { b.vx = (b.vx / sp) * minS; b.vy = (b.vy / sp) * minS; }
         b.x += b.vx * dt; b.y += b.vy * dt;
+        const bDir = b.vx >= 0 ? 1 : -1;
+        b.facing += (bDir - b.facing) * Math.min(1, dt * 10);
         b.phase += dt * (9 + sp * 0.12);
       }
 
@@ -3600,169 +3621,260 @@
       }
     }
 
+    // Dibuja un pez en VISTA DE COSTADO limpia (sistema local: +X frente, -Y lomo, +Y panza; cero torsiones ni peces boca abajo)
     function drawArticulatedFish(ctx, f, night) {
-      const segs = f.segs, n = segs.length;
-      const leftPts = [], rightPts = [], tangents = [];
+      const prof = FISH_PROFILES[f.zenKind] || FISH_PROFILES.clown;
+      const n = prof.top.length;
+      const sx = Math.abs(f.facing) < 0.20 ? (f.facing >= 0 ? 0.20 : -0.20) : f.facing;
+
+      // Estaciones de la columna en espacio local (centradas en el torso x=0 para girar en el lugar)
+      const spine = [], topPts = [], botPts = [];
       for (let i = 0; i < n; i++) {
-        const a = i === 0
-          ? Math.atan2(segs[0].y - segs[1].y, segs[0].x - segs[1].x)
-          : Math.atan2(segs[i - 1].y - segs[i].y, segs[i - 1].x - segs[i].x);
-        tangents.push(a);
-        const r = f.rad * FISH_PROF[i], nx = -Math.sin(a), ny = Math.cos(a);
-        leftPts.push({ x: segs[i].x + nx * r, y: segs[i].y + ny * r });
-        rightPts.push({ x: segs[i].x - nx * r, y: segs[i].y - ny * r });
+        const u = i / (n - 1);
+        const wag = Math.sin(f.phase - i * 0.56);
+        const cx = (2.6 - i) * f.segLen - Math.abs(wag) * f.rad * 0.07 * u * u;
+        const cy = wag * f.rad * 0.14 * u * u + f.bend * u * u * 16;
+        spine.push({ x: cx, y: cy });
+        topPts.push({ x: cx, y: cy - f.rad * prof.top[i] });
+        botPts.push({ x: cx, y: cy + f.rad * prof.bot[i] });
       }
 
-      // Colores según estilo
-      let bodyCol, finCol, spotCol, spotCol2, eyeCol, neonRgb = null;
+      // Paleta de costado según especie y estilo
+      let topCol, midCol, bellyCol, finCol, finEdge = null, stripeCol, stripeEdge = null, neonRgb = null;
       if (tankStyle === "zen") {
-        if (f.zenKind === "kohaku") {
-          bodyCol = night ? "#d4dce6" : "#f7f8fa";
-          finCol = night ? "rgba(210,225,245,0.34)" : "rgba(255,255,255,0.46)";
-          spotCol = night ? "#e85d38" : "#ff5a2c"; spotCol2 = null;
-        } else if (f.zenKind === "yamabuki") {
-          bodyCol = night ? "#d8a43a" : "#ffc645";
-          finCol = night ? "rgba(230,185,90,0.34)" : "rgba(255,222,120,0.48)";
-          spotCol = night ? "#e27824" : "#ff8d24"; spotCol2 = null;
+        if (f.zenKind === "clown") {
+          topCol = night ? "#c94c22" : "#ff5a26";
+          midCol = night ? "#df6434" : "#ff7838";
+          bellyCol = night ? "#c45628" : "#ff9b54";
+          finCol = night ? "rgba(235, 118, 56, 0.72)" : "rgba(255, 134, 62, 0.84)";
+          finEdge = "rgba(18, 22, 30, 0.55)";
+          stripeCol = night ? "#dce3ec" : "#fcfdff";
+          stripeEdge = "rgba(16, 20, 28, 0.48)";
+        } else if (f.zenKind === "gold") {
+          topCol = night ? "#c4741a" : "#ff8e1f";
+          midCol = night ? "#dfa034" : "#ffc23d";
+          bellyCol = night ? "#e6c46c" : "#ffe896";
+          finCol = night ? "rgba(245, 194, 92, 0.52)" : "rgba(255, 222, 128, 0.64)";
+          stripeCol = night ? "rgba(210, 96, 26, 0.75)" : "rgba(255, 112, 34, 0.80)";
         } else {
-          bodyCol = night ? "#cfc8bc" : "#f3ede2";
-          finCol = night ? "rgba(220,214,205,0.34)" : "rgba(255,248,238,0.45)";
-          spotCol = night ? "#e0623f" : "#ff6b44"; spotCol2 = "#232833";
+          topCol = night ? "#186b8c" : "#1bb5e0";
+          midCol = night ? "#2892b5" : "#38d2f2";
+          bellyCol = night ? "#5c68b8" : "#7c8eff";
+          finCol = night ? "rgba(128, 108, 226, 0.54)" : "rgba(160, 132, 255, 0.66)";
+          stripeCol = night ? "rgba(148, 118, 232, 0.75)" : "rgba(184, 146, 255, 0.85)";
         }
-        eyeCol = "#141820";
       } else if (tankStyle === "neon") {
         neonRgb = f.neonCol;
-        bodyCol = tankRgba(neonRgb, night ? 0.24 : 0.30);
-        finCol = tankRgba(neonRgb, 0.32);
-        spotCol = tankRgba(neonRgb, 0.95);
-        eyeCol = "#ffffff";
+        topCol = tankRgba(neonRgb, night ? 0.22 : 0.28);
+        midCol = topCol;
+        bellyCol = topCol;
+        finCol = tankRgba(neonRgb, 0.30);
+        stripeCol = tankRgba(neonRgb, 0.94);
       } else {
         const tc = tankThemeCache || { p: [168, 199, 250], t: [154, 223, 249], sc: [211, 227, 253] };
         const base = f.themeSlot === 0 ? tc.p : (f.themeSlot === 1 ? tc.t : tc.sc);
         const acc = f.themeSlot === 0 ? tc.t : tc.p;
-        bodyCol = tankRgba(base, 0.95);
-        finCol = tankRgba(base, 0.42);
-        spotCol = tankRgba(acc, 0.85);
-        eyeCol = "#10141c";
+        topCol = tankRgba(mixRgb3(base, [16, 22, 34], 0.14), 0.98);
+        midCol = tankRgba(base, 0.96);
+        bellyCol = tankRgba(mixRgb3(base, [255, 255, 255], 0.26), 0.94);
+        finCol = tankRgba(base, 0.50);
+        stripeCol = tankRgba(acc, 0.88);
       }
 
-      // 1. Aletas pectorales (seg 2) y pélvicas (seg 5)
-      function drawFinPair(segIdx, len, wid, sweep) {
-        const p = segs[segIdx], a = tangents[segIdx], r = f.rad * FISH_PROF[segIdx];
-        const flap = Math.sin(f.phase - segIdx * 0.4) * 0.16;
-        ctx.fillStyle = finCol;
-        for (let side = -1; side <= 1; side += 2) {
-          const baseA = a + side * (Math.PI * 0.52);
-          const bx = p.x + Math.cos(baseA) * r * 0.72, by = p.y + Math.sin(baseA) * r * 0.72;
-          const tipA = a + side * (Math.PI * 0.76 + sweep + flap);
-          const tipX = bx + Math.cos(tipA) * len, tipY = by + Math.sin(tipA) * len;
-          const c1A = a + side * (Math.PI * 0.52 + flap);
-          const c2A = a + side * (Math.PI * 0.92 + flap);
-          ctx.beginPath();
-          ctx.moveTo(bx, by);
-          ctx.quadraticCurveTo(bx + Math.cos(c1A) * len * 0.75, by + Math.sin(c1A) * len * 0.75, tipX, tipY);
-          ctx.quadraticCurveTo(bx + Math.cos(c2A) * wid, by + Math.sin(c2A) * wid, p.x - Math.cos(a) * r * 0.7, p.y - Math.sin(a) * r * 0.7);
-          ctx.closePath();
-          ctx.fill();
-        }
-      }
-      drawFinPair(2, f.rad * 1.65, f.rad * 0.9, 0.08);
-      drawFinPair(5, f.rad * 1.0, f.rad * 0.55, 0.14);
+      ctx.save();
+      ctx.translate(f.x, f.y);
+      ctx.scale(sx, 1);
+      ctx.rotate(f.pitch);
 
-      // 2. Cola bifurcada fluida
-      const tailBase = segs[n - 2], tailEnd = segs[n - 1], tailA = tangents[n - 1] + Math.PI;
-      const tailLen = f.rad * 1.9, spread = 0.58;
-      const tailSway = Math.sin(f.phase - n * 0.52) * 0.22;
+      const dWave = Math.sin(f.phase - 1.5) * 3.8;
+      const dH = f.rad * prof.dorsalH;
+      const vH = f.rad * prof.ventralH;
+
+      // 1. Aleta dorsal (ARRIBA del lomo, segs 2..6)
       ctx.fillStyle = finCol;
       ctx.beginPath();
-      ctx.moveTo(tailBase.x, tailBase.y);
-      const t1x = tailEnd.x + Math.cos(tailA + spread + tailSway) * tailLen;
-      const t1y = tailEnd.y + Math.sin(tailA + spread + tailSway) * tailLen;
-      const tMidX = tailEnd.x + Math.cos(tailA + tailSway * 0.6) * tailLen * 0.48;
-      const tMidY = tailEnd.y + Math.sin(tailA + tailSway * 0.6) * tailLen * 0.48;
-      const t2x = tailEnd.x + Math.cos(tailA - spread + tailSway) * tailLen;
-      const t2y = tailEnd.y + Math.sin(tailA - spread + tailSway) * tailLen;
-      ctx.quadraticCurveTo(tailEnd.x + Math.cos(tailA + 0.25) * tailLen * 0.55, tailEnd.y + Math.sin(tailA + 0.25) * tailLen * 0.55, t1x, t1y);
-      ctx.quadraticCurveTo(tailEnd.x + Math.cos(tailA + spread * 0.55 + tailSway) * tailLen * 0.7, tailEnd.y + Math.sin(tailA + spread * 0.55 + tailSway) * tailLen * 0.7, tMidX, tMidY);
-      ctx.quadraticCurveTo(tailEnd.x + Math.cos(tailA - spread * 0.55 + tailSway) * tailLen * 0.7, tailEnd.y + Math.sin(tailA - spread * 0.55 + tailSway) * tailLen * 0.7, t2x, t2y);
-      ctx.quadraticCurveTo(tailEnd.x + Math.cos(tailA - 0.25) * tailLen * 0.55, tailEnd.y + Math.sin(tailA - 0.25) * tailLen * 0.55, tailBase.x, tailBase.y);
+      ctx.moveTo(topPts[2].x, topPts[2].y + 1);
+      ctx.quadraticCurveTo(
+        topPts[3].x - f.rad * 0.25, topPts[3].y - dH + dWave * 0.6,
+        topPts[5].x - f.rad * 0.65, topPts[5].y - dH * 0.88 + dWave
+      );
+      ctx.quadraticCurveTo(
+        topPts[6].x - f.rad * 0.55, topPts[6].y - dH * 0.35 + dWave * 0.5,
+        topPts[6].x, topPts[6].y + 1
+      );
       ctx.closePath();
       ctx.fill();
-      if (neonRgb) {
-        ctx.strokeStyle = tankRgba(neonRgb, 0.85); ctx.lineWidth = 1.6; ctx.stroke();
-      }
+      if (neonRgb) { ctx.strokeStyle = tankRgba(neonRgb, 0.84); ctx.lineWidth = 1.5; ctx.stroke(); }
+      else if (finEdge) { ctx.strokeStyle = finEdge; ctx.lineWidth = 1.6; ctx.stroke(); }
 
-      // 3. Cuerpo articulado continuo
-      const headTipX = segs[0].x + Math.cos(tangents[0]) * f.rad * 0.92;
-      const headTipY = segs[0].y + Math.sin(tangents[0]) * f.rad * 0.92;
-      function traceBody() {
+      // 2. Aletas inferiores (pélvica + anal, ABAJO de la panza)
+      ctx.fillStyle = finCol;
+      ctx.beginPath();
+      ctx.moveTo(botPts[3].x, botPts[3].y - 1);
+      ctx.quadraticCurveTo(
+        botPts[4].x - f.rad * 0.35, botPts[4].y + vH - dWave * 0.5,
+        botPts[6].x - f.rad * 0.55, botPts[6].y + vH * 0.72 - dWave * 0.7
+      );
+      ctx.lineTo(botPts[6].x, botPts[6].y - 1);
+      ctx.closePath();
+      ctx.fill();
+      if (neonRgb) { ctx.strokeStyle = tankRgba(neonRgb, 0.76); ctx.lineWidth = 1.4; ctx.stroke(); }
+      else if (finEdge) { ctx.strokeStyle = finEdge; ctx.lineWidth = 1.4; ctx.stroke(); }
+
+      // 3. Cola vertical de velo bifurcada (siempre hacia atrás -X, con ondulación de seda)
+      const tailX = spine[n - 1].x, tailY = spine[n - 1].y;
+      const tailL = f.rad * f.tailMul * (0.91 + 0.09 * Math.cos(f.phase - 3.2));
+      const tailH = f.rad * prof.spread;
+      const wTop = Math.sin(f.phase - 3.4) * 5.0;
+      const wMid = Math.sin(f.phase - 3.9) * 3.0;
+      const wBot = Math.sin(f.phase - 4.3) * 5.0;
+      ctx.fillStyle = finCol;
+      ctx.beginPath();
+      ctx.moveTo(topPts[n - 2].x, topPts[n - 2].y);
+      ctx.quadraticCurveTo(
+        tailX - tailL * 0.45, tailY - tailH * 0.72 + wTop * 0.5,
+        tailX - tailL, tailY - tailH + wTop
+      );
+      ctx.quadraticCurveTo(
+        tailX - tailL * (prof.fork + 0.16), tailY - tailH * 0.32 + wMid,
+        tailX - tailL * prof.fork, tailY + wMid
+      );
+      ctx.quadraticCurveTo(
+        tailX - tailL * (prof.fork + 0.16), tailY + tailH * 0.32 + wMid,
+        tailX - tailL, tailY + tailH + wBot
+      );
+      ctx.quadraticCurveTo(
+        tailX - tailL * 0.45, tailY + tailH * 0.72 + wBot * 0.5,
+        botPts[n - 2].x, botPts[n - 2].y
+      );
+      ctx.closePath();
+      ctx.fill();
+      if (neonRgb) { ctx.strokeStyle = tankRgba(neonRgb, 0.90); ctx.lineWidth = 1.6; ctx.stroke(); }
+      else if (finEdge) { ctx.strokeStyle = finEdge; ctx.lineWidth = 1.6; ctx.stroke(); }
+
+      // 4. Contorno del cuerpo lateral (curvas suaves + hocico redondeado al frente +X)
+      const noseX = topPts[0].x + f.rad * 0.76, noseY = spine[0].y + f.rad * 0.04;
+      function traceSideBody() {
         ctx.beginPath();
-        ctx.moveTo(leftPts[0].x, leftPts[0].y);
-        for (let i = 1; i < n; i++) ctx.lineTo(leftPts[i].x, leftPts[i].y);
-        for (let i = n - 1; i >= 0; i--) ctx.lineTo(rightPts[i].x, rightPts[i].y);
-        ctx.quadraticCurveTo(headTipX, headTipY, leftPts[0].x, leftPts[0].y);
+        ctx.moveTo(noseX, noseY);
+        ctx.quadraticCurveTo(topPts[0].x + f.rad * 0.35, topPts[0].y - f.rad * 0.05, topPts[1].x, topPts[1].y);
+        for (let i = 1; i < n - 1; i++) {
+          const mx = (topPts[i].x + topPts[i + 1].x) * 0.5;
+          const my = (topPts[i].y + topPts[i + 1].y) * 0.5;
+          ctx.quadraticCurveTo(topPts[i].x, topPts[i].y, mx, my);
+        }
+        ctx.lineTo(topPts[n - 1].x, topPts[n - 1].y);
+        ctx.lineTo(botPts[n - 1].x, botPts[n - 1].y);
+        for (let i = n - 2; i >= 1; i--) {
+          const mx = (botPts[i].x + botPts[i - 1].x) * 0.5;
+          const my = (botPts[i].y + botPts[i - 1].y) * 0.5;
+          ctx.quadraticCurveTo(botPts[i].x, botPts[i].y, mx, my);
+        }
+        ctx.quadraticCurveTo(botPts[0].x + f.rad * 0.32, botPts[0].y + f.rad * 0.06, noseX, noseY);
         ctx.closePath();
       }
 
       if (neonRgb) {
-        // Halo bioluminiscente rápido (sin shadowBlur)
-        ctx.strokeStyle = tankRgba(neonRgb, 0.14); ctx.lineWidth = 12; traceBody(); ctx.stroke();
-        ctx.fillStyle = bodyCol; traceBody(); ctx.fill();
-        ctx.strokeStyle = tankRgba(neonRgb, 0.92); ctx.lineWidth = 2.0; traceBody(); ctx.stroke();
-        // Anillos/bandas segmentadas luminosas (estilo video TikTok en HD)
-        ctx.strokeStyle = tankRgba(neonRgb, 0.78); ctx.lineWidth = 2.4; ctx.lineCap = "round";
+        // Bioluminiscente segmentado de costado (homenaje HD al video de TikTok)
+        ctx.strokeStyle = tankRgba(neonRgb, 0.14); ctx.lineWidth = 10; traceSideBody(); ctx.stroke();
+        ctx.fillStyle = topCol; traceSideBody(); ctx.fill();
+        ctx.strokeStyle = tankRgba(neonRgb, 0.94); ctx.lineWidth = 2.0; traceSideBody(); ctx.stroke();
+        ctx.strokeStyle = tankRgba(neonRgb, 0.84); ctx.lineWidth = 2.4; ctx.lineCap = "round";
         for (let i = 1; i < n - 1; i++) {
           ctx.beginPath();
-          ctx.moveTo(leftPts[i].x, leftPts[i].y);
-          ctx.lineTo(rightPts[i].x, rightPts[i].y);
+          ctx.moveTo(topPts[i].x, topPts[i].y + 2);
+          ctx.lineTo(botPts[i].x, botPts[i].y - 2);
           ctx.stroke();
         }
       } else {
         ctx.save();
-        traceBody();
-        ctx.fillStyle = bodyCol;
+        traceSideBody();
+        const bg = ctx.createLinearGradient(0, -f.rad, 0, f.rad);
+        bg.addColorStop(0, topCol);
+        bg.addColorStop(0.55, midCol);
+        bg.addColorStop(1, bellyCol);
+        ctx.fillStyle = bg;
         ctx.fill();
         ctx.clip();
-        // Manchas orgánicas Koi / Tema ancladas a segmentos
-        ctx.fillStyle = spotCol;
-        for (let k = 0; k < f.spots.length; k++) {
-          const sp = f.spots[k], p = segs[sp.s], a = tangents[sp.s], r = f.rad * FISH_PROF[sp.s];
-          const nx = -Math.sin(a), ny = Math.cos(a);
+
+        // Patrón lateral propio de cada especie
+        if (tankStyle === "zen" && f.zenKind === "clown") {
+          // 3 bandas blancas curvadas con bordecito oscuro (pez payaso clásico)
+          [1, 4, 7].forEach(function (idx, k) {
+            const w = k === 2 ? f.rad * 0.28 : f.rad * 0.42;
+            if (stripeEdge) {
+              ctx.strokeStyle = stripeEdge; ctx.lineWidth = w + 3.2; ctx.lineCap = "round";
+              ctx.beginPath();
+              ctx.moveTo(topPts[idx].x, topPts[idx].y - 2);
+              ctx.quadraticCurveTo(spine[idx].x + f.rad * 0.18, spine[idx].y, botPts[idx].x, botPts[idx].y + 2);
+              ctx.stroke();
+            }
+            ctx.strokeStyle = stripeCol; ctx.lineWidth = w; ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.moveTo(topPts[idx].x, topPts[idx].y - 2);
+            ctx.quadraticCurveTo(spine[idx].x + f.rad * 0.18, spine[idx].y, botPts[idx].x, botPts[idx].y + 2);
+            ctx.stroke();
+          });
+        } else {
+          // Manchas/franjas orgánicas elegantes
+          ctx.strokeStyle = stripeCol; ctx.lineWidth = f.rad * 0.36; ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.ellipse(p.x + nx * r * sp.o, p.y + ny * r * sp.o, r * sp.r * 1.25, r * sp.r * 0.85, a, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.moveTo(topPts[2].x, topPts[2].y);
+          ctx.quadraticCurveTo(spine[3].x, spine[3].y, botPts[4].x, botPts[4].y);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(topPts[5].x, topPts[5].y);
+          ctx.lineTo(botPts[6].x, botPts[6].y);
+          ctx.stroke();
         }
-        if (spotCol2) {
-          ctx.fillStyle = spotCol2;
-          const p = segs[3], a = tangents[3];
-          ctx.beginPath(); ctx.arc(p.x - Math.sin(a) * f.rad * 0.35, p.y + Math.cos(a) * f.rad * 0.35, f.rad * 0.36, 0, Math.PI * 2); ctx.fill();
-          const p2 = segs[6];
-          ctx.beginPath(); ctx.arc(p2.x, p2.y, f.rad * 0.24, 0, Math.PI * 2); ctx.fill();
-        }
+
+        // Brillo suave superior (luz desde la superficie del agua)
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.beginPath();
+        ctx.ellipse(spine[2].x, spine[2].y - f.rad * 0.46, f.rad * 1.15, f.rad * 0.24, -0.06, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
 
-        // Aleta dorsal suave a lo largo del lomo
-        ctx.strokeStyle = finCol; ctx.lineWidth = Math.max(2.5, f.rad * 0.22); ctx.lineCap = "round";
+        // Boquita y branquia curvada (opérculo)
+        ctx.strokeStyle = "rgba(12, 18, 28, 0.28)"; ctx.lineWidth = 1.6; ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(segs[2].x, segs[2].y);
-        for (let i = 3; i <= 7; i++) ctx.lineTo(segs[i].x, segs[i].y);
+        ctx.moveTo(spine[1].x + f.rad * 0.06, spine[1].y - f.rad * 0.36);
+        ctx.quadraticCurveTo(spine[1].x - f.rad * 0.16, spine[1].y, spine[1].x + f.rad * 0.04, spine[1].y + f.rad * 0.36);
         ctx.stroke();
       }
 
-      // 4. Ojitos en la cabeza
-      const ha = tangents[0], hnx = -Math.sin(ha), hny = Math.cos(ha);
-      const ex = segs[0].x + Math.cos(ha) * f.rad * 0.22, ey = segs[0].y + Math.sin(ha) * f.rad * 0.22;
-      const eOff = f.rad * 0.56, eRad = Math.max(2.1, f.rad * 0.145);
-      ctx.fillStyle = eyeCol;
-      for (let side = -1; side <= 1; side += 2) {
-        const px = ex + hnx * eOff * side, py = ey + hny * eOff * side;
-        ctx.beginPath(); ctx.arc(px, py, eRad, 0, Math.PI * 2); ctx.fill();
-        if (!neonRgb) {
-          ctx.fillStyle = "rgba(255,255,255,0.85)";
-          ctx.beginPath(); ctx.arc(px + 0.7, py - 0.7, eRad * 0.36, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = eyeCol;
-        }
+      // 5. Aleta pectoral lateral (sobre el costado, remando suavemente)
+      const flap = Math.sin(f.phase * 1.15) * 0.28;
+      const pX = spine[2].x + f.rad * 0.12, pY = spine[2].y + f.rad * 0.18;
+      const pL = f.rad * 0.88;
+      ctx.save();
+      ctx.translate(pX, pY);
+      ctx.rotate(0.32 + flap);
+      ctx.fillStyle = finCol;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-pL * 0.55, -pL * 0.16, -pL, pL * 0.22);
+      ctx.quadraticCurveTo(-pL * 0.45, pL * 0.52, 0, pL * 0.18);
+      ctx.closePath();
+      ctx.fill();
+      if (neonRgb) { ctx.strokeStyle = tankRgba(neonRgb, 0.78); ctx.lineWidth = 1.3; ctx.stroke(); }
+      ctx.restore();
+
+      // 6. UN solo ojo lateral expresivo (en la cabeza, adelante-arriba)
+      const ex = spine[0].x + f.rad * 0.18, ey = spine[0].y - f.rad * 0.16;
+      const eR = Math.max(3.2, f.rad * 0.20);
+      if (neonRgb) {
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(ex, ey, eR * 0.85, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(ex, ey, eR, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#121620";
+        ctx.beginPath(); ctx.arc(ex + 0.9, ey, eR * 0.62, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        ctx.beginPath(); ctx.arc(ex - 0.5, ey - 1.1, eR * 0.27, 0, Math.PI * 2); ctx.fill();
       }
+      ctx.restore();
     }
 
     function drawTank(canvasEl) {
@@ -3795,7 +3907,13 @@
       }
       ctx.beginPath();
       ctx.moveTo(0, TH);
-      for (let i = 0; i < WAVE_N; i++) ctx.lineTo(i * WAVE_DX, WATER_Y + tankWavesH[i]);
+      ctx.lineTo(0, WATER_Y + tankWavesH[0]);
+      for (let i = 0; i < WAVE_N - 1; i++) {
+        const x0 = i * WAVE_DX, y0 = WATER_Y + tankWavesH[i];
+        const x1 = (i + 1) * WAVE_DX, y1 = WATER_Y + tankWavesH[i + 1];
+        ctx.quadraticCurveTo(x0, y0, (x0 + x1) * 0.5, (y0 + y1) * 0.5);
+      }
+      ctx.lineTo(TW, WATER_Y + tankWavesH[WAVE_N - 1]);
       ctx.lineTo(TW, TH);
       ctx.closePath();
       ctx.fillStyle = wg;
@@ -3904,25 +4022,43 @@
       ctx.beginPath(); ctx.arc(-4.5, -8, 1.2, 0, Math.PI * 2); ctx.arc(4.5, -8, 1.2, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
 
-      // 7. Cardumen de neones (boids)
+      // 7. Cardumen de neones vistos DE COSTADO (giro 2.5D suave, aleta dorsal, franja azul neón + panza roja + ojito)
       for (let i = 0; i < tankBoids.length; i++) {
-        const b = tankBoids[i], a = Math.atan2(b.vy, b.vx), wag = Math.sin(b.phase) * 0.35;
+        const b = tankBoids[i];
+        const bsx = Math.abs(b.facing) < 0.25 ? (b.facing >= 0 ? 0.25 : -0.25) : b.facing;
+        const pitch = Math.max(-0.4, Math.min(0.4, Math.atan2(b.vy, Math.abs(b.vx) + 14)));
+        const wag = Math.sin(b.phase) * 0.35;
         ctx.save();
         ctx.translate(b.x, b.y);
-        ctx.rotate(a);
-        // Colita
-        ctx.fillStyle = tankStyle === "zen" ? "#ff5274" : (tankStyle === "neon" ? "rgba(56,238,255,0.65)" : tankRgba(tc.t, 0.72));
+        ctx.scale(bsx, 1);
+        ctx.rotate(pitch);
+        // Aletita dorsal superior
+        ctx.fillStyle = tankStyle === "zen" ? "rgba(180,240,255,0.55)" : (tankStyle === "neon" ? "rgba(56,238,255,0.58)" : tankRgba(tc.t, 0.55));
+        ctx.beginPath(); ctx.moveTo(-1, -3.2); ctx.lineTo(-4.5, -6.2); ctx.lineTo(-5.5, -2.5); ctx.closePath(); ctx.fill();
+        // Colita bifurcada
+        ctx.fillStyle = tankStyle === "zen" ? "#ff5274" : (tankStyle === "neon" ? "rgba(56,238,255,0.68)" : tankRgba(tc.t, 0.75));
         ctx.beginPath();
-        ctx.moveTo(-5, 0);
-        ctx.lineTo(-12, -3.5 + wag * 4);
-        ctx.lineTo(-12, 3.5 + wag * 4);
+        ctx.moveTo(-6, 0);
+        ctx.lineTo(-13.5, -4.2 + wag * 3);
+        ctx.lineTo(-10.5, wag * 1.5);
+        ctx.lineTo(-13.5, 4.2 + wag * 3);
         ctx.closePath();
         ctx.fill();
-        // Cuerpo gota
-        ctx.fillStyle = tankStyle === "zen" ? "#4ae8ff" : (tankStyle === "neon" ? "#66f2ff" : tankRgba(tc.p, 0.92));
+        // Cuerpo lateral
+        ctx.fillStyle = tankStyle === "zen" ? "#d9f4ff" : (tankStyle === "neon" ? "#66f2ff" : tankRgba(tc.p, 0.92));
         ctx.beginPath();
-        ctx.ellipse(0, 0, 7.5, 3.1, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 8.4, 3.6, 0, 0, Math.PI * 2);
         ctx.fill();
+        // Franja azul neón superior + panza roja (Neon Tetra clásico)
+        if (tankStyle === "zen") {
+          ctx.fillStyle = "#1be2ff";
+          ctx.fillRect(-5, -2.2, 10, 1.8);
+          ctx.fillStyle = "#ff4a68";
+          ctx.fillRect(-6, 0.2, 6, 1.8);
+        }
+        // Ojito lateral
+        ctx.fillStyle = tankStyle === "neon" ? "#ffffff" : "#121620";
+        ctx.beginPath(); ctx.arc(4.8, -0.7, 1.15, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
@@ -3958,12 +4094,15 @@
         ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke();
       }
 
-      // 12. Menisco brillante en la línea superior del agua
+      // 12. Menisco brillante suave en la línea superior del agua
       ctx.beginPath();
-      for (let i = 0; i < WAVE_N; i++) {
-        const wx = i * WAVE_DX, wy = WATER_Y + tankWavesH[i];
-        if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+      ctx.moveTo(0, WATER_Y + tankWavesH[0]);
+      for (let i = 0; i < WAVE_N - 1; i++) {
+        const x0 = i * WAVE_DX, y0 = WATER_Y + tankWavesH[i];
+        const x1 = (i + 1) * WAVE_DX, y1 = WATER_Y + tankWavesH[i + 1];
+        ctx.quadraticCurveTo(x0, y0, (x0 + x1) * 0.5, (y0 + y1) * 0.5);
       }
+      ctx.lineTo(TW, WATER_Y + tankWavesH[WAVE_N - 1]);
       if (tankStyle === "neon") {
         ctx.strokeStyle = "rgba(42, 224, 255, 0.26)"; ctx.lineWidth = 8; ctx.stroke();
         ctx.strokeStyle = "rgba(92, 240, 255, 0.92)"; ctx.lineWidth = 2.4; ctx.stroke();
